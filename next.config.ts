@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
         destination: '/lens-portfolio',
         permanent: true,
       },
+      {
+        source: '/zucchini-linux',
+        destination: '/projects/zucchini-linux',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
