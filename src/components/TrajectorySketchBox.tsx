@@ -73,9 +73,9 @@ const MILESTONES: Milestone[] = [
     x: 2280,
     y: 280,
     year: "OCT 2026 – PRESENT",
-    role: "BARE-METAL BRINGUP",
-    desc: "Zucchini Linux: Bare-Metal Bringup on Samsung Tab A · Reverse Eng sboot, Mainline Arch ARM64 + LineageOS",
-    tags: ["Samsung sboot", "EDL 9008", "ARM64 Kernel", "AVB 2.0 Bypass", "Device Tree"],
+    role: "ARM64 DUAL-BOOT",
+    desc: "Zucchini Linux: Arch Linux + LineageOS 23.2 from one lk2nd menu on one 7.2.8 kernel (Samsung SM-T295, built on Y. Shahrabani's SM-T290 base)",
+    tags: ["Samsung S-Boot", "lk2nd", "Linux 7.2.8", "Adreno 504 / FD505", "Device Tree"],
   },
   {
     id: "next",
@@ -436,7 +436,7 @@ export function TrajectorySketchBox() {
           <svg
             className="w-[2850px] h-[760px] block"
             role="img"
-            aria-label="Career path: MAIT, Aerostars, AB Connectz intern, AB Connectz full-time, Broccoli solo flagship, Zucchini Linux bare-metal bringup, then next unwritten."
+            aria-label="Career path: MAIT, Aerostars, AB Connectz intern, AB Connectz full-time, Broccoli solo flagship, Zucchini Linux dual-boot, then next unwritten."
             viewBox="0 0 2850 760"
           >
             {/* Bus Shadow Path */}
@@ -1689,7 +1689,7 @@ export function TrajectorySketchBox() {
                   fontWeight="700"
                   fill="#FFD93B"
                 >
-                  BOOTLOADER REVERSE ENG (SBOOT)
+                  S-BOOT UNTOUCHED + LK2ND
                 </text>
               </g>
 
@@ -1712,7 +1712,7 @@ export function TrajectorySketchBox() {
                   fontWeight="700"
                   fill="#FFD93B"
                 >
-                  MAINLINE LINUX KERNEL (ARM64)
+                  SHARED LINUX 7.2.8 (ARM64)
                 </text>
               </g>
 
@@ -1735,7 +1735,7 @@ export function TrajectorySketchBox() {
                   fontWeight="700"
                   fill="#FFD93B"
                 >
-                  LK2ND DUAL-BOOT BOOTLOADER
+                  LK2ND DUAL-BOOT MENU
                 </text>
               </g>
 
@@ -1758,7 +1758,7 @@ export function TrajectorySketchBox() {
                   fontWeight="700"
                   fill="#FFD93B"
                 >
-                  QUALCOMM SDM429 DTB CONFIG
+                  SNAPDRAGON 429 (SM-T295)
                 </text>
               </g>
 
@@ -1781,7 +1781,7 @@ export function TrajectorySketchBox() {
                   fontWeight="700"
                   fill="#FFD93B"
                 >
-                  FOCALTECH TOUCH &amp; DISPLAY
+                  EXTLINUX + DUAL IMAGE
                 </text>
               </g>
 
@@ -1804,7 +1804,7 @@ export function TrajectorySketchBox() {
                   fontWeight="700"
                   fill="#FFD93B"
                 >
-                  QUALCOMM ADSP FIRMWARE DECRYPT
+                  MESA FREEDRENO (FD505)
                 </text>
               </g>
 
@@ -1827,7 +1827,7 @@ export function TrajectorySketchBox() {
                   fontWeight="700"
                   fill="#FFD93B"
                 >
-                  ARCH LINUX ARM64 ROOTFS
+                  ARCH XFCE + LINEAGEOS 23.2
                 </text>
               </g>
 
@@ -1876,7 +1876,7 @@ export function TrajectorySketchBox() {
                   fontWeight="700"
                   fill="#0B3D2E"
                 >
-                  BARE-METAL DUAL-BOOT
+                  SM-T295 DUAL-BOOT
                 </tspan>
                 <tspan
                   x="2180"
@@ -1898,7 +1898,7 @@ export function TrajectorySketchBox() {
                 fill="#0B3D2E"
                 transform="rotate(-2 2180 495)"
               >
-                sboot unlocked ⚡
+                one menu, two OSes
               </text>
             </g>
 
