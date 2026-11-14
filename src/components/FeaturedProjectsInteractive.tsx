@@ -305,7 +305,7 @@ export function FeaturedProjectsInteractive() {
               activeTab === "zucchini-linux" ? "text-[#FFFDF0]/90" : "text-[#0B3D2E] group-hover:text-[#0B3D2E]/90"
             }`}
           >
-            SM-T295 tablet reverse engineered for bare-metal dual boot of Arch Linux ARM and LineageOS.
+            Arch Linux and LineageOS from one boot menu on a locked Samsung tablet, built on Y. Shahrabani&apos;s SM-T290 work
           </p>
           <div
             className={`font-bold border-t-2 border-dashed pt-3 text-xs flex items-center justify-between ${
@@ -599,26 +599,26 @@ export function FeaturedProjectsInteractive() {
                   ZUCCHINI-LINUX<span className="bl text-[#FF5C8A]">_</span>
                 </h3>
                 <p className="mt-3 mb-5 text-sm sm:text-base text-[#FFD93B]/90 leading-relaxed">
-                  Samsung Galaxy Tab A 8.0 (SM-T295) reverse engineered for bare-metal dual-booting of Arch Linux ARM and LineageOS 21 via Qualcomm EDL firehose exploitation.
+                  Arch Linux ARM (XFCE) and LineageOS 23.2 (Android 16) boot from one lk2nd menu on a Samsung Galaxy Tab A 8.0 LTE (SM-T295, Snapdragon 429) using one shared Linux 7.2.8 kernel build, built on Yaron Shahrabani&apos;s SM-T290 work without writing Samsung&apos;s bootloader or changing the partition table.
                 </p>
 
-                {/* Interactive Terminal Command Runner */}
+                {/* Interactive Summary Inspector */}
                 <div className="bg-[#0B3D2E] border-3 border-[#FFD93B] p-4 sm:p-5 shadow-[6px_6px_0_#FF5C8A] mb-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3 border-b border-[#FFD93B]/30 pb-2">
                     <span className="font-pixel text-[11px] text-[#FFD93B]">
-                      [ CLICK SHELL COMMAND TO EXECUTE ]
+                      [ CLICK TAB TO INSPECT PROJECT FACTS ]
                     </span>
                     <span className="font-mono text-[10px] text-[#FF5C8A]">
-                      USER: root@zucchini ~#
+                      TARGET: SM-T295
                     </span>
                   </div>
 
                   <div className="flex flex-wrap gap-2 mb-3">
                     {[
-                      { cmd: "neofetch", label: "$ neofetch" },
-                      { cmd: "lsblk", label: "$ lsblk -f" },
-                      { cmd: "dmesg", label: "$ dmesg | grep ft5446" },
-                      { cmd: "cmdline", label: "$ cat /proc/cmdline" },
+                      { cmd: "neofetch", label: "$ overview" },
+                      { cmd: "lsblk", label: "$ boot-flow" },
+                      { cmd: "dmesg", label: "$ findings" },
+                      { cmd: "cmdline", label: "$ limits" },
                     ].map((item) => (
                       <button
                         key={item.cmd}
@@ -639,47 +639,44 @@ export function FeaturedProjectsInteractive() {
                   <div className="bg-[#041812] border-2 border-[#0B3D2E] p-3 text-xs leading-relaxed overflow-x-auto min-h-[140px] font-mono">
                     {linuxCmd === "neofetch" && (
                       <div className="space-y-1 text-[#FFD93B]">
-                        <div className="text-[#FF5C8A]">root@zucchini-samsung-t295</div>
-                        <div>---------------------------</div>
-                        <div>OS: Arch Linux ARM aarch64</div>
-                        <div>Host: Samsung Galaxy Tab A (SM-T295)</div>
-                        <div>Kernel: 5.15.148-zucchini-mainline</div>
-                        <div>Uptime: 4 days, 18 hours</div>
-                        <div>Shell: zsh 5.9</div>
-                        <div>CPU: Qualcomm Snapdragon 429 (4) @ 1.95GHz</div>
-                        <div>Memory: 412MB / 1952MB (LPDDR3)</div>
-                        <div className="text-[#2F9E5E] pt-1">[ OK: DUAL-BOOT ROOTFS READY ]</div>
+                        <div className="text-[#FF5C8A]">zucchini-linux (Samsung Galaxy Tab A 8.0 LTE, SM-T295)</div>
+                        <div>----------------------------------------------------</div>
+                        <div>OSes:       Arch Linux ARM (XFCE) &amp; LineageOS 23.2 (Android 16)</div>
+                        <div>Kernel:     One shared Linux 7.2.8 kernel build</div>
+                        <div>Boot menu:  Single lk2nd menu (Samsung bootloader never written)</div>
+                        <div>Upstream:   Built on Y. Shahrabani&apos;s SM-T290 work (github.com/yarons)</div>
+                        <div className="text-[#2F9E5E] pt-1">[ OK: PARTITION TABLE UNCHANGED · STOCK RECOVERY UNTOUCHED ]</div>
                       </div>
                     )}
 
                     {linuxCmd === "lsblk" && (
                       <div className="space-y-1 text-[#FFD93B]">
-                        <div className="text-[#FF5C8A]">NAME        FSTYPE LABEL       MOUNTPOINTS</div>
-                        <div>mmcblk0                                    </div>
-                        <div>├─mmcblk0p1 vfat   MODEM      /firmware    </div>
-                        <div>├─mmcblk0p28 ext4  system     /android_sys </div>
-                        <div>├─mmcblk0p29 ext4  arch_root  /            </div>
-                        <div>└─mmcblk0p30 ext4  userdata   /home        </div>
-                        <div className="text-[#2F9E5E] pt-1">[ OK: 32GB EMMC PARTITIONS MOUNTED ]</div>
+                        <div className="text-[#FF5C8A]">BOOT FLOW (NO REPARTITIONING)</div>
+                        <div>1. Samsung stock bootloader stays untouched (Download Mode works)</div>
+                        <div>2. lk2nd presents one boot menu for both operating systems</div>
+                        <div>3. Arch Linux ARM boots via extlinux on a shared partition</div>
+                        <div>4. LineageOS 23.2 boots from a second image in the boot partition</div>
+                        <div className="text-[#2F9E5E] pt-1">[ NOTE: PMIC ID TESTED AS A NEGATIVE RESULT (3/3 BOTH WAYS) ]</div>
                       </div>
                     )}
 
                     {linuxCmd === "dmesg" && (
                       <div className="space-y-1 text-[#FFD93B]">
-                        <div>[    0.984120] i2c 2-0038: FocalTech FT5446 Touchscreen found</div>
-                        <div>[    1.021004] input: ft5446_ts as /dev/input/event0</div>
-                        <div>[    1.021182] ft5446 2-0038: 1280x800 resolution initialized</div>
-                        <div className="text-[#2F9E5E]">[    1.024500] fbcon: Deferring console frame buffer: 1280x800</div>
-                        <div className="text-[#FF5C8A]">[    1.104200] initramfs: hardware volume key listener armed</div>
+                        <div className="text-[#FF5C8A]">HEADLINE FINDINGS (SINGLE UNIT, 2026-11-24, APPROX.)</div>
+                        <div>Idle RAM:    ~12% lower on Arch (~990 vs ~1130 MiB on LineageOS)</div>
+                        <div>Swap note:   LineageOS also keeps ~190 MiB in compressed swap</div>
+                        <div>Boot speed:  Arch reaches its desktop ~30 s sooner (endpoints differ)</div>
+                        <div className="text-[#2F9E5E]">OpenGL ES:   Mesa freedreno (FD505), score ~114 at 800x600</div>
                       </div>
                     )}
 
                     {linuxCmd === "cmdline" && (
                       <div className="space-y-1 text-[#FFD93B]">
-                        <div className="text-[#FF5C8A]">$ cat /proc/cmdline</div>
-                        <div className="break-all text-[11px] leading-snug">
-                          console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x4a90000 androidboot.hardware=qcom androidboot.bootdevice=7824900.sdhci root=/dev/mmcblk0p29 rw rootwait init=/sbin/init
-                        </div>
+                        <div className="text-[#FF5C8A]">WHAT IS NOT WORKING / NOT VERIFIED YET</div>
+                        <div>Audio:       Not working on this kernel (no sound card)</div>
+                        <div>Unverified:  Cameras, sensors, LTE, suspend, unplugged power-off</div>
+                        <div>Not measured: Power draw, battery life, stock One UI comparison</div>
+                        <div>Scope:       Single unit only; longer write-up in preparation</div>
                       </div>
                     )}
                   </div>
@@ -692,7 +689,14 @@ export function FeaturedProjectsInteractive() {
                     style={{ backgroundColor: "#FF5C8A", color: "#0B3D2E" }}
                     className="btn inline-flex items-center justify-center px-5 py-3 font-bold font-mono border-4 border-[#FFD93B] shadow-[6px_6px_0_#FFD93B] w-full sm:w-auto"
                   >
-                    READ BRING-UP LOG →
+                    PROJECT SUMMARY →
+                  </Link>
+                  <Link
+                    href="/blog/sm-t295-linux-bringup"
+                    style={{ backgroundColor: "#FFF6C2", color: "#0B3D2E" }}
+                    className="btn inline-flex items-center justify-center px-5 py-3 font-bold font-mono border-4 border-[#0B3D2E] shadow-[6px_6px_0_#FF5C8A] w-full sm:w-auto"
+                  >
+                    READ BUILD LOG →
                   </Link>
                 </div>
               </div>
@@ -703,7 +707,7 @@ export function FeaturedProjectsInteractive() {
                   <PixelZucchini width={220} height={90} rotate={-4} />
                 </div>
                 <div className="mt-3 font-pixel text-[10px] text-[#FF5C8A] text-center">
-                  ARM64 BARE-METAL · QUALCOMM FIREHOSE EXPLOIT
+                  ONE LK2ND MENU · SHARED LINUX 7.2.8 KERNEL
                 </div>
               </div>
             </div>
