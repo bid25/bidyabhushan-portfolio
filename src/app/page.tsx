@@ -14,93 +14,10 @@ const rootStructuredData = {
       "@id": "https://www.bidyabhushan.in/#person",
       name: "Bidya Bhushan Nanda",
       alternateName: [
-        // Core B/V First Name Variants
-        "Bidya",
-        "Vidya",
-        "Bidhya",
-        "Vidhya",
-
-        // B-Prefix Variants (Bhushan / Bhusan / Bushan / Bhooshan)
-        "Bidya Bhushan",
         "Bidya Bhushan Nanda",
-        "Bidya Bhusan",
-        "Bidya Bhusan Nanda",
-        "Bidya Bushan",
-        "Bidya Bushan Nanda",
-        "Bidya Bhooshan",
-        "Bidya Bhooshan Nanda",
-        "Bidya Booshan",
-        "Bidya Booshan Nanda",
-
-        // V-Prefix Variants (Bhushan / Bhusan / Bushan / Bhooshan)
-        "Vidya Bhushan",
-        "Vidya Bhushan Nanda",
-        "Vidya Bhusan",
-        "Vidya Bhusan Nanda",
-        "Vidya Bushan",
-        "Vidya Bushan Nanda",
-        "Vidya Bhooshan",
-        "Vidya Bhooshan Nanda",
-        "Vidya Booshan",
-        "Vidya Booshan Nanda",
-
-        // Bidhya / Vidhya Variants
-        "Bidhya Bhushan",
-        "Bidhya Bhushan Nanda",
-        "Vidhya Bhushan",
-        "Vidhya Bhushan Nanda",
-        "Bidhya Bhusan",
-        "Bidhya Bhusan Nanda",
-        "Vidhya Bhusan",
-        "Vidhya Bhusan Nanda",
-
-        // Compound Single-Word Variants
-        "Bidyabhushan",
-        "Bidyabhushan Nanda",
-        "Bidyabhusan",
-        "Bidyabhusan Nanda",
-        "Bidyabushan",
-        "Bidyabushan Nanda",
-        "Bidyabhooshan",
-        "Bidyabhooshan Nanda",
-        "Vidyabhushan",
-        "Vidyabhushan Nanda",
-        "Vidyabhusan",
-        "Vidyabhusan Nanda",
-        "Vidyabushan",
-        "Vidyabushan Nanda",
-        "Vidyabhooshan",
-        "Vidyabhooshan Nanda",
-        "Bidhyabhushan",
-        "Bidhyabhushan Nanda",
-        "Vidhyabhushan",
-        "Vidhyabhushan Nanda",
-
-        // Fully Compressed (No spaces)
-        "Bidyabhushannanda",
-        "Vidyabhushannanda",
-        "Bidyabhusannanda",
-        "Vidyabhusannanda",
-        "Bidyabushannanda",
-        "Vidyabushannanda",
-
-        // First + Last (Skipping middle name)
-        "Bidya Nanda",
-        "Vidya Nanda",
-        "Bidhya Nanda",
-        "Vidhya Nanda",
-
-        // Online Monikers, Slugs & Handles
         "bid25",
-        "bid 25",
-        "bid_25",
-        "bidyabhushan25",
         "unfocused.nerd",
-        "unfocused nerd",
-        "unfocusednerd",
-        "unfocused_nerd",
         "bid_notfound",
-        "bidnotfound",
       ],
       url: "https://www.bidyabhushan.in",
       image: "https://www.bidyabhushan.in/opengraph-image.jpg",
@@ -111,18 +28,16 @@ const rootStructuredData = {
         "Creator of Broccoli",
       ],
       description:
-        "Full-Stack & BSP Engineer with an electronics foundation (MAIT '29). First globally to develop bare-metal Linux bringup for Samsung SM-T295 on Qualcomm ARM64. Director & Cinematographer (unfocused.nerd). Creator of Broccoli (nutrition instrument on Google Play).",
+        "Full-Stack & BSP Engineer with an electronics foundation (MAIT '29). Built an Arch Linux and LineageOS 23.2 dual-boot integration for Samsung SM-T295 on Qualcomm Snapdragon 429 (built on Y. Shahrabani's SM-T290 work). Director & Cinematographer (unfocused.nerd). Creator of Broccoli (nutrition instrument on Google Play).",
       alumniOf: {
         "@type": "EducationalOrganization",
         name: "Maharaja Agrasen Institute of Technology",
       },
       knowsAbout: [
         "Board Support Package (BSP)",
-        "Bare-Metal Bringup",
         "ARM64 Linux Kernel",
-        "Qualcomm SDM429",
-        "S-Boot Reverse Engineering",
-        "LK2ND Bootloader",
+        "Qualcomm Snapdragon 429",
+        "lk2nd Bootloader",
         "Rust",
         "Tokio",
         "MAVLink v2",
@@ -156,7 +71,7 @@ const rootStructuredData = {
       url: "https://www.bidyabhushan.in",
       name: "Bidya Bhushan Nanda | Engineering & Systems Portfolio",
       description:
-        "Full-Stack & BSP Engineer. Bare-metal ARM64 bringup, Creator of Broccoli on Google Play, Kestrel UAV Ground Control Station, and Habanero AI.",
+        "Full-Stack & BSP Engineer. ARM64 Linux dual-boot on Samsung SM-T295, Creator of Broccoli on Google Play, Kestrel UAV Ground Control Station, and Habanero AI.",
       publisher: {
         "@id": "https://www.bidyabhushan.in/#person",
       },
@@ -197,7 +112,7 @@ const rootStructuredData = {
       "@id": "https://www.bidyabhushan.in/#zucchini-linux",
       name: "Zucchini Linux",
       description:
-        "Near-mainline Linux 7.1.3 and LineageOS 21 dual-boot bring-up on Qualcomm Snapdragon 429 (Samsung Galaxy Tab A 8.0 SM-T295) with S-Boot bypass.",
+        "Arch Linux ARM and LineageOS 23.2 dual-boot on one 7.2.8 kernel via lk2nd on Qualcomm Snapdragon 429 (Samsung Galaxy Tab A 8.0 SM-T295), built on Y. Shahrabani's SM-T290 mainline work.",
       programmingLanguage: "C",
       operatingSystem: "Linux",
       author: {
@@ -278,15 +193,15 @@ export default function Home() {
               silicon: creator of Broccoli (calorie tracker available<br />
               on Google Play), developer on HOSHCARE (care coordination<br />
               platform at AB Connectz), and exploring AI/ML engineering.<br />
-              First globally to develop bare-metal bringup for the<br />
-              SM-T295 tablet series, creating a dual-boot setup<br />
-              with Arch Linux and LineageOS on Qualcomm ARM64.
+              Booted Arch Linux and LineageOS 23.2 from one lk2nd menu<br />
+              on one kernel on the Samsung SM-T295 tablet, built on<br />
+              Y. Shahrabani&apos;s SM-T290 mainline Linux work.
             </p>
 
             {/* ── MOBILE PARAGRAPH (block md:hidden) ────────────────── */}
             <p className="block md:hidden mt-5 mb-6 text-sm font-mono text-[#0B3D2E] font-medium border-l-4 border-[#0B3D2E] pl-3.5 leading-[1.6] tracking-[-0.015em] w-full text-justify [text-justify:inter-word]">
               Full-Stack &amp; BSP Engineer with an electronics foundation{" "}
-              <span className="inline-block">(MAIT&nbsp;&apos;29).</span> I build from production apps down to bare silicon: creator of Broccoli (calorie tracker available on Google Play), developer on HOSHCARE (care coordination platform at AB Connectz), and exploring AI/ML engineering. First globally to develop bare-metal bringup for the <span className="inline-block">SM-T295</span> tablet series, creating a dual-boot setup with Arch Linux and LineageOS on Qualcomm ARM64.
+              <span className="inline-block">(MAIT&nbsp;&apos;29).</span> I build from production apps down to bare silicon: creator of Broccoli (calorie tracker available on Google Play), developer on HOSHCARE (care coordination platform at AB Connectz), and exploring AI/ML engineering. Booted Arch Linux and LineageOS 23.2 from one lk2nd menu on one kernel on the <span className="inline-block">SM-T295</span> tablet, built on Y. Shahrabani&apos;s SM-T290 mainline Linux work.
             </p>
 
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 w-full">
