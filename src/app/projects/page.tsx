@@ -46,8 +46,8 @@ const projects = [
     badge: "ACTIVE // HARDWARE",
     badgeClass: "bg-[#FF5C8A] text-[#0B3D2E] border-3 border-[#0B3D2E]",
     description:
-      "SM-T295 tablet reverse engineered for bare-metal dual-boot of Arch Linux and LineageOS.",
-    tags: ["ARM64", "ARCH LINUX", "LINEAGEOS"],
+      "Arch Linux and LineageOS 23.2 booted from one lk2nd menu on one 7.2.8 kernel on Samsung SM-T295, built on Y. Shahrabani's SM-T290 work.",
+    tags: ["ARM64", "LK2ND", "ARCH LINUX", "LINEAGEOS 23.2"],
     cta: "READ BRING-UP LOG",
     graphic: <PixelZucchini width={180} height={75} rotate={-6} />,
   },
