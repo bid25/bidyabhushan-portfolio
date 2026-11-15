@@ -30,11 +30,11 @@ const projectCatalog: Record<
     next: { slug: "zucchini-linux", title: "ZUCCHINI-LINUX" },
   },
   "zucchini-linux": {
-    title: "Zucchini-Linux - Bare Metal SM-T295 Bring-Up",
+    title: "Zucchini-Linux - Dual-Boot SM-T295 Integration",
     status: "Active, hardware",
-    stack: ["ARM64", "Arch Linux", "LineageOS", "Qualcomm EDL"],
+    stack: ["ARM64", "lk2nd", "Arch Linux", "LineageOS 23.2"],
     description:
-      "Samsung Galaxy Tab A 8.0 reverse engineered for bare metal dual-booting of Arch Linux and LineageOS.",
+      "Booted Arch Linux and LineageOS 23.2 from one lk2nd menu on one 7.2.8 kernel on Samsung SM-T295, with measured memory/boot comparison and hardware-accelerated desktop; built on Y. Shahrabani's SM-T290 work.",
     prev: { slug: "broccoli", title: "BROCCOLI" },
     next: { slug: "kestrel", title: "KESTREL" },
   },
@@ -132,39 +132,24 @@ export async function generateMetadata({
     broccoli: [
       "Broccoli",
       "Broccoli App",
-      "Brocoli",
-      "Brocolli",
       "Broccoli Calorie Tracker",
       "Broccoli Nutrition Tracker",
       "Broccoli Android",
       "Broccoli Google Play",
       "Grams Not Guesses",
       "Margin of Error Nutrition",
-      "Bidya Bhushan Broccoli",
-      "Vidya Bhushan Broccoli",
-      "Bidya Bhusan Broccoli",
-      "Vidya Bushan Broccoli",
-      "Bidyabhushan Broccoli",
-      "Vidyabhushan Broccoli",
-      "Bidya Broccoli",
-      "Vidya Broccoli",
+      "Bidya Bhushan Nanda",
       "com.bidyabhushan.mobile",
     ],
     "zucchini-linux": [
       "Zucchini-Linux",
       "SM-T295",
-      "SM-T295 Bare-Metal Bringup",
-      "Qualcomm EDL",
-      "Qualcomm ARM64",
-      "Arch Linux ARM64",
-      "LineageOS Dual Boot",
-      "Bidya Bhushan",
-      "Vidya Bhushan",
-      "Bidya Bhusan",
-      "Vidya Bushan",
-      "Bidyabhushan",
-      "Vidyabhushan",
-      "BSP Engineer Delhi",
+      "lk2nd",
+      "Snapdragon 429",
+      "Arch Linux ARM",
+      "LineageOS 23.2",
+      "Linux 7.2.8",
+      "Bidya Bhushan Nanda",
     ],
     kestrel: [
       "Kestrel",
@@ -216,7 +201,6 @@ export async function generateMetadata({
     description: project.description,
     keywords: projectKeywords[slug] || [
       "Bidya Bhushan Nanda",
-      "Vidya Bhushan Nanda",
       project.title,
     ],
     alternates: {
@@ -280,23 +264,7 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
-  const authorAlternateNames = [
-    "Bidya",
-    "Bidya Bhushan",
-    "Vidya",
-    "Vidya Bhushan",
-    "Vidya Bushan",
-    "Bidya Bhusan",
-    "Bidyabhushan",
-    "Bidyabhushan Nanda",
-    "Vidyabhushan",
-    "Vidyabhushan Nanda",
-    "Bidyabhusan",
-    "Vidyabhusan",
-    "Bidya Nanda",
-    "Vidya Nanda",
-    "bid25",
-  ];
+  const authorAlternateNames = ["Bidya Bhushan Nanda", "bid25"];
 
   const projectSchema =
     slug === "broccoli"
