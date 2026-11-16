@@ -17,85 +17,85 @@ interface StageInfo {
 const zucchiniStages: StageInfo[] = [
   {
     id: "stage-1",
-    title: "Qualcomm Sahara EDL 9008",
-    subtitle: "Hardware Test-Point Force & Partition Dump",
-    role: "Hardware test-point short to force Qualcomm Emergency Download (EDL) mode 9008 via USB, bypassing Android OS and Knox hypervisor.",
-    code: `$ lsusb -d 05c6:9008\nBus 001 Device 014: ID 05c6:9008 Qualcomm HS-USB QDLoader 9008\n$ python3 edl.py --loader prog_emmc_firehose_8937.mbn --dump-all raw_backup/\n[OK] Read 62,537,728 sectors (30,536 MB) at 19.4 MB/s\n[OK] Partitions verified: aboot, boot, system, vendor, userdata, modem`,
-    invariant: "Sector-accurate raw eMMC dump before modifying single byte of flash.",
-    failureGuard: "Watchdog USB packet drops isolated via hardware flow control chunks (64KB buffers)."
+    title: "Samsung Bootloader (Untouched)",
+    subtitle: "Stock Bootloader, Partition Table & Recovery Preserved",
+    role: "Samsung's bootloader is never written, the partition table is never changed, and Samsung stock recovery remains untouched. Download Mode worked every time after modified boot images and restores worked.",
+    code: `Target device:   Samsung Galaxy Tab A 8.0 LTE (SM-T295, Snapdragon 429)\nBootloader:      Samsung stock bootloader (never written)\nPartition table: Unchanged\nStock recovery:  Untouched\nRecovery path:   Download Mode + clean restore worked every time\n                 (deliberate bad-image drill was not run)`,
+    invariant: "Samsung's bootloader and stock recovery are never written, and the partition table stays intact.",
+    failureGuard: "Download Mode remained reachable after every modified boot image flash."
   },
   {
     id: "stage-2",
-    title: "AVB 2.0 & dm-verity Disarm",
-    subtitle: "ABL Bootloader Signature Bypass",
-    role: "Patches Android Verified Boot (AVB) 2.0 cryptographic hash trees in vbmeta partition, disabling dm-verity kernel integrity checks.",
-    code: `$ avbtool make_vbmeta_image --flags 2 --padding_size 4096 vbmeta_disabled.img\n$ fastboot --disable-verity --disable-verification flash vbmeta vbmeta_disabled.img\n[OK] Sending 'vbmeta' (4 KB) ... OKAY [ 0.012s ]\n[OK] Writing 'vbmeta' ... OKAY [ 0.008s ]\n[OK] AVB 2.0 signature verification DISARMED (flags: 0x02)`,
-    invariant: "Disarms Knox boot signature verification tree without bricking hardware trust roots.",
-    failureGuard: "Prevents recovery bootloops triggered by unsigned ARM64 kernel payloads."
+    title: "One lk2nd Boot Menu",
+    subtitle: "Dual-Boot Selection on a Locked Tablet",
+    role: "Both Arch Linux ARM (XFCE) and LineageOS 23.2 (Android 16) boot from one lk2nd menu: Arch via extlinux on a shared partition, and LineageOS from a second image in the same boot partition. Built on Yaron Shahrabani's SM-T290 lk2nd packaging approach.",
+    code: `Menu loader:     lk2nd (single boot menu)\nOption 1:        Arch Linux ARM (XFCE) via extlinux on shared partition\nOption 2:        LineageOS 23.2 (Android 16) from second image in boot partition\nUpstream base:   Yaron Shahrabani (github.com/yarons:\n                 gtowifi_lineageos, linux_msm89x7)`,
+    invariant: "Both operating systems launch from one lk2nd boot menu with no repartitioning.",
+    failureGuard: "A tested negative result confirmed that adding a PMIC ID property did not stop Samsung's bootloader from merging its vendor overlay."
   },
   {
     id: "stage-3",
-    title: "Initramfs Dual-Boot Switcher",
-    subtitle: "Hardware Volume-Key Interrupt Hook",
-    role: "Early-boot shell hook in Linux initramfs that probes physical hardware keys before filesystem pivot, selecting LineageOS or Arch Linux.",
-    code: `#!/bin/sh\n# /init early hardware key interrupt\nif evtest --query /dev/input/event0 EV_KEY KEY_VOLUMEUP; then\n  echo "[BOOT] KEY_VOLUMEUP detected -> LineageOS GSI" > /dev/tty0\n  mount -t ext4 /dev/block/mmcblk0p58 /system\n  exec /init.android\nelse\n  echo "[BOOT] Default timeout -> Arch Linux ARM64 rootfs" > /dev/tty0\n  mount -t ext4 /dev/block/mmcblk0p59 /sysroot\n  exec switch_root /sysroot /sbin/init\nfi`,
-    invariant: "Zero dependency on Android bootloader logic; executed directly by mainline Linux kernel.",
-    failureGuard: "Framebuffer console (fbcon) initialized prior to userland switch to prevent black-screen freeze."
+    title: "One Shared Linux 7.2.8 Kernel",
+    subtitle: "Same Kernel Build Across Both Operating Systems",
+    role: "Arch Linux ARM and LineageOS 23.2 boot one shared Linux 7.2.8 kernel build, built on Yaron Shahrabani's SM-T290 kernel tree (including the CPU-topology fix and Adreno/Freedreno support) with SM-T295 LTE port integration.",
+    code: `Shared kernel:   Linux 7.2.8 (one build for both OSes)\nArch userland:   Arch Linux ARM (XFCE desktop)\nAndroid stack:   LineageOS 23.2 (Android 16)\nGraphics stack:  Hardware OpenGL on Arch via Mesa freedreno (FD505)\nNote:            Audio is not working on this kernel (no sound card)`,
+    invariant: "Running one shared Linux 7.2.8 kernel keeps the OS comparison on the same kernel baseline.",
+    failureGuard: "Unverified subsystems (cameras, sensors, LTE, suspend, unplugged clean power-off) are called out explicitly."
   },
   {
     id: "stage-4",
-    title: "Bare-Metal Arch Linux ARM64",
-    subtitle: "Direct Mainline Kernel Execution",
-    role: "Full Arch Linux ARM64 root filesystem running natively on Qualcomm Snapdragon 429 (MSM8937) hardware without emulation.",
-    code: `[root@zucchini ~]# uname -a\nLinux zucchini 6.6.21-qcom-sm-t295 #1 SMP PREEMPT aarch64 GNU/Linux\n[root@zucchini ~]# free -m\n              total        used        free      shared  buff/cache   available\nMem:           1892         214        1426          12         252        1624\nSwap:          2047           0        2047\n[root@zucchini ~]# systemctl is-system-running\nrunning (0 failed units)`,
-    invariant: "Maintains <220MB idle RAM usage, reserving 1.6GB+ for user workloads.",
-    failureGuard: "Out-of-memory lockups prevented via zram compressed swap and tuned vm.swappiness=100."
+    title: "Headline Findings (Single Unit)",
+    subtitle: "Approximate Measurements on 2026-11-24 (Details Withheld)",
+    role: "Measured on a single SM-T295 unit on 2026-11-24. Arch uses about 12% less idle RAM than LineageOS and reaches its desktop about 30 s sooner (endpoints differ between the two OSes), with working hardware OpenGL on Arch.",
+    code: `Idle RAM (approx.):   ~990 MiB on Arch vs ~1130 MiB on LineageOS (~12% lower)\n                      LineageOS also keeps ~190 MiB in compressed swap\nDesktop readiness:    Arch reaches its desktop ~30 s sooner\n                      (endpoints differ between the two OSes)\nHardware OpenGL ES:   Mesa freedreno (FD505), score ~114 at 800x600\nNot measured/tested:  Power draw, battery life, stock One UI, single unit only`,
+    invariant: "Approximate headline findings from one device; a longer technical write-up is in preparation.",
+    failureGuard: "Audio, cameras, sensors, LTE, suspend, and clean power-off with USB unplugged are not verified."
   }
 ];
 
 const zucchiniChecklist = [
-  "Qualcomm Sahara EDL dump",
-  "initramfs hardware key hook",
-  "LineageOS dual-boot fallback",
-  "AVB 2.0 signature bypass",
-  "Arch Linux ARM64 rootfs",
-  "battery gas-gauge calibration",
-  "raw eMMC partition table",
-  "fbcon framebuffer driver"
+  "Samsung bootloader untouched, no repartitioning",
+  "Stock recovery untouched; Download Mode restores worked",
+  "Arch Linux ARM (XFCE) + LineageOS 23.2 from one lk2nd menu",
+  "One shared Linux 7.2.8 kernel build for both OSes",
+  "SM-T295 (LTE) port built on Y. Shahrabani's SM-T290 work",
+  "Hardware OpenGL on Arch (Mesa freedreno, FD505)",
+  "Single-unit memory, boot-time, and OpenGL ES measurements",
+  "Tested negative result on the PMIC ID hypothesis"
 ];
 
 const zucchiniProblems = [
   {
     tag: "A",
-    title: "sahara firehose timeout",
+    title: "pmic-id hypothesis (negative result)",
     summary:
-      "Qualcomm EDL protocol reset the USB connection before raw partition dumps completed. The emergency programmer timed out on large eMMC sector ranges. Fix: patched edl.py with hardware flow control and chunked 64KB transfer buffers.",
-    codeDiff: `- # standard edl read stalls on large partition blocks\n- edl.read_sectors(start=0, count=62537728, timeout=5000)\n+ # chunked transfer with flow-control ping handshake\n+ CHUNK_SIZE = 65536 # 64KB per transfer\n+ for chunk_start in range(0, total_sectors, CHUNK_SIZE):\n+     edl.read_chunk_with_retry(chunk_start, CHUNK_SIZE, max_retries=5)\n+     edl.ack_flow_control()`,
-    takeaway: "Hardware emergency programmers require active USB flow control; unbuffered bulk reads drop packets."
+      "I expected that adding a PMIC ID to the lk2nd device tree would stop Samsung's bootloader from merging its vendor overlay. Two boot images identical except for that one property behaved the same: both booted both OSes 3 of 3 times, and the handed-over device tree was consistent with the overlay being merged either way.",
+    codeDiff: `Test setup:  Two boot images differing only in the PMIC ID property\nResult:      Both booted Arch and LineageOS 3 of 3 times\nHandover DT: Consistent with Samsung's vendor overlay merged in both cases\nConclusion:  The PMIC ID property is not what makes this dual-boot work.`,
+    takeaway: "Testing the assumption directly on hardware overturned the original theory."
   },
   {
     tag: "B",
-    title: "avb 2.0 loop on boot",
+    title: "dual-booting from one lk2nd menu",
     summary:
-      "Modifying the kernel image tripped Android Verified Boot 2.0 cryptographic tree validation, sending the tablet into recovery. Fix: authored a patched vbmeta.img with flag --flags 2 disabling verification checks entirely.",
-    codeDiff: `- fastboot flash boot patched_boot.img\n- # RESULT: Bootloop into Android Recovery (AVB verification failure)\n+ avbtool make_vbmeta_image \\\n+     --flags 2 \\\n+     --padding_size 4096 \\\n+     vbmeta_disabled.img\n+ fastboot --disable-verity --disable-verification flash vbmeta vbmeta_disabled.img`,
-    takeaway: "AVB 2.0 must be disarmed at the root hash tree before flashing modified kernel images."
+      "Booting both Arch Linux ARM (XFCE) and LineageOS 23.2 (Android 16) from a single lk2nd menu without changing the partition table or touching Samsung's bootloader or stock recovery.",
+    codeDiff: `Arch path:      extlinux on a shared partition\nLineageOS path: second image in the same boot partition\nKernel:         one shared Linux 7.2.8 build for both OSes\nBase work:      Y. Shahrabani's SM-T290 (gtowifi) lk2nd packaging`,
+    takeaway: "Keeping the bootloader, partition table, and stock recovery intact keeps recovery straightforward."
   },
   {
     tag: "C",
-    title: "framebuffer black screen",
+    title: "hardware opengl on the arch desktop",
     summary:
-      "The Arch Linux kernel booted, but the Qualcomm display driver kept backlight off without Android SurfaceFlinger. Fix: configured native fbcon framebuffer console redirection directly in the kernel commandline arguments with forced panel power-on sequencing.",
-    codeDiff: `- bootargs = "console=ttyMSM0,115200n8 root=/dev/mmcblk0p59"\n- # RESULT: Kernel boots over UART, but LCD backlight never turns on\n+ bootargs = "console=tty0 fbcon=rotate:0 video=DSI-1:800x1280 msm_drm.dsi_panel=1 panel_power=on root=/dev/mmcblk0p59 rw"`,
-    takeaway: "OEM DSI display panels remain disabled by default unless explicitly powered in kernel commandline arguments."
+      "Getting a hardware-accelerated XFCE desktop running on Arch Linux ARM on top of Yaron Shahrabani's Adreno/Freedreno kernel support. Mesa freedreno reports FD505 and reaches an OpenGL ES benchmark score around 114 at 800x600.",
+    codeDiff: `Desktop:        Arch Linux ARM (XFCE)\nOpenGL driver:  Mesa freedreno (reports FD505)\nBenchmark:      OpenGL ES score ~114 at 800x600 (single unit)\nBase work:      Adreno/Freedreno & CPU-topology support by Y. Shahrabani`,
+    takeaway: "Hardware OpenGL works on the Arch desktop alongside the shared Linux 7.2.8 kernel."
   },
   {
     tag: "D",
-    title: "touchscreen matrix inverted",
+    title: "limits and what is not working yet",
     summary:
-      "The FocalTech FT5446 touch driver loaded, but coordinates on the portrait panel were transposed 90 degrees with inverted Y-axis. Fix: authored a custom udev rule and libinput calibration matrix mapped to the physical panel geometry.",
-    codeDiff: `- # Raw driver reports unrotated sensor orientation\n- /dev/input/event2: ABS_X=[0..800], ABS_Y=[0..1280]\n+ # /etc/udev/rules.d/99-touchscreen.rules\n+ ENV{ID_INPUT_TOUCHSCREEN}=="1", \\\n+   ENV{LIBINPUT_CALIBRATION_MATRIX}="0 -1 1 1 0 0 0 0 1"`,
-    takeaway: "Direct Linux bring-up on Android hardware requires manual matrix calibration for portrait DSI panels."
+      "Being plain about gaps on this single-unit setup: audio does not work on this kernel (no sound card), cameras/sensors/LTE/suspend are not verified, power draw and battery life were not measured, clean power-off with USB unplugged is not yet verified, and there is no stock One UI comparison.",
+    codeDiff: `Not working:    Audio on this kernel (no sound card)\nNot verified:   Cameras, sensors, LTE, suspend, unplugged clean power-off\nNot measured:   Power draw, battery life, stock One UI comparison\nScope:          Single SM-T295 unit only (measured 2026-11-24)`,
+    takeaway: "Report what is verified on the current kernel and leave unverified items clearly open."
   }
 ];
 
@@ -178,13 +178,13 @@ export function ZucchiniLinuxCaseStudy() {
               ACTIVE // HARDWARE
             </span>
             <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
-              Qualcomm MSM8937
+              Qualcomm SDM429
             </span>
             <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
               Arch Linux ARM64
             </span>
             <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
-              AVB 2.0 Bypass
+              lk2nd Dual-Boot
             </span>
           </div>
           <div
@@ -199,10 +199,10 @@ export function ZucchiniLinuxCaseStudy() {
             }}
           >
             <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
-              LineageOS GSI Fallback
+              LineageOS 23.2 (Android 16)
             </span>
             <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
-              EDL Sahara 9008
+              One 7.2.8 Kernel
             </span>
           </div>
 
@@ -213,7 +213,7 @@ export function ZucchiniLinuxCaseStudy() {
                 <span className="inline-block border-3 sm:border-4 border-[#FF5C8A] rounded-full px-3 sm:px-5 -rotate-2">
                   ZUCCHINI-LINUX
                 </span>{" "}
-                - Bare-Metal Bring-Up
+                - SM-T295 Dual-Boot
               </h1>
               <svg
                 viewBox="0 0 480 20"
@@ -233,26 +233,27 @@ export function ZucchiniLinuxCaseStudy() {
             </div>
           </div>
 
-          {/* Research Paper Callout Banner */}
+          {/* Technical Build Log Callout Banner */}
           <div className="my-6 border-3 border-[#0B3D2E] bg-[#FFF8D6] p-4 shadow-[4px_4px_0_#0B3D2E] flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
                 <span className="font-pixel text-[9px] bg-[#FF5C8A] text-[#0B3D2E] border border-[#0B3D2E] px-2 py-0.5 font-bold">
-                  SYSTEMS PREPRINT // NOVEMBER 2026
+                  TECHNICAL BUILD LOG // NOVEMBER 2026
                 </span>
                 <span className="font-mono text-xs text-[#0B3D2E]/75 font-semibold">
-                  16 MIN READ · EMPIRICAL HARDWARE BRING-UP
+                  6 MIN READ · SM-T295 DUAL-BOOT NOTES
                 </span>
               </div>
               <div className="font-mono text-xs sm:text-sm font-bold text-[#0B3D2E] leading-snug">
-                Dual-Booting Mainline Linux and Android on a Vendor-Locked Qualcomm Tablet (SM-T295)
+                Booting Arch Linux and LineageOS from one menu on a locked Samsung tablet
               </div>
             </div>
             <Link
               href="/blog/sm-t295-linux-bringup"
-              className="btn font-pixel text-xs px-4 py-2.5 bg-[#0B3D2E] text-[#FFD93B] border-2 border-[#0B3D2E] shadow-[3px_3px_0_#FF5C8A] hover:scale-105"
+              style={{ backgroundColor: "#0B3D2E", color: "#FFD93B" }}
+              className="btn font-pixel text-xs px-4 py-2.5 border-2 border-[#0B3D2E] shadow-[3px_3px_0_#FF5C8A] hover:scale-105"
             >
-              READ FULL PAPER →
+              READ BUILD LOG →
             </Link>
           </div>
 
@@ -277,7 +278,7 @@ export function ZucchiniLinuxCaseStudy() {
               color: "#0B3D2E",
             }}
           >
-            OEM tablets are designed as disposable media consumption slabs locked to obsolete Android versions with zero native kernel control. The Samsung Galaxy Tab A (SM-T295) ships with an enforced Knox bootloader and locked Knox partitions. <span style={{ background: "#FF5C8A55", padding: "0 4px" }}>Hardware you can't install Linux on isn't hardware you own: turning locked ARM64 silicon into a daily-driver Arch workstation.</span>
+            Consumer tablets routinely outlive their vendor updates. On a Samsung Galaxy Tab A 8.0 LTE (SM-T295, Snapdragon 429), this project boots Arch Linux ARM (XFCE) and LineageOS 23.2 (Android 16) from one lk2nd menu running one shared Linux 7.2.8 kernel build, while leaving Samsung&apos;s bootloader, partition table, and stock recovery untouched. <span style={{ background: "#FF5C8A55", padding: "0 4px" }}>Built on Yaron Shahrabani&apos;s SM-T290 (gtowifi) LineageOS 23.2 and Linux 7.2.8 work.</span>
           </p>
 
           {/* ── 4 BOXES SCHEMATIC CONTAINER WITH INTERACTIVE INSPECTOR ── */}
@@ -350,14 +351,14 @@ export function ZucchiniLinuxCaseStudy() {
             <div key={replayKey} className={!isIntersecting ? "pipeline-paused" : ""}>
               <svg
                 role="img"
-                aria-label="Schematic: Qualcomm Sahara EDL to Bootloader Patch, Initramfs Switcher, and Dual OS Userland"
+                aria-label="Schematic: Untouched Samsung Bootloader to lk2nd Dual-Boot Menu, Shared Linux 7.2.8 Kernel, and Arch Linux + LineageOS 23.2"
                 viewBox="0 0 940 230"
                 style={{ width: "100%", display: "block" }}
               >
                 {/* Subtle internal guideline */}
 
 
-                {/* ── Box 1: edl 9008 dump (x: 24 to 184) ── */}
+                {/* ── Box 1: s-boot p16 untouched (x: 24 to 184) ── */}
                 <g
                   onClick={() => setSelectedStage(0)}
                   style={{ cursor: "pointer" }}
@@ -396,7 +397,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fontWeight={selectedStage === 0 ? "bold" : "normal"}
                     style={{ animationDelay: "0.8s" }}
                   >
-                    edl 9008 dump
+                    stock bootloader
                   </text>
                   <text
                     className="fi"
@@ -407,7 +408,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fill="#0B3D2E"
                     style={{ animationDelay: "1.0s" }}
                   >
-                    qualcomm sahara
+                    never written
                   </text>
                   <text
                     className="fi"
@@ -419,7 +420,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "1.2s" }}
                   >
-                    firehose raw eMMC
+                    download mode intact
                   </text>
                   <text
                     className="fi"
@@ -432,7 +433,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "1.4s" }}
                   >
-                    low-level dump
+                    samsung bootloader
                   </text>
                 </g>
 
@@ -449,7 +450,7 @@ export function ZucchiniLinuxCaseStudy() {
                   style={{ animationDelay: "1.8s" }}
                 />
 
-                {/* ── Box 2: bootloader disarm (x: 266 to 476) ── */}
+                {/* ── Box 2: lk2nd dual-boot menu (x: 266 to 476) ── */}
                 <g
                   onClick={() => setSelectedStage(1)}
                   style={{ cursor: "pointer" }}
@@ -488,7 +489,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fontWeight={selectedStage === 1 ? "bold" : "normal"}
                     style={{ animationDelay: "3.2s" }}
                   >
-                    bootloader patch
+                    one lk2nd menu
                   </text>
                   <text
                     className="fi"
@@ -499,7 +500,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fill="#0B3D2E"
                     style={{ animationDelay: "3.4s" }}
                   >
-                    • AVB 2.0 disarmed
+                    • Arch via extlinux
                   </text>
                   <text
                     className="fi"
@@ -510,7 +511,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fill="#0B3D2E"
                     style={{ animationDelay: "3.6s" }}
                   >
-                    • dm-verity disabled
+                    • LineageOS image
                   </text>
                   <text
                     className="fi"
@@ -521,7 +522,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fill="#0B3D2E"
                     style={{ animationDelay: "3.8s" }}
                   >
-                    • unlocked execution
+                    • no repartitioning
                   </text>
                   <text
                     className="fi"
@@ -534,7 +535,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "4.0s" }}
                   >
-                    abl / xbl patched
+                    second-stage loader
                   </text>
                 </g>
 
@@ -551,7 +552,7 @@ export function ZucchiniLinuxCaseStudy() {
                   style={{ animationDelay: "4.4s" }}
                 />
 
-                {/* ── Box 3: initramfs dual-boot (x: 558 to 768) ── */}
+                {/* ── Box 3: shared 7.2.8 kernel (x: 558 to 768) ── */}
                 <g
                   onClick={() => setSelectedStage(2)}
                   style={{ cursor: "pointer" }}
@@ -590,7 +591,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fontWeight={selectedStage === 2 ? "bold" : "normal"}
                     style={{ animationDelay: "5.6s" }}
                   >
-                    dual-boot menu
+                    one 7.2.8 kernel
                   </text>
                   <text
                     className="fi"
@@ -601,7 +602,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fill="#0B3D2E"
                     style={{ animationDelay: "5.8s" }}
                   >
-                    volume key interrupt
+                    shared by both OSes
                   </text>
                   <text
                     className="fi"
@@ -612,7 +613,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fill="#0B3D2E"
                     style={{ animationDelay: "6.0s" }}
                   >
-                    fbcon visual prompt
+                    Mesa freedreno FD505
                   </text>
                   <text
                     className="fi"
@@ -624,7 +625,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "6.2s" }}
                   >
-                    payload switcher
+                    recovery untouched
                   </text>
                   <text
                     className="fi"
@@ -637,7 +638,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "6.4s" }}
                   >
-                    initramfs hook
+                    linux 7.2.8
                   </text>
                 </g>
 
@@ -732,7 +733,7 @@ export function ZucchiniLinuxCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "8.5s" }}
                   >
-                    bare-metal
+                    dual-boot
                   </text>
                 </g>
               </svg>
@@ -840,7 +841,7 @@ export function ZucchiniLinuxCaseStudy() {
             </h2>
           </div>
           <p className="m-0 mb-4 font-hand text-lg sm:text-xl text-[#0B3D2E]">
-            Reverse engineering and bare-metal bring-up on Qualcomm MSM8937 hardware:
+            SM-T295 integration and measurement on Qualcomm SDM429 hardware (built on Y. Shahrabani&apos;s SM-T290 base):
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3.5 mb-8">
@@ -871,7 +872,7 @@ export function ZucchiniLinuxCaseStudy() {
               3. problems i had to crack
             </h2>
             <span className="font-mono text-[10px] sm:text-[11px] text-[#0B3D2E] font-bold">
-              Click card to view root cause & code diff
+              Click card to view technical summary
             </span>
           </div>
 
@@ -902,7 +903,7 @@ export function ZucchiniLinuxCaseStudy() {
                         isExpanded ? "bg-[#FF5C8A] text-[#0B3D2E]" : "bg-[#0B3D2E] text-[#FFD93B]"
                       }`}
                     >
-                      {isExpanded ? "▲ HIDE" : "▼ DIFF"}
+                      {isExpanded ? "▲ HIDE" : "▼ NOTES"}
                     </span>
                   </div>
 
@@ -910,11 +911,11 @@ export function ZucchiniLinuxCaseStudy() {
                     {prob.summary}
                   </p>
 
-                  {/* Expandable Engineering Code Diff Drawer */}
+                  {/* Expandable Engineering Summary Drawer */}
                   {isExpanded && (
                     <div className="mt-3 pt-3 border-t-2 border-dashed border-[#0B3D2E44]">
                       <span className="block font-mono text-[10px] font-bold text-[#0B3D2E] mb-1">
-                        FIX DIFF & TERMINAL LOGS:
+                        KEY FACTS:
                       </span>
                       <pre className="m-0 p-2.5 sm:p-3 bg-[#06231A] text-[#A7F3D0] font-mono text-[10px] sm:text-[11px] leading-relaxed border border-[#0B3D2E] overflow-x-auto max-w-full whitespace-pre-wrap break-words">
                         {prob.codeDiff}
@@ -934,10 +935,10 @@ export function ZucchiniLinuxCaseStudy() {
             {/* Interactive Sticky note */}
             <div
               className="bg-[#FFF8D6] border-3 border-[#FF5C8A] p-3 sm:p-4 max-w-full sm:max-w-[460px] -rotate-1 sm:-rotate-2 shadow-[4px_4px_0_#0B3D2E] sm:shadow-[6px_6px_0_#0B3D2E] hover:rotate-0 hover:scale-[1.01] transition-transform cursor-pointer"
-              title="Click to see open-source hardware notes"
+              title="Project attribution and build log notes"
             >
               <p className="m-0 font-hand text-lg sm:text-xl leading-snug text-[#0B3D2E]">
-                <strong>OPEN HARDWARE PROJECT.</strong> Full bring-up logs, EDL scripts, and kernel patches documented.
+                <strong>HARDWARE BUILD LOG.</strong> Built on Yaron Shahrabani&apos;s SM-T290 (gtowifi) LineageOS 23.2 and Linux 7.2.8 work. A longer technical write-up is in preparation.
               </p>
             </div>
 
