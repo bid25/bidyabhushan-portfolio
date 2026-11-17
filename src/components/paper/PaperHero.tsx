@@ -18,7 +18,7 @@ export function PaperHero({
   subtitle,
   meta,
   pdf,
-  docRef = "DOC. REF: WP-2026-07 // NBER RECOMPOSITION",
+  docRef,
 }: PaperHeroProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -31,9 +31,11 @@ export function PaperHero({
           <span>{kicker}</span>
         </div>
 
-        <div className="font-pixel text-[10px] text-[#0B3D2E]/70">
-          {docRef}
-        </div>
+        {docRef && (
+          <div className="font-pixel text-[10px] text-[#0B3D2E]/70">
+            {docRef}
+          </div>
+        )}
       </div>
 
       {/* Main Title with Variable Proximity */}
