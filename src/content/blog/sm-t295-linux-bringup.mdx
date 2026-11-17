@@ -1,0 +1,103 @@
+export const metadata = {
+  title: "Booting Arch Linux and LineageOS from one menu on a locked Samsung tablet",
+  subtitle:
+    "A technical build log on running two operating systems from one lk2nd menu on a shared Linux 7.2.8 kernel",
+  slug: "sm-t295-linux-bringup",
+  kind: "Technical Build Log",
+  date: "2026-11-24",
+  readingTime: "6 min read",
+  summary:
+    "Build log from booting Arch Linux ARM (XFCE) and LineageOS 23.2 (Android 16) from one lk2nd menu on one shared Linux 7.2.8 kernel on a Samsung Galaxy Tab A 8.0 LTE (SM-T295, Snapdragon 429), built on Yaron Shahrabani's SM-T290 work.",
+  topics: ["Linux 7.2.8", "Snapdragon 429", "lk2nd", "Arch Linux ARM", "LineageOS 23.2"],
+  series: "TECHNICAL BUILD LOG // HARDWARE NOTES",
+  badge: "BUILD LOG",
+  isBlogPost: true,
+};
+
+A longer technical write-up is in preparation. This post is a short build log summarizing what I set up on a Samsung Galaxy Tab A 8.0 LTE (SM-T295, Snapdragon 429), what I checked on hardware, and what still does not work.
+
+## 1. Why this tablet
+
+Older budget tablets usually end up in a drawer long before the screen or battery actually fails. The 2019 Samsung Galaxy Tab A 8.0 LTE (SM-T295) is a typical case: a Snapdragon 429 board that is modest by modern standards, yet still plenty capable of running a lightweight desktop or a current Android build.
+
+I wanted to see whether the same tablet could boot both Arch Linux ARM with an XFCE desktop and LineageOS 23.2 (Android 16) from a single boot menu, running one shared Linux 7.2.8 kernel build, while respecting three strict safety rules: never write Samsung's bootloader, never change the partition table, and leave Samsung stock recovery untouched. Keeping those parts alone meant I could return to a known state whenever an experiment went sideways.
+
+## 2. The starting point and credit to Yaron
+
+I did not start from a blank screen. The foundation for this build is Yaron Shahrabani's public work on the Wi-Fi sibling of this tablet, the SM-T290, published under [github.com/yarons](https://github.com/yarons) (`gtowifi_lineageos` and `linux_msm89x7`).
+
+Yaron's SM-T290 LineageOS 23.2 and Linux 7.2.8 work already solved several of the hardest platform pieces: the CPU-topology fix for this silicon, Adreno/Freedreno graphics support, and the `lk2nd` packaging approach that lets a second-stage loader boot cleanly behind Samsung's stock bootloader. Without that foundation, bringing up a recent kernel and Android 16 userland on this board would have been a much longer detour.
+
+## 3. What I built on top
+
+Building on Yaron's SM-T290 work, my part focused on porting and integrating it for the SM-T295 (LTE) model and turning it into a clean two-OS setup on one device.
+
+Both operating systems launch from one `lk2nd` menu using one shared Linux 7.2.8 kernel build. When I pick Arch Linux ARM, `lk2nd` hands off through `extlinux` on a shared partition and brings up an XFCE desktop. When I pick LineageOS 23.2, `lk2nd` boots a second image stored inside the same boot partition. Samsung's bootloader stays untouched, the partition table stays unchanged, and stock recovery remains right where Samsung put it.
+
+<figure className="my-8 border-3 border-[#0B3D2E] bg-[#FFF8D6] p-3 sm:p-4 shadow-[4px_4px_0_#0B3D2E]">
+  <img
+    src="/images/zucchini-paper/img-001.png"
+    alt="lk2nd boot menu on the Samsung Galaxy Tab A 8.0 showing Linux and Lineage options"
+    className="w-full max-w-[420px] mx-auto border-2 border-[#0B3D2E] block"
+  />
+  <figcaption className="mt-3 font-mono text-xs text-[#0B3D2E] leading-relaxed">
+    The single lk2nd boot menu running on the Samsung Galaxy Tab A 8.0 2019, offering both Linux and Lineage alongside standard lk2nd utility actions.
+  </figcaption>
+</figure>
+
+On top of the dual-boot path itself, I got a hardware-accelerated Arch XFCE desktop running, measured both operating systems on the same tablet and kernel, and tested an assumption I had made earlier about Samsung's bootloader behavior. On the recovery side, Download Mode worked every time after flashing modified boot images, and restoring known-good images worked cleanly too. To be transparent about the boundary of that claim: I did not run a deliberate bad-image drill to test worst-case failure handling.
+
+<figure className="my-8 border-3 border-[#0B3D2E] bg-[#FFF8D6] p-3 sm:p-4 shadow-[4px_4px_0_#0B3D2E]">
+  <img
+    src="/images/zucchini-paper/img-010.png"
+    alt="Arch Linux ARM XFCE desktop running on the Samsung Galaxy Tab A 8.0 LTE"
+    className="w-full max-w-[680px] mx-auto border-2 border-[#0B3D2E] block"
+  />
+  <figcaption className="mt-3 font-mono text-xs text-[#0B3D2E] leading-relaxed">
+    Arch Linux ARM running XFCE on the SM-T295. Note: this photo is from an earlier software-rendered build before moving to the shared Linux 7.2.8 kernel with Mesa freedreno hardware OpenGL; the on-screen kernel and renderer text in this photo is outdated.
+  </figcaption>
+</figure>
+
+<figure className="my-8 border-3 border-[#0B3D2E] bg-[#FFF8D6] p-3 sm:p-4 shadow-[4px_4px_0_#0B3D2E]">
+  <img
+    src="/images/zucchini-paper/img-013.png"
+    alt="LineageOS lock screen running on the Samsung Galaxy Tab A 8.0 LTE"
+    className="w-full max-w-[420px] mx-auto border-2 border-[#0B3D2E] block"
+  />
+  <figcaption className="mt-3 font-mono text-xs text-[#0B3D2E] leading-relaxed">
+    LineageOS running on the same SM-T295 unit, launched from the same lk2nd boot menu.
+  </figcaption>
+</figure>
+
+## 4. What surprised me
+
+The most useful lesson came from proving my own hypothesis wrong. Early on, I expected that adding a PMIC ID property to the `lk2nd` device tree would stop Samsung's bootloader from merging its vendor overlay before hand-off.
+
+Instead of leaving that as an untested explanation, I built two boot images that were identical except for that single PMIC ID property and tested both on the tablet. Both images behaved the exact same way: each one booted both Arch Linux and LineageOS 3 of 3 times, and the device tree handed over by the bootloader was consistent with Samsung's vendor overlay being merged either way. In short, the PMIC ID property is not what makes this setup work. Testing a neat story on real hardware and watching it fall apart was well worth the time.
+
+## 5. What it costs and gains
+
+Because both operating systems share the exact same Linux 7.2.8 kernel build on the same unit, I ran a set of checks on 2026-11-24 to get a rough sense of the trade-offs between the desktop Linux userland and Android 16. Treat every figure below as approximate and specific to one single device; the full methodology and dataset are being held back while the longer write-up is prepared.
+
+At idle, Arch Linux ARM with XFCE uses about 12% less RAM than LineageOS 23.2: roughly 990 MiB on Arch compared with roughly 1130 MiB on LineageOS, and LineageOS also keeps around 190 MiB in compressed swap on top of that. On startup, Arch reaches its desktop about 30 seconds sooner than LineageOS reaches its launcher, though it is important to note that the readiness endpoints differ between a lightweight X11 desktop and an Android shell.
+
+Graphics acceleration works on Arch through Mesa freedreno, which reports `FD505` on this hardware. In an OpenGL ES benchmark at 800x600, Arch scored around 114. Again, this is a single-unit snapshot without a stock One UI baseline, so it is best read as a practical sanity check rather than a broad benchmark study.
+
+## 6. What doesn't work yet
+
+A dual-boot build log is only useful if the rough edges are listed right next to the working parts. On this Linux 7.2.8 kernel build:
+
+- **Audio does not work:** no sound card comes up on this kernel.
+- **Unverified hardware:** cameras, sensors, LTE cellular data, and suspend have not been verified.
+- **No power measurements:** power draw and battery life were not measured.
+- **Power-off caveat:** clean power-off with the USB cable unplugged is not yet verified.
+- **Limited scope:** everything was tested on one physical SM-T295 unit, and there is no comparison against stock Samsung One UI.
+
+## 7. What's next
+
+Right now the priority is finishing the longer technical write-up cleanly and sharing the draft with Yaron Shahrabani before publishing anything further. On the hardware side, the open items are clear: digging into why no sound card registers on this kernel, verifying clean power-off without USB attached, checking suspend and the remaining peripherals (cameras, sensors, and LTE), and eventually collecting proper power measurements instead of guessing battery life.
+
+---
+
+**Credits:** Built on Yaron Shahrabani's SM-T290 LineageOS 23.2 and Linux 7.2.8 work ([github.com/yarons](https://github.com/yarons): `gtowifi_lineageos`, `linux_msm89x7`).
+
