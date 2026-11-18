@@ -2,24 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Research Papers, Monographs & Writing",
+  title: "Blog, Build Logs & Writing",
   description:
-    "Working papers, bare-metal hardware monographs, and technical postmortems by Bidya Bhushan Nanda. Empirical data on engineering economics and systems bring-up.",
+    "Technical build logs, systems notes, and essays by Bidya Bhushan Nanda on Linux hardware integration and software engineering economics.",
   alternates: {
     canonical: "/blog",
   },
   openGraph: {
-    title: "Research Papers & Systems Monographs | Bidya Bhushan Nanda",
+    title: "Blog & Technical Writing | Bidya Bhushan Nanda",
     description:
-      "Empirical research monographs on ARM64 Linux second-stage bootloader bring-up and labour-market economics under AI capability benchmarks.",
+      "Hardware build logs on ARM64 Linux dual-booting and essays on software engineering economics.",
     url: "https://www.bidyabhushan.in/blog",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Research & Blog Dossiers | Bidya Bhushan Nanda",
+    title: "Blog & Build Logs | Bidya Bhushan Nanda",
     description:
-      "Systems monographs, second-stage bootloaders, and engineering economics papers.",
+      "Technical build logs, ARM64 Linux notes, and engineering essays.",
   },
 };
 
@@ -32,33 +32,35 @@ const posts = [
     subtitle:
       "AI, the Jevons Paradox, and the Bifurcation of the Engineering Labour Market",
     description:
-      "AI will not make engineers obsolete, but it removes the rung of the ladder they used to climb. A rigorous synthesis of labour-market data, capability benchmarks, and production economics.",
+      "AI will not make engineers obsolete, but it removes the rung of the ladder they used to climb. A synthesis of labour-market data, capability benchmarks, and production economics.",
     readingTime: "24 MIN READ",
-    handwrittenNote: "flagship paper - read this first!",
+    handwrittenNote: "flagship essay - start here!",
     topics: ["AI", "LABOUR MARKETS", "SOFTWARE ENGINEERING"],
-    status: "PREPRINT DRAFT",
+    status: "WORKING PAPER",
     statusBg: "#FF5C8A",
+    ctaLabel: "OPEN DOSSIER",
     isComingSoon: false,
   },
   {
     slug: "sm-t295-linux-bringup",
-    dossier: "DOSSIER 02 // SYSTEMS MONOGRAPH",
+    dossier: "POST 02 // BUILD LOG",
     date: "NOV 2026",
-    title: "DUAL-BOOTING MAINLINE LINUX & ANDROID",
+    title: "BOOTING ARCH LINUX & LINEAGEOS FROM ONE MENU",
     subtitle:
-      "A Second-Stage Bootloader Bring-Up of the Samsung Galaxy Tab A 8.0 (SM-T295)",
+      "A build log from running two operating systems on one shared Linux 7.2.8 kernel on a locked Samsung Galaxy Tab A 8.0 LTE",
     description:
-      "Dual-booting near-mainline Linux 7.1.3 and LineageOS 21 on a vendor-locked Qualcomm SDM429 tablet. S-Boot PMIC matching, 199 MiB idle memory, and bare-metal hardware bring-up.",
-    readingTime: "16 MIN READ",
-    handwrittenNote: "published preprint: read the bring-up paper!",
-    topics: ["MOBILE LINUX", "QUALCOMM SDM429", "LK2ND", "DUAL BOOT"],
-    status: "PUBLISHED PREPRINT",
+      "Build log: Arch Linux ARM (XFCE) and LineageOS 23.2 booting from one lk2nd menu on a shared Linux 7.2.8 kernel on a Samsung SM-T295, built on Y. Shahrabani's SM-T290 work.",
+    readingTime: "6 MIN READ",
+    handwrittenNote: "build log: two OSes, one menu!",
+    topics: ["LINUX 7.2.8", "SNAPDRAGON 429", "LK2ND", "DUAL BOOT"],
+    status: "BUILD LOG",
     statusBg: "#FF5C8A",
+    ctaLabel: "READ POST",
     isComingSoon: false,
   },
   {
     slug: "hoshcare-bringup-notes",
-    dossier: "DOSSIER 03 // FIELD LOG",
+    dossier: "POST 03 // FIELD LOG",
     date: "JUN 2026",
     title: "BUILDING OFFLINE-FIRST MEDICAL OCR",
     subtitle:
@@ -70,6 +72,7 @@ const posts = [
     topics: ["REACT NATIVE", "GEMINI API", "EXPO", "SQLITE CACHE"],
     status: "UPCOMING DRAFT",
     statusBg: "#FFD93B",
+    ctaLabel: "UPCOMING DRAFT",
     isComingSoon: true,
   },
 ];
@@ -165,7 +168,7 @@ export default function BlogPage() {
               {/* Action footer */}
               <div className="font-bold border-t-3 border-dashed border-[#0B3D2E] pt-3 text-sm flex items-center justify-between text-[#0B3D2E] mt-auto">
                 <span className="font-pixel text-[10px]">
-                  {post.isComingSoon ? "UPCOMING DRAFT" : "OPEN DOSSIER"}
+                  {post.isComingSoon ? "UPCOMING DRAFT" : post.ctaLabel}
                 </span>
                 {post.isComingSoon ? (
                   <span className="font-pixel text-[8px] px-1.5 py-0.5 bg-[#FFD93B] border border-[#0B3D2E] text-[#0B3D2E]">
