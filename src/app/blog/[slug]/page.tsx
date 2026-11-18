@@ -30,6 +30,7 @@ interface PostMeta {
   badge?: string;
   docRef?: string;
   citation?: string;
+  isBlogPost?: boolean;
 }
 
 interface MDXModule {
@@ -73,8 +74,8 @@ export async function generateMetadata({
             slug === "sm-t295-linux-bringup"
               ? "/images/zucchini-paper/img-001.png"
               : "/opengraph-image.jpg",
-          width: 1200,
-          height: 630,
+          width: slug === "sm-t295-linux-bringup" ? 1051 : 1200,
+          height: slug === "sm-t295-linux-bringup" ? 1500 : 630,
           alt: metadata.title,
         },
       ],
@@ -124,31 +125,17 @@ export default async function BlogPostPage({
     });
   }
 
+  const isBlogPost = Boolean(metadata.isBlogPost || slug === "sm-t295-linux-bringup");
+
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
+    "@type": isBlogPost ? "BlogPosting" : "ScholarlyArticle",
     headline: metadata.title,
     description: metadata.summary,
     author: {
       "@type": "Person",
       name: "Bidya Bhushan Nanda",
-      alternateName: [
-        "Bidya",
-        "Bidya Bhushan",
-        "Vidya",
-        "Vidya Bhushan",
-        "Vidya Bushan",
-        "Bidya Bhusan",
-        "Bidyabhushan",
-        "Bidyabhushan Nanda",
-        "Vidyabhushan",
-        "Vidyabhushan Nanda",
-        "Bidyabhusan",
-        "Vidyabhusan",
-        "Bidya Nanda",
-        "Vidya Nanda",
-        "bid25",
-      ],
+      alternateName: ["Bidya Bhushan Nanda", "bid25"],
       url: "https://www.bidyabhushan.in",
     },
     datePublished: metadata.date,
@@ -168,21 +155,27 @@ export default async function BlogPostPage({
           href="/blog"
           className="btn inline-flex items-center gap-2 font-pixel text-xs px-3.5 py-2 bg-[#FFF6C2] text-[#0B3D2E] border-3 border-[#0B3D2E] shadow-[4px_4px_0_#0B3D2E]"
         >
-          ← ALL PAPERS &amp; DISPATCHES
+          {isBlogPost ? "← BACK TO BLOG" : "← ALL BLOG & WRITING"}
         </Link>
       </div>
 
-      {/* Main Archival Research Dossier Card */}
+      {/* Main Article Container */}
       <div className="un border-3 sm:border-4 border-[#0B3D2E] bg-[#FFFDF0] shadow-[5px_5px_0_#0B3D2E] sm:shadow-[12px_12px_0_#0B3D2E] p-3.5 sm:p-8 md:p-12 relative overflow-x-clip max-w-full">
-        {/* Archival Manuscript Header */}
+        {/* Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b-3 border-[#0B3D2E] pb-4 mb-8">
           <div className="font-pixel text-[10px] text-[#0B3D2E] flex items-center gap-2">
             <span className="inline-block w-2.5 h-2.5 bg-[#0B3D2E]"></span>
-            <span>{metadata.series || "MONOGRAPH SERIES // WORKING PAPER"}</span>
+            <span>
+              {metadata.series ||
+                (isBlogPost
+                  ? "TECHNICAL BUILD LOG // HARDWARE NOTES"
+                  : "MONOGRAPH SERIES // WORKING PAPER")}
+            </span>
           </div>
 
           <div className="font-pixel text-[10px] bg-[#FF5C8A] text-[#0B3D2E] border-2 border-[#0B3D2E] px-2.5 py-1 font-bold -rotate-2">
-            {metadata.badge || "PREPRINT DRAFT // FOR REVIEW"}
+            {metadata.badge ||
+              (isBlogPost ? "BUILD LOG" : "PREPRINT DRAFT // FOR REVIEW")}
           </div>
         </div>
 
@@ -193,64 +186,93 @@ export default async function BlogPostPage({
             title={metadata.title}
             subtitle={metadata.subtitle}
             meta={[published, "Bidya Bhushan Nanda", metadata.readingTime]}
-            pdf={metadata.pdf}
-            docRef={metadata.docRef || (slug === "sm-t295-linux-bringup" ? "DOC. REF: SYS-2026-11 // HARDWARE MONOGRAPH" : undefined)}
+            pdf={isBlogPost ? undefined : metadata.pdf}
+            docRef={
+              isBlogPost
+                ? undefined
+                : metadata.docRef || "DOC. REF: WP-2026-07 // NBER RECOMPOSITION"
+            }
           />
         </header>
 
-        {/* Archival Reading Note */}
-        <div className="mb-10 border-2 border-dashed border-[#0B3D2E] bg-[#FFF8D6] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 -rotate-[0.5deg]">
-          <div className="flex items-center gap-3">
-            <span className="font-pixel text-[10px] bg-[#0B3D2E] text-[#FFD93B] px-2 py-1 font-bold">
-              ABSTRACT NOTE
-            </span>
-            <span className="font-hand text-xl text-[#0B3D2E]">
-              &ldquo;{metadata.quote || "The durable human advantage is architectural intent, not implementation volume."}&rdquo;
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
-            {metadata.topics.map((t) => (
-              <span
-                key={t}
-                className="border border-[#0B3D2E] bg-[#FFFDF0] px-2 py-0.5 text-[#0B3D2E] font-bold"
-              >
-                #{t}
+        {/* Topics / Note Bar */}
+        {isBlogPost ? (
+          <div className="mb-10 border-2 border-dashed border-[#0B3D2E] bg-[#FFF8D6] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="font-pixel text-[10px] bg-[#0B3D2E] text-[#FFD93B] px-2 py-1 font-bold">
+                BUILD LOG
               </span>
-            ))}
+              <span className="font-mono text-xs sm:text-sm text-[#0B3D2E] font-bold">
+                Hardware notes and approximate single-unit findings (2026-11-24).
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              {metadata.topics.map((t) => (
+                <span
+                  key={t}
+                  className="border border-[#0B3D2E] bg-[#FFFDF0] px-2 py-0.5 text-[#0B3D2E] font-bold"
+                >
+                  #{t}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="mb-10 border-2 border-dashed border-[#0B3D2E] bg-[#FFF8D6] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 -rotate-[0.5deg]">
+            <div className="flex items-center gap-3">
+              <span className="font-pixel text-[10px] bg-[#0B3D2E] text-[#FFD93B] px-2 py-1 font-bold">
+                ABSTRACT NOTE
+              </span>
+              <span className="font-hand text-xl text-[#0B3D2E]">
+                &ldquo;{metadata.quote || "The durable human advantage is architectural intent, not implementation volume."}&rdquo;
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              {metadata.topics.map((t) => (
+                <span
+                  key={t}
+                  className="border border-[#0B3D2E] bg-[#FFFDF0] px-2 py-0.5 text-[#0B3D2E] font-bold"
+                >
+                  #{t}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
-        {/* Paper Body */}
+        {/* Body */}
         <div className="prose prose-stone max-w-none text-[#0B3D2E] font-mono leading-relaxed">
           <ProximityProvider>
             <MDXContent />
           </ProximityProvider>
         </div>
 
-        {/* Citation & Conclusion Box */}
+        {/* Footer & Citation (papers only) */}
         <div className="mt-16 border-t-3 border-[#0B3D2E] pt-8">
-          <div className="border-3 border-[#0B3D2E] bg-[#FFF8D6] p-5 shadow-[4px_4px_0_#0B3D2E]">
-            <div className="font-pixel text-[10px] text-[#0B3D2E] mb-2 font-bold">
-              SUGGESTED CITATION:
+          {!isBlogPost && (
+            <div className="border-3 border-[#0B3D2E] bg-[#FFF8D6] p-5 shadow-[4px_4px_0_#0B3D2E]">
+              <div className="font-pixel text-[10px] text-[#0B3D2E] mb-2 font-bold">
+                SUGGESTED CITATION:
+              </div>
+              <div className="font-mono text-xs sm:text-sm text-[#0B3D2E] leading-relaxed bg-[#FFFDF0] p-3 border-2 border-[#0B3D2E]">
+                {metadata.citation || (
+                  <>
+                    Nanda, B. B. ({new Date(metadata.date).getFullYear()}). &ldquo;{metadata.title}: {metadata.subtitle}.&rdquo; <i>Antigravity Systems Monograph WP-2026-07</i>. New Delhi: Maharaja Agrasen Institute of Technology.
+                  </>
+                )}
+              </div>
             </div>
-            <div className="font-mono text-xs sm:text-sm text-[#0B3D2E] leading-relaxed bg-[#FFFDF0] p-3 border-2 border-[#0B3D2E]">
-              {metadata.citation || (
-                <>
-                  Nanda, B. B. ({new Date(metadata.date).getFullYear()}). &ldquo;{metadata.title}: {metadata.subtitle}.&rdquo; <i>Antigravity Systems Monograph WP-2026-07</i>. New Delhi: Maharaja Agrasen Institute of Technology.
-                </>
-              )}
-            </div>
-          </div>
+          )}
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+          <div className={`${!isBlogPost ? "mt-8" : ""} flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs`}>
             <div>
-              © {new Date().getFullYear()} Bidya Bhushan Nanda. Licensed under CC BY-NC-ND 4.0.
+              © {new Date().getFullYear()} Bidya Bhushan Nanda.
             </div>
             <Link
               href="/blog"
               className="btn btn-dark inline-flex items-center justify-center font-pixel text-xs px-5 py-3"
             >
-              ← BACK TO BLOG DOSSIERS
+              ← BACK TO BLOG
             </Link>
           </div>
         </div>
