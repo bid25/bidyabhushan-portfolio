@@ -30,7 +30,7 @@ const skillsRow1 = [
   "Node.js",
   "NestJS",
   "ARM64 Linux Kernel",
-  "Bare-Metal Bringup",
+  "lk2nd / Linux Bring-Up",
   "Prisma",
   "Redis",
   "IoT",
@@ -162,9 +162,9 @@ export default function AboutPage() {
             <p className="m-0 font-mono text-base sm:text-lg font-medium leading-relaxed text-[#0B3D2E]">
               I am an electronics undergraduate at MAIT, Delhi (class of 2029) who
               fell in love with writing software. I am happiest working where
-              physical reality meets code: tracing signals from a sensor, shorting
-              test-points on bare silicon, or building offline-first apps that
-              people actually rely on every day.
+              physical reality meets code: tracing signals from a sensor,
+              debugging bootloaders and Linux kernels on real hardware, or
+              building offline-first apps that people actually rely on every day.
             </p>
 
             <p className="m-0 font-mono text-base sm:text-lg font-medium leading-relaxed text-[#0B3D2E]">
