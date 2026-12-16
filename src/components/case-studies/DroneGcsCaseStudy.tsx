@@ -238,39 +238,17 @@ export function DroneGcsCaseStudy() {
           </div>
 
           {/* 1. the problem */}
-          <h2
-            style={{
-              margin: "24px 0 8px",
-              fontFamily: "'Caveat', cursive",
-              fontSize: "38px",
-              fontWeight: "700",
-              color: "#0B3D2E",
-            }}
-          >
+          <h2 className="mt-4 sm:mt-6 mb-2 font-hand text-3xl sm:text-4xl font-bold text-[#0B3D2E]">
             1. the problem
           </h2>
-          <p
-            style={{
-              margin: "0 0 20px",
-              fontFamily: "'Caveat', cursive",
-              fontSize: "22px",
-              lineHeight: "1.45",
-              color: "#0B3D2E",
-            }}
-          >
+          <p className="m-0 mb-4 sm:mb-5 font-hand text-lg sm:text-[22px] leading-[1.4] sm:leading-[1.45] text-[#0B3D2E]">
             Legacy ground control stations (such as QGroundControl and Mission Planner) run monolithic Qt/C++ or 1.2 GB Electron runtimes where 1080p video decoding, high-rate telemetry, and vector maps share process threads. <span style={{ background: "#FF5C8A55", padding: "0 4px" }}>A video stall or garbage-collection pause during landing can freeze vehicle telemetry: decoupling flight-critical MAVLink communications from presentation via a 4-tier process topology in Rust and Tauri v2.</span>
           </p>
 
           {/* ── 4 BOXES SCHEMATIC CONTAINER WITH INTERACTIVE INSPECTOR ── */}
           <div
             ref={schematicRef}
-            style={{
-              margin: "20px 0 36px",
-              border: "3px solid #0B3D2E",
-              background: "#FFF8D6",
-              padding: "16px 20px 20px",
-              boxShadow: "4px 4px 0 #0B3D2E",
-            }}
+            className="my-4 sm:my-7 border-3 border-[#0B3D2E] bg-[#FFF8D6] p-3 sm:p-5 shadow-[4px_4px_0_#0B3D2E]"
           >
             {/* Top Toolbar: Interactive Controls */}
             <div
@@ -337,7 +315,7 @@ export function DroneGcsCaseStudy() {
                 role="img"
                 aria-label="Schematic: Physical Transport to Rust Core, Lock-Free IPC, and Cockpit Presentation"
                 viewBox="0 0 940 230"
-                className="w-full min-w-[620px] sm:min-w-0"
+                className="w-full min-w-[520px] sm:min-w-0"
                 style={{ display: "block" }}
               >
                 {/* ── Box 1: physical transport (x: 24 to 184) ── */}
