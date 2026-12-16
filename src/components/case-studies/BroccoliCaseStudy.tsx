@@ -211,6 +211,9 @@ export function BroccoliCaseStudy() {
             }}
           >
             <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
+              Vnear Labs
+            </span>
+            <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
               Expo EAS Build
             </span>
           </div>
@@ -937,7 +940,7 @@ export function BroccoliCaseStudy() {
               title="Click to view shipping notes"
             >
               <p className="m-0 font-hand text-xl sm:text-2xl leading-snug text-[#0B3D2E]">
-                <strong>SHIPPED PRODUCT.</strong> Available worldwide on{" "}
+                <strong>VNEAR LABS PRODUCT.</strong> Live worldwide on{" "}
                 <a
                   href="https://play.google.com/store/apps/details?id=com.bidyabhushan.mobile&pcampaignid=web_share"
                   target="_blank"
@@ -956,7 +959,7 @@ export function BroccoliCaseStudy() {
                 <tbody>
                   <tr>
                     <td className="border-2 border-[#0B3D2E] px-3 py-1.5 font-bold">PROJECT</td>
-                    <td className="border-2 border-[#0B3D2E] px-3 py-1.5 font-bold">BROCCOLI</td>
+                    <td className="border-2 border-[#0B3D2E] px-3 py-1.5 font-bold">BROCCOLI (VNEAR LABS)</td>
                   </tr>
                   <tr>
                     <td className="border-2 border-[#0B3D2E] px-3 py-1.5 font-bold">DRAWN BY</td>
