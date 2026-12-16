@@ -15,89 +15,103 @@ interface StageInfo {
 const habaneroStages: StageInfo[] = [
   {
     id: "stage-1",
-    title: "Chief Architect Intent DAG",
-    subtitle: "Topological Work-Order Decomposition",
-    role: "Decomposes high-level intent into strongly typed Work Orders, maps topological dependency waves, and computes SHA-256 contract hashes to freeze schemas.",
-    code: `// Chief Architect: Topological DAG wave resolution\nconst manifest = {\n  work_order_id: "WO-SYS-041",\n  target: "src/ring_buffer.c",\n  contract_hash: "4e9f7a22b8c9d1...", // Frozen SHA-256\n  dependencies: ["include/ring_buffer.h"],\n  invariants: ["_Alignas(64)", "memory_order_acquire/release"]\n};`,
-    invariant: "Contracts frozen at Chief Architect wave cannot be mutated by downstream worker agents.",
-    failureGuard: "Gate G0 halts pipeline immediately upon contract drift or schema interface divergence."
+    title: "Smart Auto-Router & Dual-Speed Compute",
+    subtitle: "Adaptive System 1 / System 2 Classification",
+    role: "Classifies prompts, attached files, and mic audio across multi-turn chat, macOS actions, vision OCR, media generation, or verified engineering pipelines, dynamically allocating fast direct answers vs hidden-scratchpad reasoning.",
+    code: `// core/engine.ts & core/router.ts
+const plan = classifyComputeMode(promptText, { hasFileContext, boost });
+// System 1 (fast direct actions): think = false (~1s latency)
+// System 2 (debugging, architecture, multi-step): think = true
+// Behavior flags: enforceToolCalls, bypassWebForDesktopActions`,
+    invariant: "Fast everyday actions avoid thinking-token latency; complex debugging escalates into System 2 reasoning automatically.",
+    failureGuard: "Optional hybrid web/cloud fallback fails gracefully to 100% local offline execution whenever disabled or offline."
   },
   {
     id: "stage-2",
-    title: "Parallel Specialized Workers",
-    subtitle: "C11 Systems & High-Craft Studio Workers",
-    role: "Independent specialized agents executing in concurrent waves: bare-metal C11 with atomics, single-file airgapped web apps, and parametric vector math.",
-    code: `// C11 Worker: Cache-line aligned SPSC lock-free ring buffer\ntypedef struct {\n    _Alignas(64) atomic_size_t head;\n    _Alignas(64) atomic_size_t tail;\n    _Alignas(64) uint8_t buffer[BUFFER_CAPACITY];\n} spsc_ring_buffer_t;\n// Formal memory_order_acquire and memory_order_release pairing`,
-    invariant: "Zero cloud network dependencies: 100% local Apple Silicon Metal execution.",
-    failureGuard: "Dynamic Metal memory governor caps active model RAM at <=7.5 GB, preventing OS swap thrashing."
+    title: "Verify & Bounded Repair Pipeline",
+    subtitle: "Objective Compiler, DB & Headless Browser Checks",
+    role: "Runs plan -> N candidates -> verify -> critique -> repair -> select. Never trusts single-shot local output: runs clang -std=c11, Python ast.parse, in-memory sqlite3 FTS5, SVG viewBox/DOM bounds, and Playwright mobile + WCAG contrast math.",
+    code: `$ habanero run "build responsive telemetry view" --n 2 --rounds 3
+[VERIFY:clang]     clang -std=c11 -Wall -Wextra -Werror + ASan/UBSan
+[VERIFY:browser]   375x812 & 1440x900: 0 horizontal overflow, 0 console errors
+[VERIFY:contrast]  per-element WCAG luminance >= 4.5:1 body / >= 3.0:1 large
+[SELECT]           score = verify.score * 0.6 + (rubric / 10) * 0.4`,
+    invariant: "Every artifact is scored objectively by real toolchains; diagnostic stderr and layout bounding boxes feed bounded repairs.",
+    failureGuard: "Critique-and-polish passes are re-verified end to end to reject any regression before promoting an output."
   },
   {
     id: "stage-3",
-    title: "G0-G7 Hardware Gate Gauntlet",
-    subtitle: "Apple Clang & Headless Playwright Audits",
-    role: "Executes real native tooling sequentially: xcrun clang -Werror, WCAG AAA 14:1 contrast ratio verification, and headless Playwright mobile layout shift tests.",
-    code: `$ xcrun clang -std=c11 -Wall -Wextra -Werror -Wpedantic \\\n    -Wstrict-prototypes -Wmissing-prototypes -c src/ring_buffer.c\n[PASS] Bare-metal compilation certified (0 errors, 0 warnings)\n$ npx playwright test tests/mobile_audit.spec.ts\n[PASS] Viewport 375x812: 0px overflow, CLS = 0.0000`,
-    invariant: "Code fails to certify if any gate fails or produces a single compiler warning.",
-    failureGuard: "Closed-loop AST repair engine intercepts compiler stderr and auto-synthesizes missing prototypes."
+    title: "Bitemporal Memory & Local MLX Media",
+    subtitle: "Provenance-Guarded SQLite FTS5 + 0 GB VRAM Unload",
+    role: "Pairs a bitemporal SQLite FTS5 personal memory and document vault with native Apple Silicon MLX media pipelines (Qwen3-VL vision, FLUX.1-schnell, FLUX.1-Kontext editing, mlx-whisper STT, DIS optical-flow & __frame(t) video) under strict unload discipline.",
+    code: `// core/memory.ts + core/media.ts + media/image.py
+// Memories track valid_from / invalid_at, provenance, and taint flags
+// Pre-media VRAM lock: lms unload --all before loading FLUX 4-bit
+// Post-run & idle hook: back to 0 GB VRAM at rest on 16 GB RAM`,
+    invariant: "Privacy blocklist beats allowlist (credentials & excluded repos blocked before tool reads); idle unified memory stays at 0 GB.",
+    failureGuard: "Sequential exclusive lock prevents LLM + diffusion co-residency from thrashing swap on 16 GB unified memory."
   },
   {
     id: "stage-4",
-    title: "Sovereign Airgap Certification",
-    subtitle: "Cryptographic Tamper-Proof Audit Seal",
-    role: "Stamps a unique local Sovereignty Seal (SOV-WH-*) backed by a SHA-256 audit manifest hash, certifying zero-defect, zero-telemetry local delivery.",
-    code: `// Tamper-proof Sovereignty Certificate\n{\n  "seal_id": "SOV-WH-2026-M5-0421",\n  "audit_hash": "e3b0c44298fc1c149afbf4c8996fb92427...",\n  "gates_passed": ["G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7"],\n  "outbound_requests": 0,\n  "status": "SOVEREIGN_CERTIFIED"\n}`,
-    invariant: "Delivery certified only when all 8 gates pass sequentially on local silicon.",
-    failureGuard: "Cryptographic seal invalidated if any output byte is mutated post-verification."
+    title: "Web Studio, Tailscale Remote & Eval Harness",
+    subtitle: "PIN-Authenticated Mobile Control + Statistical Model Gates",
+    role: "Serves a CSRF-guarded local Studio on 127.0.0.1 paired with Tailscale Serve HTTPS + 6-digit PIN mobile remote control. Evaluates adapters and router flags with cluster-aware McNemar tests, bootstrap intervals, and raw noise-floor gates.",
+    code: `// core/remote.ts & core/eval.ts
+// Mobile auth: 6-digit PIN -> HMAC-SHA256 HttpOnly cookie + rate limit
+// Eval modes: raw (temperature 0) vs full production router pipeline
+// Promotion gate: must beat measured raw noise floor across blind probes`,
+    invariant: "Foreign browser origins are rejected on state-changing localhost endpoints; model weight changes never promote on loss alone.",
+    failureGuard: "Staged versioned model directories + thermal/AC pmset preflight protect the live runtime from failed swaps."
   }
 ];
 
 const habaneroChecklist = [
-  "Multi-agent topological DAG scheduler",
-  "SHA-256 contract-hash freezing (Gate G0)",
-  "Apple Clang C11 compiler gate (Gate G2)",
-  "Headless Playwright mobile audit (Gate G5)",
-  "WCAG AAA 14:1 contrast checker (Gate G4)",
-  "C11 lock-free ring buffer (_Alignas(64))",
-  "Apple Silicon Metal memory governor (<=7.5 GB)",
-  "Closed-loop AST compiler self-repair",
-  "Tamper-proof Sovereignty Seal (SOV-WH-*)",
-  "100% airgapped zero-telemetry loopback",
-  "25/25 sovereign benchmark pass rate",
-  "Zero layout shift (CLS = 0.0000)"
+  "Smart Auto-Router (System 1 / System 2)",
+  "N-candidate plan -> verify -> repair -> select",
+  "clang -Werror + ASan/UBSan + Python AST checks",
+  "Playwright 375x812 overflow + WCAG contrast gate",
+  "0 GB VRAM at rest (auto-unload & idle timeout)",
+  "Bitemporal SQLite FTS5 memory & knowledge vault",
+  "FLUX.1-schnell & Kontext 4-bit local image suite",
+  "mlx-whisper STT + optical-flow & __frame(t) video",
+  "Provenance, taint & 3-tier privacy redaction",
+  "Tailscale private HTTPS + 6-digit PIN remote",
+  "Host/Origin/CSRF-hardened local Web Studio",
+  "Cluster McNemar & noise-floor eval harness"
 ];
 
 const habaneroProblems = [
   {
     tag: "A",
-    title: "interface drift in parallel sub-agents",
+    title: "16 gb unified memory swap stalls",
     summary:
-      "When multiple specialized sub-agents (Systems Worker, UI Worker, Vector Artist) executed in parallel, independent interpretation of schemas caused breaking API divergence at the integration gate. Fix: Implemented Chief Architect contract-hash freezing (Gate G0). All shared interfaces are SHA-256 hashed and frozen before execution waves launch.",
-    codeDiff: `- // Monolithic prompt or uncoordinated sub-agents\n- // Sub-agent 1: exports { type: "data", val: 42 }\n- // Sub-agent 2: expects { payload: { value: 42 } }\n- // RESULT: Schema mismatch at integration time!\n+ // Habanero: SHA-256 Contract Freezing at Chief Architect Gate\n+ const contractHash = sha256(JSON.stringify(workOrderSchema));\n+ freezeContract("work_order.json", contractHash);\n+ // Any sub-agent attempting to alter the contract triggers G0 hard halt`,
-    takeaway: "Multi-agent pipelines require deterministic schema freezing before parallel execution."
+      "Loading a 9B multimodal model, a coding model, and FLUX diffusion weights together on a 16 GB Apple Silicon machine stalled on swap for over 120 seconds. Fix: enforced an exclusive sequential run lock and automatic lms unload --all before MLX image/video jobs, returning VRAM to 0 GB at rest.",
+    codeDiff: `- // Concurrent LLM + diffusion residency on 16 GB unified memory\n- await loadLLM(); await loadFlux(); // > 120s OS swap stall\n+ // Sequential exclusive lock + explicit VRAM eviction\n+ await lmsUnloadAll(); // Free 100% unified RAM before MLX mflux\n+ try { await runFlux4Bit(opts); } finally { await unloadIdle(); }`,
+    takeaway: "Strict unload discipline makes multi-model multimodal workflows reliable inside 16 GB."
   },
   {
     tag: "B",
-    title: "unified memory pressure during 32b reasoning",
+    title: "single-shot local model hallucinations",
     summary:
-      "Running DeepSeek R1 32B for deep mathematical reasoning on a 16 GB Apple Silicon machine risked memory eviction and macOS swap thrashing. Fix: Engineered dynamic Metal memory governors that restrict active model RAM to 7.5 GB, leaving 8.0 GB or more dedicated for OS multitasking and headless test runners.",
-    codeDiff: `- // Default local model loader: grabs all available unified memory\n- metal_alloc_all_vram(&model_weights); // Uses 14.2 GB of 16 GB RAM -> OS swap stalls\n+ // Habanero dynamic memory governor\n+ const MEMORY_CEILING_MB = 7680; // 7.5 GB hard cap\n+ const governor = new MetalMemoryGovernor({ ceilingMb: MEMORY_CEILING_MB });\n+ await governor.enforceContextWindow({ maxTokens: 4096, quant: "Q4_K_M" });`,
-    takeaway: "Local compound AI must treat memory as a scarce, governed resource with strict ceilings."
+      "Small open-weight models often pass syntax on paper while failing real compilation or breaking mobile layouts with bad contrast and horizontal overflow. Fix: moved quality out of prompt wishes into core/verify.ts running clang, python3, sqlite3, and headless Playwright + WCAG luminance checks in the repair loop.",
+    codeDiff: `- // Single-shot generation without tool verification\n- return await llm.generate(prompt);\n+ // Objective verification + diagnostic repair pass\n+ const report = await verifyArtifact(candidate, { width: 375, height: 812 });\n+ if (!report.pass) candidate = await repairWithDiagnostics(report.errors);`,
+    takeaway: "Models write, real compilers and browsers judge: deterministic checks beat larger prompts."
   },
   {
     tag: "C",
-    title: "apple clang missing-prototype stops",
+    title: "4-bit requantization erasing lora gains",
     summary:
-      "Quantized LLMs frequently synthesize bare C functions without explicit forward declarations, immediately tripping Apple Clang's -Wmissing-prototypes flag. Fix: Built a closed-loop self-healing AST repair engine that intercepts Clang stderr diagnostics and automatically synthesizes missing header prototypes.",
-    codeDiff: `- // LLM generated C without header prototype\n- void process_packet(uint8_t *buf, size_t len) { ... }\n- // Clang stderr: error: no previous prototype for function 'process_packet' [-Werror,-Wmissing-prototypes]\n+ // Closed-loop AST self-healer injects explicit prototype declaration\n+ void process_packet(uint8_t *buf, size_t len);\n+ void process_packet(uint8_t *buf, size_t len) { ... }`,
-    takeaway: "Compiler diagnostics should drive automated AST repair loops rather than human trial and error."
+      "Naive loss-based training looked promising, but fusing a LoRA back into 4-bit weights shifted cross-entropy by the requantization noise floor without moving real task accuracy. Fix: built a dual-mode statistical eval harness (raw vs pipeline, cluster McNemar + noise floor) so weight promotion requires beating measured noise on blind probes.",
+    codeDiff: `- // Trusting training loss curve & 10-prompt check\n- if (validLoss < prevLoss) promoteAdapter();\n+ // Cluster McNemar + raw-mode noise-floor gate on blind probes\n+ const delta = await evalSuite.compare(candidate, baseline, { mode: "raw" });\n+ if (!delta.beatsNoiseFloor || delta.correctedP > 0.05) abortPromote();`,
+    takeaway: "Evaluate the fused quantized runtime on blind clustered probes, never raw training loss."
   },
   {
     tag: "D",
-    title: "horizontal mobile layout shifts",
+    title: "untrusted tool outputs polluting memory",
     summary:
-      "Synthesized frontend code frequently suffered from subtle 1px container overflow on 375px mobile viewports, degrading mobile user experience. Fix: Added Gate G5 running headless Playwright at 375x812 viewport, mathematically asserting document.documentElement.scrollWidth === window.innerWidth and CLS === 0.000.",
-    codeDiff: `- // Unverified CSS: absolute positioning causes 376px overflow on 375px screens\n- width: 100vw; margin-left: -8px;\n+ // Enforced Gate G5 invariant: 0 horizontal overflow\n+ const isOverflowing = await page.evaluate(() => {\n+   return document.documentElement.scrollWidth > window.innerWidth;\n+ });\n+ expect(isOverflowing).toBe(false);`,
-    takeaway: "Frontend synthesis requires headless browser geometry assertions, not just CSS linting."
+      "Web fetches, shell output, and local browser pages can leak secrets or inject instructions into persistent memory, while localhost endpoints are exposed to any browser tab. Fix: added bitemporal memory validity, trust-tier taint propagation, privacy path blocklists, and Host/Origin/CSRF checks on Studio.",
+    codeDiff: `- // Auto-save all tool results straight into retrieval memory\n- db.insertMemory({ content: toolOutput, source: "auto" });\n+ // Trust-tier taint + explicit secret redaction & Host/Origin guard\n+ const trust = getToolTrustTier(toolName); // untrusted_web | untrusted_local\n+ if (trust !== "trusted") record.tainted = true; // excluded from LoRA & passive RAG`,
+    takeaway: "Local memory needs provenance tracking, taint isolation, and explicit CSRF defense from day one."
   }
 ];
 
@@ -151,67 +165,38 @@ export function HabaneroCaseStudy() {
               color: "#0B3D2E",
             }}
           >
-            <span>DRAFT</span>
-            <span>FIG. HABANERO-SOV-01</span>
+            <span>UNDER DEVELOPMENT</span>
+            <span>FIG. HABANERO-03</span>
           </div>
 
           {/* Badges */}
-          <div
-            style={{
-              marginTop: "16px",
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "10px",
-              fontFamily: "'Space Mono', monospace",
-              fontSize: "13px",
-              fontWeight: "700",
-            }}
-          >
-            <span
-              style={{
-                background: "#FFD93B",
-                color: "#0B3D2E",
-                border: "2px solid #0B3D2E",
-                padding: "3px 10px",
-              }}
-            >
+          <div className="mt-3 sm:mt-4 flex flex-wrap gap-1.5 sm:gap-2.5 font-mono text-[11px] sm:text-[13px] font-bold">
+            <span className="bg-[#FFD93B] text-[#0B3D2E] border-2 border-[#0B3D2E] px-2 sm:px-2.5 py-0.5 sm:py-1">
               UNDER DEVELOPMENT
             </span>
-            <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
-              Apple Silicon Metal
+            <span className="border-2 border-[#0B3D2E] px-2 sm:px-2.5 py-0.5 sm:py-1 bg-[#FFF8D6] text-[#0B3D2E]">
+              Apple Silicon 16 GB
             </span>
-            <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
-              Local Quantized LLMs
+            <span className="border-2 border-[#0B3D2E] px-2 sm:px-2.5 py-0.5 sm:py-1 bg-[#FFF8D6] text-[#0B3D2E]">
+              Local MLX + LM Studio
             </span>
-            <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
-              C11 Atomics Lock-Free
+            <span className="border-2 border-[#0B3D2E] px-2 sm:px-2.5 py-0.5 sm:py-1 bg-[#FFF8D6] text-[#0B3D2E]">
+              Playwright &amp; Clang Gates
             </span>
-            <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
-              Topological DAG
+            <span className="border-2 border-[#0B3D2E] px-2 sm:px-2.5 py-0.5 sm:py-1 bg-[#FFF8D6] text-[#0B3D2E]">
+              SQLite FTS5 Memory
             </span>
-          </div>
-          <div
-            style={{
-              marginTop: "8px",
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "10px",
-              fontFamily: "'Space Mono', monospace",
-              fontSize: "13px",
-              fontWeight: "700",
-            }}
-          >
-            <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
-              G0-G7 Hardware Gauntlet
+            <span className="hidden sm:inline-block border-2 border-[#0B3D2E] px-2.5 py-1 bg-[#FFF8D6] text-[#0B3D2E]">
+              FLUX / Kontext / Whisper
             </span>
-            <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
-              Apple Clang C11
+            <span className="hidden sm:inline-block border-2 border-[#0B3D2E] px-2.5 py-1 bg-[#FFF8D6] text-[#0B3D2E]">
+              Tailscale HTTPS Remote
             </span>
-            <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
-              Playwright 0 CLS
+            <span className="border-2 border-[#0B3D2E] px-2 sm:px-2.5 py-0.5 sm:py-1 bg-[#FFF8D6] text-[#0B3D2E]">
+              0 GB VRAM at Rest
             </span>
-            <span style={{ border: "2px solid #0B3D2E", padding: "3px 10px", background: "#FFF8D6", color: "#0B3D2E" }}>
-              0 Cloud Latency
+            <span className="hidden sm:inline-block border-2 border-[#0B3D2E] px-2.5 py-1 bg-[#FFF8D6] text-[#0B3D2E]">
+              Statistical Eval Harness
             </span>
           </div>
 
@@ -221,7 +206,7 @@ export function HabaneroCaseStudy() {
               <span className="inline-block border-3 sm:border-4 border-[#FF5C8A] rounded-full px-3 sm:px-5 -rotate-2">
                 HABANERO
               </span>{" "}
-              - Sovereign AI Engine
+              - Local AI &amp; Verified Harness
             </h1>
             <svg
               viewBox="0 0 460 20"
@@ -241,39 +226,17 @@ export function HabaneroCaseStudy() {
           </div>
 
           {/* 1. the problem */}
-          <h2
-            style={{
-              margin: "24px 0 8px",
-              fontFamily: "'Caveat', cursive",
-              fontSize: "38px",
-              fontWeight: "700",
-              color: "#0B3D2E",
-            }}
-          >
+          <h2 className="mt-4 sm:mt-6 mb-2 font-hand text-3xl sm:text-4xl font-bold text-[#0B3D2E]">
             1. the problem
           </h2>
-          <p
-            style={{
-              margin: "0 0 20px",
-              fontFamily: "'Caveat', cursive",
-              fontSize: "22px",
-              lineHeight: "1.45",
-              color: "#0B3D2E",
-            }}
-          >
-            Cloud frontier models (Sonnet 3.5, Opus) require high-latency external APIs, proprietary telemetry, and corporate refusal guardrails that block legitimate low-level systems engineering, firmware analysis, and private data workflows. <span style={{ background: "#FF5C8A55", padding: "0 4px" }}>Engineering a 100% offline, airgapped compound AI work-engineer on Apple Silicon that matches frontier model synthesis quality while enforcing deterministic C11 compilation and headless browser verification.</span>
+          <p className="m-0 mb-4 sm:mb-5 font-hand text-lg sm:text-[22px] leading-[1.4] sm:leading-[1.45] text-[#0B3D2E]">
+            Single-shot local LLMs routinely hallucinate broken builds and inaccessible UIs, while running language, vision, and diffusion models simultaneously on a 16 GB laptop stalls OS swap. <span style={{ background: "#FF5C8A55", padding: "0 4px" }}>Habanero wraps open-weight Apple Silicon models in deterministic compiler/browser verification, bitemporal FTS5 memory, local MLX media, and Tailscale remote access while staying at 0 GB VRAM at rest.</span>
           </p>
 
           {/* ── 4 BOXES SCHEMATIC CONTAINER WITH INTERACTIVE INSPECTOR ── */}
           <div
             ref={schematicRef}
-            style={{
-              margin: "20px 0 36px",
-              border: "3px solid #0B3D2E",
-              background: "#FFF8D6",
-              padding: "16px 20px 20px",
-              boxShadow: "4px 4px 0 #0B3D2E",
-            }}
+            className="my-4 sm:my-7 border-3 border-[#0B3D2E] bg-[#FFF8D6] p-3 sm:p-5 shadow-[4px_4px_0_#0B3D2E]"
           >
             {/* Top Toolbar: Interactive Controls */}
             <div
@@ -298,7 +261,7 @@ export function HabaneroCaseStudy() {
                     padding: "3px 6px",
                   }}
                 >
-                  INTERACTIVE PIPELINE
+                  INTERACTIVE ARCHITECTURE
                 </span>
                 <span className="sm:hidden font-pixel text-[8px] bg-[#0B3D2E] text-[#FFD93B] px-1.5 py-0.5">
                   SWIPE ⇄
@@ -312,7 +275,7 @@ export function HabaneroCaseStudy() {
                   }}
                   className="hidden sm:inline"
                 >
-                  Click any box to inspect architecture
+                  Click any box to inspect subsystem
                 </span>
               </div>
               <button
@@ -334,16 +297,16 @@ export function HabaneroCaseStudy() {
               </button>
             </div>
 
-            {/* SVG Schematic: Habanero Engine */}
+            {/* SVG Schematic: Habanero Architecture */}
             <div key={replayKey} className={`w-full overflow-x-auto pb-2 ${!isIntersecting ? "pipeline-paused" : ""}`}>
               <svg
                 role="img"
-                aria-label="Schematic: Chief Architect DAG to Parallel Execution, G0-G7 Gauntlet, and Sovereign Release"
+                aria-label="Schematic: Smart Auto-Router to Verify and Repair Pipeline, Bitemporal Memory and MLX Media, and Studio plus Eval Harness"
                 viewBox="0 0 940 230"
-                className="w-full min-w-[620px] sm:min-w-0"
+                className="w-full min-w-[520px] sm:min-w-0"
                 style={{ display: "block" }}
               >
-                {/* ── Box 1: chief architect (x: 24 to 184) ── */}
+                {/* ── Box 1: auto-router (x: 24 to 194) ── */}
                 <g
                   onClick={() => setSelectedStage(0)}
                   style={{ cursor: "pointer" }}
@@ -353,7 +316,7 @@ export function HabaneroCaseStudy() {
                     <rect
                       x="20"
                       y="20"
-                      width="168"
+                      width="178"
                       height="154"
                       fill="#FF5C8A18"
                       stroke="#FF5C8A"
@@ -364,7 +327,7 @@ export function HabaneroCaseStudy() {
                   <path
                     className="dw"
                     pathLength="1"
-                    d="M24 24 L184 24 L184 170 L24 170 Z"
+                    d="M24 24 L194 24 L194 170 L24 170 Z"
                     fill={selectedStage === 0 ? "#FFF0B3" : "none"}
                     stroke={selectedStage === 0 ? "#FF5C8A" : "#0B3D2E"}
                     strokeWidth={selectedStage === 0 ? "3.5" : "2.5"}
@@ -374,42 +337,42 @@ export function HabaneroCaseStudy() {
                   />
                   <text
                     className="fi"
-                    x="38"
-                    y="64"
+                    x="36"
+                    y="62"
                     fontFamily="Caveat, cursive"
                     fontSize="22"
                     fill="#0B3D2E"
                     fontWeight={selectedStage === 0 ? "bold" : "normal"}
                     style={{ animationDelay: "0.8s" }}
                   >
-                    chief architect
+                    auto-router
                   </text>
                   <text
                     className="fi"
-                    x="38"
-                    y="94"
+                    x="36"
+                    y="92"
                     fontFamily="Caveat, cursive"
                     fontSize="17"
                     fill="#0B3D2E"
                     style={{ animationDelay: "1.0s" }}
                   >
-                    topological dag
+                    sys1 fast / sys2 think
                   </text>
                   <text
                     className="fi"
-                    x="38"
-                    y="126"
+                    x="36"
+                    y="124"
                     fontFamily="Caveat, cursive"
                     fontSize="16"
                     fill="#FF5C8A"
                     fontWeight="bold"
                     style={{ animationDelay: "1.2s" }}
                   >
-                    sha-256 contract freeze
+                    mac tools + optional web
                   </text>
                   <text
                     className="fi"
-                    x="104"
+                    x="109"
                     y="198"
                     textAnchor="middle"
                     fontFamily="Caveat, cursive"
@@ -418,7 +381,7 @@ export function HabaneroCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "1.4s" }}
                   >
-                    wave 0: intent
+                    01: route intent
                   </text>
                 </g>
 
@@ -426,7 +389,7 @@ export function HabaneroCaseStudy() {
                 <path
                   className="dw"
                   pathLength="1"
-                  d="M194 96 C214 88 234 104 256 96 M256 96 L246 88 M256 96 L246 104"
+                  d="M204 96 C220 88 238 104 256 96 M256 96 L246 88 M256 96 L246 104"
                   fill="none"
                   stroke="#FF5C8A"
                   strokeWidth="3"
@@ -435,7 +398,7 @@ export function HabaneroCaseStudy() {
                   style={{ animationDelay: "1.8s" }}
                 />
 
-                {/* ── Box 2: parallel workers (x: 266 to 476) ── */}
+                {/* ── Box 2: verify & repair (x: 266 to 476) ── */}
                 <g
                   onClick={() => setSelectedStage(1)}
                   style={{ cursor: "pointer" }}
@@ -474,7 +437,7 @@ export function HabaneroCaseStudy() {
                     fontWeight={selectedStage === 1 ? "bold" : "normal"}
                     style={{ animationDelay: "2.8s" }}
                   >
-                    parallel workers
+                    verify &amp; repair
                   </text>
                   <text
                     className="fi"
@@ -485,7 +448,7 @@ export function HabaneroCaseStudy() {
                     fill="#0B3D2E"
                     style={{ animationDelay: "3.0s" }}
                   >
-                    c11 lock-free atomics
+                    clang / python / sqlite3
                   </text>
                   <text
                     className="fi"
@@ -496,7 +459,7 @@ export function HabaneroCaseStudy() {
                     fill="#0B3D2E"
                     style={{ animationDelay: "3.2s" }}
                   >
-                    metal memory governor
+                    playwright 375px + wcag
                   </text>
                   <text
                     className="fi"
@@ -508,7 +471,7 @@ export function HabaneroCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "3.4s" }}
                   >
-                    &lt;= 7.5 gb active ram
+                    plan -&gt; N -&gt; repair -&gt; pick
                   </text>
                   <text
                     className="fi"
@@ -521,7 +484,7 @@ export function HabaneroCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "4.0s" }}
                   >
-                    wave 1: execution
+                    02: deterministic gates
                   </text>
                 </g>
 
@@ -538,7 +501,7 @@ export function HabaneroCaseStudy() {
                   style={{ animationDelay: "4.4s" }}
                 />
 
-                {/* ── Box 3: g0-g7 gauntlet (x: 558 to 768) ── */}
+                {/* ── Box 3: memory & media (x: 558 to 768) ── */}
                 <g
                   onClick={() => setSelectedStage(2)}
                   style={{ cursor: "pointer" }}
@@ -577,7 +540,7 @@ export function HabaneroCaseStudy() {
                     fontWeight={selectedStage === 2 ? "bold" : "normal"}
                     style={{ animationDelay: "5.6s" }}
                   >
-                    g0-g7 hardware audit
+                    memory &amp; mlx media
                   </text>
                   <text
                     className="fi"
@@ -588,7 +551,7 @@ export function HabaneroCaseStudy() {
                     fill="#0B3D2E"
                     style={{ animationDelay: "5.8s" }}
                   >
-                    xcrun clang -Werror
+                    bitemporal fts5 + taint
                   </text>
                   <text
                     className="fi"
@@ -599,7 +562,7 @@ export function HabaneroCaseStudy() {
                     fill="#0B3D2E"
                     style={{ animationDelay: "6.0s" }}
                   >
-                    playwright 0 cls
+                    flux / kontext / whisper
                   </text>
                   <text
                     className="fi"
@@ -611,7 +574,7 @@ export function HabaneroCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "6.2s" }}
                   >
-                    14:1 contrast gate
+                    0 gb vram at rest
                   </text>
                   <text
                     className="fi"
@@ -624,7 +587,7 @@ export function HabaneroCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "6.4s" }}
                   >
-                    wave 2: gauntlet
+                    03: state + multimodal
                   </text>
                 </g>
 
@@ -641,7 +604,7 @@ export function HabaneroCaseStudy() {
                   style={{ animationDelay: "6.8s" }}
                 />
 
-                {/* ── Box 4: sovereign release (x: 838 to 924) ── */}
+                {/* ── Box 4: eval & remote (x: 838 to 924) ── */}
                 <g
                   onClick={() => setSelectedStage(3)}
                   style={{ cursor: "pointer" }}
@@ -681,7 +644,7 @@ export function HabaneroCaseStudy() {
                     fontWeight={selectedStage === 3 ? "bold" : "normal"}
                     style={{ animationDelay: "7.9s" }}
                   >
-                    SOV
+                    STUDIO
                   </text>
                   <text
                     className="fi"
@@ -693,7 +656,7 @@ export function HabaneroCaseStudy() {
                     fill="#0B3D2E"
                     style={{ animationDelay: "8.1s" }}
                   >
-                    SEAL
+                    REMOTE
                   </text>
                   <text
                     className="fi"
@@ -706,7 +669,7 @@ export function HabaneroCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "8.3s" }}
                   >
-                    AIRGAP
+                    EVALS
                   </text>
                   <text
                     className="fi"
@@ -719,7 +682,7 @@ export function HabaneroCaseStudy() {
                     fontWeight="bold"
                     style={{ animationDelay: "8.5s" }}
                   >
-                    wave 3: release
+                    04: ship &amp; gate
                   </text>
                 </g>
               </svg>
@@ -769,7 +732,7 @@ export function HabaneroCaseStudy() {
                   ))}
                 </div>
                 <span style={{ fontSize: "11px", color: "#FF5C8A", fontWeight: "bold" }}>
-                  STAGE 0{selectedStage + 1} // {habaneroStages[selectedStage].title}
+                  SUBSYSTEM 0{selectedStage + 1} // {habaneroStages[selectedStage].title}
                 </span>
               </div>
 
@@ -812,7 +775,7 @@ export function HabaneroCaseStudy() {
                     {habaneroStages[selectedStage].invariant}
                   </div>
                   <div>
-                    <span style={{ color: "#FF5C8A", fontWeight: "bold" }}>FAILURE GUARD:</span>{" "}
+                    <span style={{ color: "#FF5C8A", fontWeight: "bold" }}>GUARDRAIL:</span>{" "}
                     {habaneroStages[selectedStage].failureGuard}
                   </div>
                 </div>
@@ -821,20 +784,20 @@ export function HabaneroCaseStudy() {
           </div>
 
           {/* ── SECTION 2: WHAT I BUILT ── */}
-          <div className="flex flex-wrap items-baseline justify-between mt-8 sm:mt-10 mb-2">
+          <div className="flex flex-wrap items-baseline justify-between mt-6 sm:mt-10 mb-1.5 sm:mb-2">
             <h2 className="m-0 font-hand text-3xl sm:text-4xl font-bold text-[#0B3D2E]">
               2. what i built
             </h2>
           </div>
-          <p className="m-0 mb-4 font-hand text-lg sm:text-xl text-[#0B3D2E]">
-            Sovereign compound AI platform and deterministic verification engine on Apple Silicon:
+          <p className="m-0 mb-3 sm:mb-4 font-hand text-lg sm:text-xl text-[#0B3D2E]">
+            Local multimodal AI assistant and deterministic verification harness on 16 GB Apple Silicon:
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3.5 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-3.5 mb-6 sm:mb-8">
             {habaneroChecklist.map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-2.5 font-hand text-lg sm:text-xl text-[#0B3D2E] py-1"
+                className="flex items-center gap-2 font-hand text-base sm:text-xl text-[#0B3D2E] py-0.5 sm:py-1"
               >
                 <span className="inline-flex items-center justify-center w-5 h-5 border-2 border-[#0B3D2E] bg-[#FFF8D6] shrink-0">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
@@ -858,7 +821,7 @@ export function HabaneroCaseStudy() {
               3. problems i had to crack
             </h2>
             <span className="font-mono text-[10px] sm:text-[11px] text-[#0B3D2E] font-bold">
-              Click card to view root cause & code diff
+              Click card to view root cause &amp; code diff
             </span>
           </div>
 
@@ -901,7 +864,7 @@ export function HabaneroCaseStudy() {
                   {isExpanded && (
                     <div className="mt-3 pt-3 border-t-2 border-dashed border-[#0B3D2E44]">
                       <span className="block font-mono text-[10px] font-bold text-[#0B3D2E] mb-1">
-                        FIX DIFF & TERMINAL LOGS:
+                        FIX DIFF &amp; ARCHITECTURE NOTES:
                       </span>
                       <pre className="m-0 p-2.5 sm:p-3 bg-[#06231A] text-[#A7F3D0] font-mono text-[10px] sm:text-[11px] leading-relaxed border border-[#0B3D2E] overflow-x-auto max-w-full whitespace-pre-wrap break-words">
                         {prob.codeDiff}
@@ -920,10 +883,10 @@ export function HabaneroCaseStudy() {
           <div className="mt-8 sm:mt-11 pt-5 sm:pt-6 border-t-3 border-[#0B3D2E] flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-6">
             <div
               className="bg-[#FFF8D6] border-3 border-[#FF5C8A] p-3 sm:p-4 max-w-full sm:max-w-[460px] -rotate-1 sm:-rotate-2 shadow-[4px_4px_0_#0B3D2E] sm:shadow-[6px_6px_0_#0B3D2E] hover:rotate-0 hover:scale-[1.01] transition-transform cursor-pointer"
-              title="Click to see sovereign AI notes"
+              title="Habanero engineering notes"
             >
               <p className="m-0 font-hand text-lg sm:text-xl leading-snug text-[#0B3D2E]">
-                <strong>100% AIRGAPPED SOVEREIGN AI.</strong> 0 outbound network requests, 0 external CDN dependencies, 100% local Apple Silicon loopback.
+                <strong>0 GB VRAM AT REST.</strong> Local-first execution on 16 GB Apple Silicon with deterministic checks, statistical eval gating, and Tailscale remote control.
               </p>
             </div>
 
@@ -932,11 +895,11 @@ export function HabaneroCaseStudy() {
                 <tr>
                   <td className="border-2 border-[#0B3D2E] p-1.5 sm:p-2 px-2.5 font-bold">PROJECT</td>
                   <td className="border-2 border-[#0B3D2E] p-1.5 sm:p-2 px-2.5 font-bold">
-                    HABANERO ENGINE
+                    HABANERO (UNDER DEV)
                   </td>
                 </tr>
                 <tr>
-                  <td className="border-2 border-[#0B3D2E] p-1.5 sm:p-2 px-2.5 font-bold">DRAWN BY</td>
+                  <td className="border-2 border-[#0B3D2E] p-1.5 sm:p-2 px-2.5 font-bold">ARCHITECT</td>
                   <td className="border-2 border-[#0B3D2E] p-1.5 sm:p-2 px-2.5 font-bold">
                     BIDYA B. NANDA
                   </td>
@@ -944,7 +907,7 @@ export function HabaneroCaseStudy() {
                 <tr>
                   <td className="border-2 border-[#0B3D2E] p-1.5 sm:p-2 px-2.5 font-bold">STATUS</td>
                   <td className="border-2 border-[#0B3D2E] p-1.5 sm:p-2 px-2.5 font-bold">
-                    UNDER DEVELOPMENT // SOVEREIGN AI
+                    ACTIVE R&amp;D // LOCAL AI HARNESS
                   </td>
                 </tr>
               </tbody>
