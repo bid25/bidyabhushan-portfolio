@@ -21,11 +21,11 @@ const projectCatalog: Record<
   }
 > = {
   broccoli: {
-    title: "Broccoli - Caloric & Composition Instrument",
-    status: "Live on Play Store",
+    title: "Broccoli - Caloric & Composition Instrument (Vnear Labs)",
+    status: "Live on Play Store · Vnear Labs",
     stack: ["React Native", "Reanimated 3", "SQLite", "Expo EAS"],
     description:
-      "Precision caloric and body composition tracker. Built, shipped and live on Google Play worldwide.",
+      "Precision caloric and body composition tracker built under Vnear Labs. Shipped and live on Google Play worldwide.",
     prev: { slug: "habanero", title: "HABANERO" },
     next: { slug: "zucchini-linux", title: "ZUCCHINI-LINUX" },
   },
@@ -57,11 +57,11 @@ const projectCatalog: Record<
     next: { slug: "habanero", title: "HABANERO" },
   },
   habanero: {
-    title: "Habanero - Sovereign AI Engine",
-    status: "Under development, sovereign AI",
-    stack: ["TypeScript", "C11 Atomics", "Local LLMs", "Metal GPU", "Playwright"],
+    title: "Habanero - Local Multimodal AI & Verified Harness",
+    status: "Under development, Apple Silicon AI",
+    stack: ["TypeScript", "Apple MLX", "LM Studio", "Playwright", "SQLite FTS5"],
     description:
-      "100% offline, airgapped compound AI work-engineer running locally on Apple Silicon Metal with topological DAG scheduler and G0-G7 hardware verification gauntlet.",
+      "Local multimodal AI assistant and verified engineering harness on 16 GB Apple Silicon: dual-speed compute router, deterministic compiler and browser gates, bitemporal FTS5 memory, FLUX/Whisper media, Tailscale remote control, and 0 GB VRAM at rest.",
     prev: { slug: "kestrel", title: "KESTREL" },
     next: { slug: "hoshcare-client", title: "HOSHCARE CLIENT" },
   },
@@ -183,16 +183,15 @@ export async function generateMetadata({
     ],
     habanero: [
       "Habanero AI",
-      "Habanero Sovereign Engine",
-      "Local Compound AI",
-      "Apple Silicon Metal LLM",
-      "C11 Atomics Lock-Free",
-      "Multi-Agent DAG Scheduler",
-      "Playwright Headless CI",
-      "G0-G7 Verification Gauntlet",
-      "Zero Cloud Latency AI",
+      "Habanero Harness",
+      "Apple Silicon MLX LLM",
+      "Local Multimodal AI",
+      "Playwright WCAG Verification",
+      "SQLite FTS5 Bitemporal Memory",
+      "FLUX Kontext MLX",
+      "Tailscale Remote AI",
       "Bidya Bhushan Nanda",
-      "AI Systems Architect",
+      "Vnear Labs",
     ],
   };
 
@@ -316,16 +315,16 @@ export default async function ProjectDetailPage({
         };
 
   return (
-    <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-8 py-10 font-mono text-[#0B3D2E]">
+    <div className="w-full max-w-[1240px] mx-auto px-3.5 sm:px-8 py-6 sm:py-10 font-mono text-[#0B3D2E]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
       />
       {/* Top back navigation */}
-      <div className="mb-8">
+      <div className="mb-5 sm:mb-8">
         <Link
           href="/projects"
-          className="btn inline-flex items-center gap-2 font-pixel text-xs px-4 py-2.5 bg-[#FFF6C2] text-[#0B3D2E] border-3 border-[#0B3D2E] shadow-[4px_4px_0_#0B3D2E]"
+          className="btn inline-flex items-center gap-2 font-pixel text-[10px] sm:text-xs px-3.5 sm:px-4 py-2 sm:py-2.5 bg-[#FFF6C2] text-[#0B3D2E] border-3 border-[#0B3D2E] shadow-[4px_4px_0_#0B3D2E]"
         >
           ← ALL PROJECTS
         </Link>
@@ -335,7 +334,7 @@ export default async function ProjectDetailPage({
       {caseStudyComponent}
 
       {/* Bottom Prev / Next pager */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mt-14 pt-8 border-t-3 border-dashed border-[#0B3D2E]/30">
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 mt-8 sm:mt-14 pt-6 sm:pt-8 border-t-3 border-dashed border-[#0B3D2E]/30">
         <div>
           {project.prev ? (
             <Link
