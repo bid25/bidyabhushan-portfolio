@@ -22,13 +22,12 @@ const rootStructuredData = {
       url: "https://www.bidyabhushan.in",
       image: "https://www.bidyabhushan.in/opengraph-image.jpg",
       jobTitle: [
-        "Full-Stack & BSP Engineer",
-        "Board Support Package Engineer",
+        "Founder, Vnear Labs",
+        "Software, BSP & AI Systems Engineer",
         "Director & Cinematographer",
-        "Creator of Broccoli",
       ],
       description:
-        "Full-Stack & BSP Engineer with an electronics foundation (MAIT '29). Built an Arch Linux and LineageOS 23.2 dual-boot integration for Samsung SM-T295 on Qualcomm Snapdragon 429 (built on Y. Shahrabani's SM-T290 work). Director & Cinematographer (unfocused.nerd). Creator of Broccoli (nutrition instrument on Google Play).",
+        "Founder of Vnear Labs and engineer building across full-stack software, ARM64 Linux kernel bring-up, UAV flight systems, and local AI tooling on Apple Silicon. Shipped Broccoli on Google Play under Vnear Labs, worked on HOSHCARE at AB Connectz, and built Kestrel GCS, Zucchini-Linux (SM-T295), and Habanero.",
       alumniOf: {
         "@type": "EducationalOrganization",
         name: "Maharaja Agrasen Institute of Technology",
@@ -51,12 +50,13 @@ const rootStructuredData = {
         "NestJS",
         "PostgreSQL",
         "SQLite FTS5",
+        "Apple Silicon MLX",
         "Local LLMs",
-        "Compound AI",
-        "Cinematography",
-        "Film Directing",
-        "Visual Storytelling",
+        "Playwright Verification",
       ],
+      worksFor: {
+        "@id": "https://www.bidyabhushan.in/#vnear-labs",
+      },
       sameAs: [
         "https://github.com/bid25",
         "https://linkedin.com/in/bidya-bhushan-nanda",
@@ -66,12 +66,23 @@ const rootStructuredData = {
       ],
     },
     {
+      "@type": "Organization",
+      "@id": "https://www.bidyabhushan.in/#vnear-labs",
+      name: "Vnear Labs",
+      founder: {
+        "@id": "https://www.bidyabhushan.in/#person",
+      },
+      url: "https://www.bidyabhushan.in",
+      description:
+        "Independent product and engineering venture founded by Bidya Bhushan Nanda, building and shipping Broccoli and software tools.",
+    },
+    {
       "@type": "WebSite",
       "@id": "https://www.bidyabhushan.in/#website",
       url: "https://www.bidyabhushan.in",
-      name: "Bidya Bhushan Nanda | Engineering & Systems Portfolio",
+      name: "Bidya Bhushan Nanda | Vnear Labs & Systems Portfolio",
       description:
-        "Full-Stack & BSP Engineer. ARM64 Linux dual-boot on Samsung SM-T295, Creator of Broccoli on Google Play, Kestrel UAV Ground Control Station, and Habanero AI.",
+        "Founder of Vnear Labs. Portfolio covering Broccoli on Google Play, HOSHCARE, Zucchini-Linux on SM-T295, Kestrel UAV Ground Control Station, and Habanero on Apple Silicon.",
       publisher: {
         "@id": "https://www.bidyabhushan.in/#person",
       },
@@ -102,6 +113,9 @@ const rootStructuredData = {
       },
       creator: {
         "@id": "https://www.bidyabhushan.in/#person",
+      },
+      publisher: {
+        "@id": "https://www.bidyabhushan.in/#vnear-labs",
       },
       installUrl:
         "https://play.google.com/store/apps/details?id=com.bidyabhushan.mobile&pcampaignid=web_share",
@@ -135,9 +149,9 @@ const rootStructuredData = {
     {
       "@type": "SoftwareApplication",
       "@id": "https://www.bidyabhushan.in/#habanero",
-      name: "Habanero Engine",
+      name: "Habanero",
       description:
-        "100% offline compound AI engine on Apple Silicon Metal with topological DAG scheduler and 8-stage deterministic verification gauntlet.",
+        "Local multimodal AI assistant and verified engineering harness on 16 GB Apple Silicon with dual-speed compute routing, deterministic compiler/browser gates, bitemporal SQLite FTS5 memory, local FLUX/Whisper media, Tailscale HTTPS remote control, and 0 GB VRAM at rest.",
       operatingSystem: "macOS",
       applicationCategory: "DeveloperApplication",
       author: {
@@ -157,14 +171,14 @@ export default function Home() {
       />
       {/* ── HERO CONTAINER ──────────────────────────────── */}
       <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-8 box-border">
-        <section className="relative grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-10 items-center pt-24 sm:pt-32 lg:pt-36 pb-8 sm:pb-14">
+        <section className="relative grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-10 items-center pt-8 sm:pt-12 lg:pt-14 pb-8 sm:pb-14">
           {/* Decorative Zigzag */}
           <svg
             aria-hidden="true"
-            width="120"
-            height="40"
+            width="104"
+            height="32"
             viewBox="0 0 120 40"
-            className="absolute left-[35%] top-5 sm:top-6 pointer-events-none hidden sm:block"
+            className="absolute left-[38%] top-2 sm:top-3 pointer-events-none hidden sm:block"
           >
             <path
               d="M4 30 L20 8 L36 30 L52 8 L68 30 L84 8 L100 30 L116 8"
@@ -178,30 +192,24 @@ export default function Home() {
 
           {/* Left Column: Hero Copy (order-2 on mobile so Profile Card sits on top) */}
           <div className="flex flex-col items-start z-10 order-2 lg:order-1">
-            <div className="font-hand text-3xl sm:text-4xl text-[#0B3D2E] -rotate-3 inline-block border-b-3 border-dashed border-[#0B3D2E] mb-5">
-              hello, world - it's me!
-            </div>
-
             <h1 className="m-0">
               <InteractiveName />
             </h1>
 
             {/* ── DESKTOP / PC PARAGRAPH (md:block hidden) ────────── */}
             <p className="hidden md:block mt-6 mb-8 text-base lg:text-lg max-w-[640px] border-l-8 border-[#0B3D2E] pl-4 font-mono text-[#0B3D2E] font-medium leading-relaxed">
-              Full-Stack &amp; BSP Engineer with an electronics foundation<br />
-              (MAIT &apos;29). I build from production apps down to bare<br />
-              silicon: creator of Broccoli (calorie tracker available<br />
-              on Google Play), developer on HOSHCARE (care coordination<br />
-              platform at AB Connectz), and exploring AI/ML engineering.<br />
-              Booted Arch Linux and LineageOS 23.2 from one lk2nd menu<br />
-              on one kernel on the Samsung SM-T295 tablet, built on<br />
-              Y. Shahrabani&apos;s SM-T290 mainline Linux work.
+              Founder of Vnear Labs and engineer with an electronics<br />
+              foundation (MAIT &apos;29), working across full-stack<br />
+              software, ARM64 Linux bring-up, and local AI systems.<br />
+              Building Broccoli (on Google Play under Vnear Labs),<br />
+              HOSHCARE at AB Connectz, Kestrel GCS, Zucchini-Linux<br />
+              (SM-T295), and Habanero on Apple Silicon.
             </p>
 
             {/* ── MOBILE PARAGRAPH (block md:hidden) ────────────────── */}
             <p className="block md:hidden mt-5 mb-6 text-sm font-mono text-[#0B3D2E] font-medium border-l-4 border-[#0B3D2E] pl-3.5 leading-[1.6] tracking-[-0.015em] w-full text-justify [text-justify:inter-word]">
-              Full-Stack &amp; BSP Engineer with an electronics foundation{" "}
-              <span className="inline-block">(MAIT&nbsp;&apos;29).</span> I build from production apps down to bare silicon: creator of Broccoli (calorie tracker available on Google Play), developer on HOSHCARE (care coordination platform at AB Connectz), and exploring AI/ML engineering. Booted Arch Linux and LineageOS 23.2 from one lk2nd menu on one kernel on the <span className="inline-block">SM-T295</span> tablet, built on Y. Shahrabani&apos;s SM-T290 mainline Linux work.
+              Founder of Vnear Labs and engineer with an electronics foundation{" "}
+              <span className="inline-block">(MAIT&nbsp;&apos;29),</span> working across full-stack software, ARM64 Linux bring-up, and local AI systems. Building Broccoli (live on Google Play under Vnear Labs), working on HOSHCARE at AB Connectz, and engineering Kestrel GCS, Zucchini-Linux <span className="inline-block">(SM-T295),</span> and Habanero on Apple Silicon.
             </p>
 
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 w-full">
@@ -256,14 +264,9 @@ export default function Home() {
           </div>
 
           {/* Right Column: Hero Window with Profile Card (order-1 on mobile to sit on top) */}
-          <div className="relative w-full max-w-[480px] mx-auto lg:ml-auto mt-4 lg:mt-0 order-1 lg:order-2">
-            {/* Sticker */}
-            <div className="absolute right-2 sm:right-4 -top-12 sm:-top-13 font-hand text-2xl sm:text-3xl rotate-2 bg-[#FF5C8A] text-[#0B3D2E] border-3 border-[#0B3D2E] px-4 py-1 z-20 shadow-[4px_4px_0_#0B3D2E] pointer-events-none">
-              open to opportunities!
-            </div>
-
+          <div className="relative w-full max-w-[480px] mx-auto lg:ml-auto mt-0 order-1 lg:order-2">
             {/* Window Container */}
-            <div className="border-4 border-[#0B3D2E] bg-[#0B3D2E] shadow-[12px_12px_0_#0B3D2E] relative z-10 overflow-hidden mt-6">
+            <div className="border-4 border-[#0B3D2E] bg-[#0B3D2E] shadow-[12px_12px_0_#0B3D2E] relative z-10 overflow-hidden">
               {/* Header Bar */}
               <div className="flex justify-between items-center bg-[#0B3D2E] text-[#FFD93B] px-3.5 py-2 font-pixel text-[10px] border-b-4 border-[#0B3D2E]">
                 <span>PLAYER_01.EXE</span>
@@ -276,8 +279,8 @@ export default function Home() {
                   name="Bidya Bhushan Nanda"
                   showDetails={false}
                   handle="bidyabhushannanda"
-                  status="Available for work"
-                  contactText="Contact Me"
+                  status="Founder @ Vnear Labs"
+                  contactText="Get in Touch"
                   avatarUrl="/avatar.webp"
                   iconUrl="/code-pattern.svg"
                   showUserInfo={true}
