@@ -32,13 +32,15 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bidyabhushan.in"),
   title: {
-    default: "Bidya Bhushan Nanda | Full-Stack & BSP Engineer",
+    default: "Bidya Bhushan Nanda | Founder of Vnear Labs & Systems Engineer",
     template: "%s | Bidya Bhushan Nanda",
   },
   description:
-    "Full-Stack & BSP Engineer with an electronics foundation (MAIT '29), Director & Cinematographer (unfocused.nerd), and Creator of Broccoli (calorie & body composition instrument on Google Play).",
+    "Founder of Vnear Labs and engineer with an electronics foundation (MAIT '29). Building across full-stack software, ARM64 Linux bring-up, UAV flight systems, and local AI on Apple Silicon.",
   keywords: [
     "Bidya Bhushan Nanda",
+    "Vnear Labs",
+    "Founder Vnear Labs",
     "Full-Stack Engineer",
     "Systems Engineer",
     "BSP Engineer",
@@ -47,7 +49,8 @@ export const metadata: Metadata = {
     "lk2nd",
     "Zucchini Linux",
     "Kestrel GCS",
-    "Habanero Engine",
+    "Habanero AI",
+    "Apple Silicon MLX",
     "Broccoli App",
     "HOSHCARE",
     "React Native",
@@ -69,23 +72,23 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.bidyabhushan.in",
     siteName: "Bidya Bhushan Nanda",
-    title: "Bidya Bhushan Nanda | Full-Stack & BSP Engineer, Filmmaker, Creator of Broccoli",
+    title: "Bidya Bhushan Nanda | Founder of Vnear Labs, Full-Stack, BSP & Local AI",
     description:
-      "Full-Stack & BSP Engineer with an electronics foundation. ARM64 Linux dual-boot on Samsung SM-T295, Director & Cinematographer (unfocused.nerd), and Creator of Broccoli.",
+      "Founder of Vnear Labs (Broccoli on Google Play), ARM64 Linux dual-boot on Samsung SM-T295, Kestrel UAV GCS, Habanero on Apple Silicon, and Lens.",
     images: [
       {
         url: "/opengraph-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Bidya Bhushan Nanda - Full-Stack & BSP Engineer, Cinematographer, Creator of Broccoli",
+        alt: "Bidya Bhushan Nanda - Founder of Vnear Labs, Systems & Full-Stack Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bidya Bhushan Nanda | Full-Stack & BSP Engineer",
+    title: "Bidya Bhushan Nanda | Founder of Vnear Labs & Engineer",
     description:
-      "Full-Stack & BSP Engineer, Filmmaker, and Creator of Broccoli on Google Play.",
+      "Founder of Vnear Labs. Full-stack products, ARM64 Linux bring-up, Rust flight software, and local AI systems.",
     images: ["/twitter-image.jpg"],
   },
   other: {
