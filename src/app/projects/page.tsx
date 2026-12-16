@@ -32,11 +32,11 @@ const projects = [
   {
     slug: "broccoli",
     title: "BROCCOLI",
-    badge: "LIVE ON PLAY STORE",
+    badge: "VNEAR LABS // PLAY STORE",
     badgeClass: "bg-[#0B3D2E] text-[#FFD93B] border-3 border-[#0B3D2E]",
     description:
-      "Caloric & body composition tracker built with precision. Shipped to Google Play worldwide.",
-    tags: ["REACT NATIVE", "REANIMATED", "SQLITE"],
+      "Caloric & body composition tracker built under Vnear Labs. Shipped to Google Play worldwide.",
+    tags: ["VNEAR LABS", "REACT NATIVE", "SQLITE"],
     cta: "VIEW PRODUCT",
     graphic: <PixelBroccoli width={90} height={90} />,
   },
@@ -64,13 +64,13 @@ const projects = [
   },
   {
     slug: "habanero",
-    title: "HABANERO ENGINE",
+    title: "HABANERO",
     badge: "UNDER DEVELOPMENT",
     badgeClass: "bg-[#FF5C8A] text-[#0B3D2E] border-3 border-[#0B3D2E]",
     description:
-      "100% offline compound AI work-engineer on Apple Silicon Metal with DAG scheduler & 8-stage G0-G7 hardware verification gauntlet.",
-    tags: ["C11 ATOMICS", "LOCAL LLM", "DAG", "PLAYWRIGHT"],
-    cta: "INSPECT SPEC & GAUNTLET",
+      "Local multimodal AI assistant & verified engineering harness on 16 GB Apple Silicon: dual-speed router, compiler/browser gates, FTS5 memory, and 0 GB VRAM at rest.",
+    tags: ["APPLE MLX", "TYPESCRIPT", "PLAYWRIGHT", "SQLITE FTS5"],
+    cta: "INSPECT ARCHITECTURE",
     graphic: <PixelHabanero width={85} height={75} rotate={-4} />,
   },
   {
@@ -99,9 +99,9 @@ const projects = [
 
 export default function ProjectsPage() {
   return (
-    <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-8 box-border pb-20">
+    <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-8 box-border pb-12 sm:pb-20">
       {/* Header */}
-      <div className="relative pt-16 pb-6">
+      <div className="relative pt-8 pb-4 sm:pt-16 sm:pb-6">
         {/* Decorative Zigzag */}
         <svg
           aria-hidden="true"
@@ -137,14 +137,14 @@ export default function ProjectsPage() {
         <h1 className="gl m-0 font-pixel text-xl sm:text-2xl md:text-3xl leading-snug bg-[#FFF6C2] border-4 border-[#0B3D2E] px-4 py-3 shadow-[6px_6px_0_#0B3D2E] inline-block text-[#0B3D2E]">
           PROJECTS
         </h1>
-        <p className="mt-6 mb-0 text-base sm:text-lg max-w-[620px] border-l-8 border-[#0B3D2E] pl-4 text-[#0B3D2E] font-medium leading-relaxed font-mono">
+        <p className="mt-4 sm:mt-6 mb-0 text-sm sm:text-lg max-w-[620px] border-l-6 sm:border-l-8 border-[#0B3D2E] pl-3.5 sm:pl-4 text-[#0B3D2E] font-medium leading-relaxed font-mono">
           Things I’ve built, shipped and sometimes replaced. Each one has a case
           study.
         </p>
       </div>
 
-      {/* Grid of Projects (4 Projects) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-9 pt-10">
+      {/* Grid of Projects */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-9 pt-6 sm:pt-10">
         {projects.map((project, index) => (
           <Link
             key={project.slug}
