@@ -627,6 +627,22 @@ input:focus, textarea:focus {
   color: #FFF6C2 !important;
 }
 
+/* Immediate visibility for case-study blueprint schematic SVGs on mobile viewports */
+@media (max-width: 639px) {
+  .un .dw {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+  .un .fi {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .un {
+    clip-path: none !important;
+    animation: none !important;
+  }
+}
+
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
