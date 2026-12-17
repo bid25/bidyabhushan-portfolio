@@ -101,13 +101,13 @@ export default function BlogPage() {
         <h1 className="gl m-0 font-pixel text-xl sm:text-2xl md:text-3xl leading-snug bg-[#FFF6C2] border-4 border-[#0B3D2E] px-4 py-3 shadow-[6px_6px_0_#0B3D2E] inline-block text-[#0B3D2E]">
           RESEARCH &amp; BLOG DOSSIERS
         </h1>
-        <p className="mt-6 mb-0 text-base sm:text-lg max-w-[640px] border-l-8 border-[#0B3D2E] pl-4 text-[#0B3D2E] font-medium leading-relaxed font-mono">
+        <p className="mt-4 sm:mt-6 mb-0 text-sm sm:text-lg max-w-[640px] border-l-6 sm:border-l-8 border-[#0B3D2E] pl-3.5 sm:pl-4 text-[#0B3D2E] font-medium leading-relaxed font-mono">
           Working papers, system postmortems, and technical field notes. Empirical data on engineering economics and software craft.
         </p>
       </div>
 
       {/* Grid of Dossier Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-10 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 pt-6 sm:pt-10 items-stretch">
         {posts.map((post, index) => {
           const cardInner = (
             <div className="flex flex-col justify-between h-full w-full">
@@ -139,21 +139,21 @@ export default function BlogPage() {
                   </span>
                 </div>
 
-                <h2 className="font-pixel text-sm sm:text-base leading-snug my-3 text-[#0B3D2E] min-h-[44px] sm:min-h-[48px] flex items-center">
+                <h2 className="font-pixel text-sm sm:text-base leading-snug my-2 sm:my-3 text-[#0B3D2E] sm:min-h-[48px] flex items-center">
                   {post.title}
                 </h2>
 
-                <p className="m-0 mb-4 font-mono text-xs sm:text-sm leading-relaxed text-[#0B3D2E]/90 min-h-[84px] sm:min-h-[92px]">
+                <p className="m-0 mb-3 sm:mb-4 font-mono text-xs sm:text-sm leading-relaxed text-[#0B3D2E]/90 sm:min-h-[92px]">
                   {post.description}
                 </p>
 
                 {/* Handwritten margin note */}
-                <div className="mb-4 font-hand text-xl text-[#FF5C8A] -rotate-1 font-bold min-h-[30px] flex items-center">
+                <div className="mb-3 sm:mb-4 font-hand text-lg sm:text-xl text-[#FF5C8A] -rotate-1 font-bold sm:min-h-[30px] flex items-center">
                   ✎ {post.handwrittenNote}
                 </div>
 
                 {/* Topics */}
-                <div className="flex flex-wrap gap-1.5 mb-4 min-h-[52px] sm:min-h-[56px] content-start">
+                <div className="flex flex-wrap gap-1.5 mb-3 sm:mb-4 sm:min-h-[56px] content-start">
                   {post.topics.map((t) => (
                     <span
                       key={t}
