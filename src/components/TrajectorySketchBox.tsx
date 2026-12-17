@@ -13,7 +13,7 @@ interface Milestone {
   tags?: string[];
 }
 
-const CANVAS_W = 2850;
+const CANVAS_W = 3860;
 const CANVAS_H = 760;
 
 const MILESTONES: Milestone[] = [
@@ -32,7 +32,7 @@ const MILESTONES: Milestone[] = [
     label: "02 · AEROSTARS",
     x: 480,
     y: 200,
-    year: "SEP 2025 – PRESENT",
+    year: "SEP 2025 - PRESENT",
     role: "CORE MEMBER",
     desc: "IoT, Embedded Systems, AI/ML Scope & Hardware Assembly",
     tags: ["IoT Development", "Embedded Systems", "Hardware Assembly", "ML Training"],
@@ -42,7 +42,7 @@ const MILESTONES: Milestone[] = [
     label: "03 · INTERN",
     x: 880,
     y: 460,
-    year: "JUN 2026 – JUL 2026",
+    year: "JUN 2026 - JUL 2026",
     role: "BACKEND INTERN",
     desc: "AB Connectz: Node.js, NestJS, PostgreSQL, Redis, REST APIs",
     tags: ["Node.js", "NestJS", "PostgreSQL", "Redis", "REST APIs", "Prisma"],
@@ -52,7 +52,7 @@ const MILESTONES: Milestone[] = [
     label: "04 · FULL-TIME",
     x: 1320,
     y: 280,
-    year: "JUL 2026 – PRESENT",
+    year: "JUL 2026 - PRESENT",
     role: "FULL-STACK ENG",
     desc: "AB Connectz: Three.js, React Native, Supabase RLS, Gemini API",
     tags: ["React Native", "Three.js", "Gemini API", "Supabase RLS", "Expo EAS"],
@@ -62,9 +62,9 @@ const MILESTONES: Milestone[] = [
     label: "05 · BROCCOLI",
     x: 1780,
     y: 440,
-    year: "AUG 2026 – PRESENT",
-    role: "SOLO FLAGSHIP",
-    desc: "Broccoli: Calorie & Body-Comp Platform on Play Store · Offline SQLite, NestJS, Skia, Gemini Vision",
+    year: "AUG 2026 - PRESENT",
+    role: "PLAY STORE LAUNCH",
+    desc: "Broccoli: Calorie & Body-Comp Platform on Google Play (now under Vnear Labs) · Offline SQLite FTS5, NestJS, Skia, Gemini Vision",
     tags: ["SQLite FTS5", "Offline-First", "Reanimated 3", "Skia Canvas", "NestJS"],
   },
   {
@@ -72,28 +72,54 @@ const MILESTONES: Milestone[] = [
     label: "06 · ZUCCHINI",
     x: 2280,
     y: 280,
-    year: "OCT 2026 – PRESENT",
+    year: "OCT 2026 - PRESENT",
     role: "ARM64 DUAL-BOOT",
     desc: "Zucchini Linux: Arch Linux + LineageOS 23.2 from one lk2nd menu on one 7.2.8 kernel (Samsung SM-T295, built on Y. Shahrabani's SM-T290 base)",
     tags: ["Samsung S-Boot", "lk2nd", "Linux 7.2.8", "Adreno 504 / FD505", "Device Tree"],
   },
   {
+    id: "vnear-labs",
+    label: "07 · VNEAR LABS",
+    x: 2760,
+    y: 440,
+    year: "NOV 29, 2026 - PRESENT",
+    role: "FOUNDER",
+    desc: "Vnear Labs: Independent product & systems venture commenced Nov 29, 2026 - umbrella studio behind Broccoli and applied software engineering.",
+    tags: ["Commenced Nov 29, 2026", "Broccoli", "Product Engineering", "Systems R&D"],
+  },
+  {
+    id: "habanero",
+    label: "08 · HABANERO",
+    x: 3280,
+    y: 280,
+    year: "NOV 2026 - PRESENT",
+    role: "UNDER DEVELOPMENT",
+    desc: "Habanero (newest, under development): Local multimodal AI assistant & verified engineering harness on 16 GB Apple Silicon with 0 GB VRAM at rest, Playwright/Clang checks, FTS5 memory, and Tailscale phone remote.",
+    tags: ["Apple MLX", "Sys1/Sys2 Router", "Playwright + Clang", "0 GB VRAM Idle", "Tailscale PIN"],
+  },
+  {
     id: "next",
-    label: "07 · NEXT",
-    x: 2720,
+    label: "09 · NEXT",
+    x: 3720,
     y: 360,
     year: "FUTURE",
     role: "UNWRITTEN",
-    desc: "Next chapter: Systems architecture, frontier AI/ML & embedded engineering.",
-    tags: ["Systems Architecture", "Frontier AI/ML", "Kernel Bringup", "Open Systems"],
+    desc: "Next chapter: Vnear Labs products, local AI harnesses, systems & hardware.",
+    tags: ["Vnear Labs", "Local AI Systems", "Kernel Bringup", "Flight Software"],
   },
 ];
 
 export function TrajectorySketchBox() {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // View mode: interactive CAD canvas vs mobile-friendly structured list
+  // View mode: interactive CAD canvas on desktop, clean timeline list by default on mobile
   const [viewMode, setViewMode] = useState<"cad" | "list">("cad");
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 640) {
+      setViewMode("list");
+    }
+  }, []);
 
   // Pan & Zoom state
   const [scale, setScale] = useState(1);
@@ -264,10 +290,10 @@ export function TrajectorySketchBox() {
     <div className="w-full flex flex-col border-3 sm:border-4 border-[#0B3D2E] bg-[#FFF6C2] shadow-[4px_4px_0_#0B3D2E] sm:shadow-[8px_8px_0_#0B3D2E] select-none overflow-hidden font-mono">
       {/* ── SKETCH BOX CAD HEADER BAR ─────────────────────── */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0B3D2E] text-[#FFD93B] px-3 sm:px-4 py-2 border-b-3 border-[#0B3D2E]">
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
           <span className="w-2.5 h-2.5 bg-[#2F9E5E] animate-pulse rounded-none shrink-0" />
-          <span className="font-pixel text-[10px] sm:text-xs tracking-wider">
-            SKETCH_BOX // SIGNAL_TRAJECTORY.CAD
+          <span className="font-pixel text-[9px] sm:text-xs tracking-wider truncate">
+            <span className="hidden sm:inline">SKETCH_BOX // </span>SIGNAL_TRAJECTORY.CAD
           </span>
           <span className="hidden md:inline font-mono text-[10px] bg-[#FFD93B]/20 text-[#FFD93B] px-2 py-0.5 border border-[#FFD93B]/40">
             DRAFTING_CANVAS
@@ -275,11 +301,11 @@ export function TrajectorySketchBox() {
         </div>
 
         {/* View Mode Toggle: CAD SCHEMATIC vs TIMELINE LIST */}
-        <div className="flex items-center gap-1.5 text-xs font-mono">
+        <div className="flex items-center gap-1.5 text-xs font-mono shrink-0">
           <button
             type="button"
             onClick={() => setViewMode("cad")}
-            className={`px-2.5 py-1 font-pixel text-[9px] sm:text-[10px] border transition-colors cursor-pointer ${
+            className={`px-2 sm:px-2.5 py-1 font-pixel text-[8px] sm:text-[10px] border transition-colors cursor-pointer whitespace-nowrap ${
               viewMode === "cad"
                 ? "bg-[#FFD93B] text-[#0B3D2E] border-[#FFD93B] font-bold"
                 : "bg-[#06231A] text-[#FFF6C2] border-[#0B3D2E] hover:bg-[#FFD93B] hover:text-[#0B3D2E]"
@@ -290,7 +316,7 @@ export function TrajectorySketchBox() {
           <button
             type="button"
             onClick={() => setViewMode("list")}
-            className={`px-2.5 py-1 font-pixel text-[9px] sm:text-[10px] border transition-colors cursor-pointer ${
+            className={`px-2 sm:px-2.5 py-1 font-pixel text-[8px] sm:text-[10px] border transition-colors cursor-pointer whitespace-nowrap ${
               viewMode === "list"
                 ? "bg-[#FF5C8A] text-[#0B3D2E] border-[#FFD93B] font-bold"
                 : "bg-[#06231A] text-[#FFF6C2] border-[#0B3D2E] hover:bg-[#FFD93B] hover:text-[#0B3D2E]"
@@ -434,14 +460,14 @@ export function TrajectorySketchBox() {
         >
           {/* SVG TIMELINE SCHEMATIC */}
           <svg
-            className="w-[2850px] h-[760px] block"
+            className="w-[3860px] h-[760px] block"
             role="img"
-            aria-label="Career path: MAIT, Aerostars, AB Connectz intern, AB Connectz full-time, Broccoli solo flagship, Zucchini Linux dual-boot, then next unwritten."
-            viewBox="0 0 2850 760"
+            aria-label="Career path: MAIT, Aerostars, AB Connectz intern, AB Connectz full-time, Broccoli, Zucchini Linux, Vnear Labs, Habanero under development, then next unwritten."
+            viewBox="0 0 3860 760"
           >
             {/* Bus Shadow Path */}
             <path
-              d="M30 360 L110 360 C220 360 270 350 380 350 C500 350 640 370 780 370 C920 370 1080 350 1220 350 C1360 350 1520 370 1680 370 C1840 370 2020 350 2180 350"
+              d="M30 360 L110 360 C220 360 270 350 380 350 C500 350 640 370 780 370 C920 370 1080 350 1220 350 C1360 350 1520 370 1680 370 C1840 370 2020 350 2180 350 C2360 350 2500 370 2680 370 C2860 370 3000 350 3180 350"
               fill="none"
               stroke="#0B3D2E"
               strokeWidth="5"
@@ -450,7 +476,7 @@ export function TrajectorySketchBox() {
             />
             {/* Main Bus Path */}
             <path
-              d="M30 360 L110 360 C220 360 270 350 380 350 C500 350 640 370 780 370 C920 370 1080 350 1220 350 C1360 350 1520 370 1680 370 C1840 370 2020 350 2180 350"
+              d="M30 360 L110 360 C220 360 270 350 380 350 C500 350 640 370 780 370 C920 370 1080 350 1220 350 C1360 350 1520 370 1680 370 C1840 370 2020 350 2180 350 C2360 350 2500 370 2680 370 C2860 370 3000 350 3180 350"
               fill="none"
               stroke="#0B3D2E"
               strokeWidth="6"
@@ -459,7 +485,7 @@ export function TrajectorySketchBox() {
             {/* Dash Pulse Route (Marching ants animation) */}
             <path
               className="mr"
-              d="M30 360 L110 360 C220 360 270 350 380 350 C500 350 640 370 780 370 C920 370 1080 350 1220 350 C1360 350 1520 370 1680 370 C1840 370 2020 350 2180 350"
+              d="M30 360 L110 360 C220 360 270 350 380 350 C500 350 640 370 780 370 C920 370 1080 350 1220 350 C1360 350 1520 370 1680 370 C1840 370 2020 350 2180 350 C2360 350 2500 370 2680 370 C2860 370 3000 350 3180 350"
               fill="none"
               stroke="#FFD93B"
               strokeWidth="2"
@@ -1584,7 +1610,7 @@ export function TrajectorySketchBox() {
                   fontWeight="700"
                   fill="#2F9E5E"
                 >
-                  SOLO FLAGSHIP
+                  PLAY STORE LAUNCH
                 </tspan>
                 <tspan
                   x="1680"
@@ -1902,13 +1928,472 @@ export function TrajectorySketchBox() {
               </text>
             </g>
 
-            {/* ── STAGE 7: NEXT UNWRITTEN ─────────────────────── */}
+            {/* ── STAGE 7: VNEAR LABS (BRANCH DOWN) ───────────── */}
             <g
               className="cursor-pointer transition-opacity duration-200"
               onClick={() => jumpToMilestone(MILESTONES[6])}
             >
+              {/* Branch connecting lines (46px vertical spacing) */}
               <path
-                d="M2180 350 C2340 350 2520 360 2702 360"
+                d="M2680 370 C2760 370 2710 426 2790 426"
+                fill="none"
+                stroke="#0B3D2E"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M2680 370 C2760 370 2710 472 2790 472"
+                fill="none"
+                stroke="#0B3D2E"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M2680 370 C2760 370 2710 518 2790 518"
+                fill="none"
+                stroke="#0B3D2E"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M2680 370 C2760 370 2710 564 2790 564"
+                fill="none"
+                stroke="#0B3D2E"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+
+              {/* Skill chips */}
+              <g>
+                <rect x="2793" y="413" width="235" height="32" fill="#0B3D2E" />
+                <rect
+                  x="2790"
+                  y="410"
+                  width="235"
+                  height="32"
+                  fill="#FF5C8A"
+                  stroke="#0B3D2E"
+                  strokeWidth="3"
+                />
+                <text
+                  x="2802"
+                  y="431"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#0B3D2E"
+                >
+                  COMMENCED NOV 29, 2026
+                </text>
+              </g>
+
+              <g>
+                <rect x="2793" y="459" width="235" height="32" fill="#0B3D2E" />
+                <rect
+                  x="2790"
+                  y="456"
+                  width="235"
+                  height="32"
+                  fill="#FFF6C2"
+                  stroke="#0B3D2E"
+                  strokeWidth="3"
+                />
+                <text
+                  x="2802"
+                  y="477"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#0B3D2E"
+                >
+                  BROCCOLI (PLAY STORE)
+                </text>
+              </g>
+
+              <g>
+                <rect x="2793" y="505" width="235" height="32" fill="#0B3D2E" />
+                <rect
+                  x="2790"
+                  y="502"
+                  width="235"
+                  height="32"
+                  fill="#FFF6C2"
+                  stroke="#0B3D2E"
+                  strokeWidth="3"
+                />
+                <text
+                  x="2802"
+                  y="523"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#0B3D2E"
+                >
+                  PRODUCT &amp; SYSTEMS R&amp;D
+                </text>
+              </g>
+
+              <g>
+                <rect x="2793" y="551" width="235" height="32" fill="#0B3D2E" />
+                <rect
+                  x="2790"
+                  y="548"
+                  width="235"
+                  height="32"
+                  fill="#FFF6C2"
+                  stroke="#0B3D2E"
+                  strokeWidth="3"
+                />
+                <text
+                  x="2802"
+                  y="569"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#0B3D2E"
+                >
+                  FULL-STACK INFRA
+                </text>
+              </g>
+
+              {/* Milestone Marker & Label */}
+              <rect
+                x="2667"
+                y="357"
+                width="26"
+                height="26"
+                fill="none"
+                stroke="#FF5C8A"
+                strokeWidth="3"
+                className="animate-ping origin-center"
+                style={{
+                  transformOrigin: "2680px 370px",
+                  animationDuration: "3s",
+                  animationDelay: "2.3s",
+                }}
+              />
+              <rect
+                x="2667"
+                y="357"
+                width="26"
+                height="26"
+                fill="#FF5C8A"
+                stroke="#0B3D2E"
+                strokeWidth="4"
+              />
+              <rect x="2675" y="365" width="10" height="10" fill="#0B3D2E" />
+              <text x="2680" y="228" textAnchor="middle">
+                <tspan
+                  x="2680"
+                  dy="0"
+                  fontFamily="'Press Start 2P',monospace"
+                  fontSize="11"
+                  fontWeight="400"
+                  fill="#0B3D2E"
+                >
+                  VNEAR LABS
+                </tspan>
+                <tspan
+                  x="2680"
+                  dy="22"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#FF5C8A"
+                >
+                  FOUNDER
+                </tspan>
+                <tspan
+                  x="2680"
+                  dy="21"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="12"
+                  fontWeight="700"
+                  fill="#0B3D2E"
+                >
+                  NOV 29, 2026 - PRESENT
+                </tspan>
+              </text>
+              <text
+                x="2680"
+                y="314"
+                textAnchor="middle"
+                fontFamily="Caveat,cursive"
+                fontSize="26"
+                fontWeight="700"
+                fill="#0B3D2E"
+                transform="rotate(-2 2680 314)"
+              >
+                commenced nov 29!
+              </text>
+            </g>
+
+            {/* ── STAGE 8: HABANERO (BRANCH UP - NEWEST ACTIVE) ── */}
+            <g
+              className="cursor-pointer transition-opacity duration-200"
+              onClick={() => jumpToMilestone(MILESTONES[7])}
+            >
+              {/* Branch connecting lines (46px vertical spacing) */}
+              <path
+                d="M3180 350 C3260 350 3210 46 3290 46"
+                fill="none"
+                stroke="#0B3D2E"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M3180 350 C3260 350 3210 92 3290 92"
+                fill="none"
+                stroke="#0B3D2E"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M3180 350 C3260 350 3210 138 3290 138"
+                fill="none"
+                stroke="#0B3D2E"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M3180 350 C3260 350 3210 184 3290 184"
+                fill="none"
+                stroke="#0B3D2E"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M3180 350 C3260 350 3210 230 3290 230"
+                fill="none"
+                stroke="#0B3D2E"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M3180 350 C3260 350 3210 276 3290 276"
+                fill="none"
+                stroke="#0B3D2E"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+
+              {/* Skill chips */}
+              <g>
+                <rect x="3293" y="33" width="265" height="32" fill="#0B3D2E" />
+                <rect
+                  x="3290"
+                  y="30"
+                  width="265"
+                  height="32"
+                  fill="#0B3D2E"
+                  stroke="#FFD93B"
+                  strokeWidth="3"
+                />
+                <text
+                  x="3302"
+                  y="51"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#FFD93B"
+                >
+                  APPLE SILICON 16 GB MLX
+                </text>
+              </g>
+
+              <g>
+                <rect x="3293" y="79" width="265" height="32" fill="#0B3D2E" />
+                <rect
+                  x="3290"
+                  y="76"
+                  width="265"
+                  height="32"
+                  fill="#0B3D2E"
+                  stroke="#FFD93B"
+                  strokeWidth="3"
+                />
+                <text
+                  x="3302"
+                  y="97"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#FFD93B"
+                >
+                  SYS1 / SYS2 AUTO-ROUTER
+                </text>
+              </g>
+
+              <g>
+                <rect x="3293" y="125" width="265" height="32" fill="#0B3D2E" />
+                <rect
+                  x="3290"
+                  y="122"
+                  width="265"
+                  height="32"
+                  fill="#0B3D2E"
+                  stroke="#FFD93B"
+                  strokeWidth="3"
+                />
+                <text
+                  x="3302"
+                  y="143"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#FFD93B"
+                >
+                  PLAYWRIGHT + CLANG GATES
+                </text>
+              </g>
+
+              <g>
+                <rect x="3293" y="171" width="265" height="32" fill="#0B3D2E" />
+                <rect
+                  x="3290"
+                  y="168"
+                  width="265"
+                  height="32"
+                  fill="#0B3D2E"
+                  stroke="#FFD93B"
+                  strokeWidth="3"
+                />
+                <text
+                  x="3302"
+                  y="189"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#FFD93B"
+                >
+                  BITEMPORAL FTS5 MEMORY
+                </text>
+              </g>
+
+              <g>
+                <rect x="3293" y="217" width="265" height="32" fill="#0B3D2E" />
+                <rect
+                  x="3290"
+                  y="214"
+                  width="265"
+                  height="32"
+                  fill="#0B3D2E"
+                  stroke="#FFD93B"
+                  strokeWidth="3"
+                />
+                <text
+                  x="3302"
+                  y="235"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#FFD93B"
+                >
+                  FLUX + WHISPER + DIS VIDEO
+                </text>
+              </g>
+
+              <g>
+                <rect x="3293" y="263" width="265" height="32" fill="#0B3D2E" />
+                <rect
+                  x="3290"
+                  y="260"
+                  width="265"
+                  height="32"
+                  fill="#FF5C8A"
+                  stroke="#0B3D2E"
+                  strokeWidth="3"
+                />
+                <text
+                  x="3302"
+                  y="281"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#0B3D2E"
+                >
+                  0 GB VRAM + TAILSCALE PIN
+                </text>
+              </g>
+
+              {/* Milestone Marker & Label */}
+              <rect
+                x="3167"
+                y="337"
+                width="26"
+                height="26"
+                fill="none"
+                stroke="#FF5C8A"
+                strokeWidth="3"
+                className="animate-ping origin-center"
+                style={{
+                  transformOrigin: "3180px 350px",
+                  animationDuration: "2.4s",
+                  animationDelay: "2.6s",
+                }}
+              />
+              <rect
+                x="3167"
+                y="337"
+                width="26"
+                height="26"
+                fill="#0B3D2E"
+                stroke="#FF5C8A"
+                strokeWidth="3.5"
+              />
+              <rect x="3175" y="345" width="10" height="10" fill="#FF5C8A" />
+              <text x="3180" y="420" textAnchor="middle">
+                <tspan
+                  x="3180"
+                  dy="0"
+                  fontFamily="'Press Start 2P',monospace"
+                  fontSize="11"
+                  fontWeight="400"
+                  fill="#0B3D2E"
+                >
+                  HABANERO
+                </tspan>
+                <tspan
+                  x="3180"
+                  dy="22"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#FF5C8A"
+                >
+                  UNDER DEVELOPMENT
+                </tspan>
+                <tspan
+                  x="3180"
+                  dy="21"
+                  fontFamily="Space Mono,monospace"
+                  fontSize="12"
+                  fontWeight="700"
+                  fill="#0B3D2E"
+                >
+                  NEWEST · NOV 2026 - PRESENT
+                </tspan>
+              </text>
+              <text
+                x="3180"
+                y="495"
+                textAnchor="middle"
+                fontFamily="Caveat,cursive"
+                fontSize="28"
+                fill="#0B3D2E"
+                transform="rotate(-2 3180 495)"
+              >
+                0 GB VRAM at rest
+              </text>
+            </g>
+
+            {/* ── STAGE 9: NEXT UNWRITTEN ─────────────────────── */}
+            <g
+              className="cursor-pointer transition-opacity duration-200"
+              onClick={() => jumpToMilestone(MILESTONES[8])}
+            >
+              <path
+                d="M3180 350 C3360 350 3520 360 3702 360"
                 fill="none"
                 stroke="#0B3D2E"
                 strokeWidth="4"
@@ -1916,7 +2401,7 @@ export function TrajectorySketchBox() {
               />
               {/* Opaque cream fill to conceal background grid dots */}
               <rect
-                x="2702"
+                x="3702"
                 y="342"
                 width="36"
                 height="36"
@@ -1924,7 +2409,7 @@ export function TrajectorySketchBox() {
               />
               {/* Mathematically closed-corner dashed border: 36px side, 6px dash/gap, offset 3 */}
               <rect
-                x="2702"
+                x="3702"
                 y="342"
                 width="36"
                 height="36"
@@ -1936,7 +2421,7 @@ export function TrajectorySketchBox() {
                 strokeLinejoin="miter"
               />
               <text
-                x="2720"
+                x="3720"
                 y="360"
                 dominantBaseline="central"
                 textAnchor="middle"
@@ -1946,9 +2431,9 @@ export function TrajectorySketchBox() {
               >
                 ?
               </text>
-              <text x="2720" y="408" textAnchor="middle">
+              <text x="3720" y="408" textAnchor="middle">
                 <tspan
-                  x="2720"
+                  x="3720"
                   dy="0"
                   fontFamily="'Press Start 2P', monospace"
                   fontSize="11"
@@ -1958,7 +2443,7 @@ export function TrajectorySketchBox() {
                   NEXT
                 </tspan>
                 <tspan
-                  x="2720"
+                  x="3720"
                   dy="20"
                   fontFamily="Space Mono, monospace"
                   fontSize="12"
@@ -1982,7 +2467,7 @@ export function TrajectorySketchBox() {
               opacity="0.45"
               style={{
                 offsetPath:
-                  "path('M30 360 L110 360 C220 360 270 350 380 350 C500 350 640 370 780 370 C920 370 1080 350 1220 350 C1360 350 1520 370 1680 370 C1840 370 2020 350 2180 350')",
+                  "path('M30 360 L110 360 C220 360 270 350 380 350 C500 350 640 370 780 370 C920 370 1080 350 1220 350 C1360 350 1520 370 1680 370 C1840 370 2020 350 2180 350 C2360 350 2500 370 2680 370 C2860 370 3000 350 3180 350')",
               }}
             />
             {/* Main signal square */}
@@ -1997,7 +2482,7 @@ export function TrajectorySketchBox() {
               strokeWidth="3"
               style={{
                 offsetPath:
-                  "path('M30 360 L110 360 C220 360 270 350 380 350 C500 350 640 370 780 370 C920 370 1080 350 1220 350 C1360 350 1520 370 1680 370 C1840 370 2020 350 2180 350')",
+                  "path('M30 360 L110 360 C220 360 270 350 380 350 C500 350 640 370 780 370 C920 370 1080 350 1220 350 C1360 350 1520 370 1680 370 C1840 370 2020 350 2180 350 C2360 350 2500 370 2680 370 C2860 370 3000 350 3180 350')",
               }}
             />
             {/* Center core light square */}
@@ -2010,7 +2495,7 @@ export function TrajectorySketchBox() {
               fill="#FFF6C2"
               style={{
                 offsetPath:
-                  "path('M30 360 L110 360 C220 360 270 350 380 350 C500 350 640 370 780 370 C920 370 1080 350 1220 350 C1360 350 1520 370 1680 370 C1840 370 2020 350 2180 350')",
+                  "path('M30 360 L110 360 C220 360 270 350 380 350 C500 350 640 370 780 370 C920 370 1080 350 1220 350 C1360 350 1520 370 1680 370 C1840 370 2020 350 2180 350 C2360 350 2500 370 2680 370 C2860 370 3000 350 3180 350')",
               }}
             />
           </svg>
@@ -2064,7 +2549,7 @@ export function TrajectorySketchBox() {
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-[#0B3D2E]/60">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-pixel text-[9px] sm:text-[10px] bg-[#FF5C8A] text-[#0B3D2E] px-2 py-0.5 font-bold">
-                  NODE 0{activeIdx + 1} / 07
+                  NODE {String(activeIdx + 1).padStart(2, "0")} / {String(MILESTONES.length).padStart(2, "0")}
                 </span>
                 <span className="font-mono text-xs sm:text-sm font-bold text-[#FFD93B]">
                   {currentMilestone.label}
@@ -2107,7 +2592,7 @@ export function TrajectorySketchBox() {
               CHRONOLOGICAL SIGNAL LOG
             </span>
             <span className="font-mono text-[10px] sm:text-[11px] text-[#0B3D2E] font-bold">
-              7 ARCHITECTURAL NODES
+              {MILESTONES.length} ARCHITECTURAL NODES
             </span>
           </div>
 
@@ -2128,7 +2613,7 @@ export function TrajectorySketchBox() {
                       0{idx + 1}
                     </span>
                     <span className="font-pixel text-xs sm:text-sm text-[#0B3D2E] font-bold">
-                      {m.label.replace(/^0\d · /, "")}
+                      {m.label.replace(/^\d{2} · /, "")}
                     </span>
                     <span className="font-mono text-[10px] sm:text-xs bg-[#FF5C8A] text-[#0B3D2E] px-1.5 py-0.5 font-bold">
                       {m.year}
