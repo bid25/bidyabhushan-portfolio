@@ -72,9 +72,9 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-8 box-border pb-20 font-mono text-[#0B3D2E]">
+    <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-8 box-border pb-12 sm:pb-20 font-mono text-[#0B3D2E]">
       {/* Header */}
-      <div className="relative pt-16 pb-6">
+      <div className="relative pt-8 pb-4 sm:pt-16 sm:pb-6">
         {/* Decorative Zigzag */}
         <svg
           aria-hidden="true"
@@ -113,7 +113,7 @@ export default function ContactPage() {
           CONTACT
         </h1>
         <p className="mt-6 mb-0 text-base sm:text-lg max-w-[620px] border-l-8 border-[#0B3D2E] pl-4 text-[#0B3D2E] font-medium leading-relaxed">
-          Got a project, an internship, or want to collaborate? Drop a line.
+          Building at Vnear Labs, experimenting with systems &amp; AI, or talking film. Drop a line.
         </p>
       </div>
 
@@ -196,7 +196,7 @@ export default function ContactPage() {
                   id="message"
                   rows={5}
                   required
-                  placeholder="What are we building?"
+                  placeholder="Say hello..."
                   value={formState.message}
                   onChange={(e) =>
                     setFormState({ ...formState, message: e.target.value })
@@ -218,7 +218,7 @@ export default function ContactPage() {
         {/* Right Column: Status & Direct Channels */}
         <div className="flex flex-col gap-6">
           <div className="bg-[#0B3D2E] text-[#FFD93B] border-4 border-[#0B3D2E] shadow-[6px_6px_0_#FF5C8A] p-4 font-pixel text-xs leading-loose flex items-center gap-2">
-            <span className="bl text-[#FF5C8A]">●</span> OPEN TO OPPORTUNITIES
+            <span className="bl text-[#FF5C8A]">●</span> FOUNDER · VNEAR LABS · NEW DELHI
           </div>
 
           <span className="font-hand text-3xl -rotate-3 text-[#0B3D2E]">
