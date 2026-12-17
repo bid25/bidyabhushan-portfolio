@@ -32,123 +32,123 @@ export function FeaturedProjectsInteractive() {
   // Zucchini Linux Interactive State: Command runner
   const [linuxCmd, setLinuxCmd] = useState<"neofetch" | "lsblk" | "dmesg" | "cmdline">("neofetch");
 
-  // Habanero Interactive State: Topological DAG Wave Simulator
-  const [selectedHabaneroTask, setSelectedHabaneroTask] = useState<"ring-buffer" | "metal-governor" | "playwright-cls">("ring-buffer");
+  // Habanero Interactive State: Pipeline & Multimodal Harness Inspector
+  const [selectedHabaneroTask, setSelectedHabaneroTask] = useState<"router" | "verify" | "media-remote">("router");
   const [activeDagWave, setActiveDagWave] = useState<number>(0);
   const [isWaveRunning, setIsWaveRunning] = useState<boolean>(false);
 
   const habaneroPresets = {
-    "ring-buffer": {
-      name: "SPSC Lock-Free Ring Buffer",
-      target: "src/ring_buffer.c",
-      workOrder: "WO-SYS-041",
-      contractHash: "4e9f7a22b8c9d18f5043a29b47e29683",
-      invariants: "_Alignas(64) cache-line · memory_order_acquire/release",
-      ramUsage: "6.85",
+    "router": {
+      name: "Dual-Speed Router & Memory",
+      target: "core/router.ts + core/engine.ts",
+      workOrder: "ADAPTIVE COMPUTE",
+      contractHash: "sqlite-fts5-bitemporal",
+      invariants: "System 1 (<1s direct) vs System 2 ([THINK_ON]) · 0 GB idle",
+      ramUsage: "0.00",
       waves: [
         {
           id: 0,
-          badge: "TOPOLOGY",
-          command: "habanero dag build --spec intent/spsc.yaml",
-          log: "Decomposed atomic memory nodes: head_idx, tail_idx, buffer[CAP]",
-          status: "Acyclic graph verified: 0 cycles detected across 4 dependency edges",
+          badge: "CLASSIFY",
+          command: "habanero chat // auto-router intent + compute plan",
+          log: "Routes natural prompt across chat, vision, media, or verified code/UI",
+          status: "System 1 selected for quick Mac actions; System 2 for multi-step debugging",
         },
         {
           id: 1,
-          badge: "CONTRACT",
-          command: "habanero seal --manifest contract/ring_buffer.h",
-          log: "SHA-256 seal: 4e9f7a22b8c9d18f5043a29b47e29683",
-          status: "Interface immutable: worker subagents prohibited from header edits",
+          badge: "MEMORY",
+          command: "core/memory.ts // bitemporal SQLite FTS5 BM25 retrieval",
+          log: "Queries active, non-tainted memory rows (valid_from / invalid_at guarded)",
+          status: "Untrusted web/shell outputs isolated; secret redaction applied before disk",
         },
         {
           id: 2,
-          badge: "SYNTHESIS",
-          command: "habanero worker dispatch --role systems-c11",
-          log: "Synthesized src/ring_buffer.c with _Alignas(64) boundary padding",
-          status: "Atomic acquire-release memory orders paired on producer/consumer",
+          badge: "EXECUTE",
+          command: "habanero tools // sandboxed macOS actions & local vault",
+          log: "Runs local vault FTS5 search, shell/file reads, reminders, screen inspection",
+          status: "Tool policy evaluated; privacy-excluded repos blocked before file read",
         },
         {
           id: 3,
-          badge: "GAUNTLET",
-          command: "xcrun clang -std=c11 -Wall -Wextra -Werror",
-          log: "xcrun clang C11 -Werror: 0 warnings, 0 errors (100% C11 bare-metal)",
-          status: "✓ G0-G7 HARDWARE AUDIT PASSED · 0 CLOUD DEPENDENCY",
+          badge: "UNLOAD",
+          command: "lms unload --all // idle timeout or post-run hook",
+          log: "Explicitly evicts loaded MLX model from unified memory after task finishes",
+          status: "Verified: 0 GB VRAM at rest on 16 GB Apple Silicon (0 OS swap thrash)",
         },
       ],
     },
-    "metal-governor": {
-      name: "Dynamic Metal Memory Governor",
-      target: "core/governor.metal",
-      workOrder: "WO-MEM-019",
-      contractHash: "9b3c4f71a02d8471b3e8c95a02931d84",
-      invariants: "Active model RAM <= 7.5 GB on 16 GB Apple Silicon",
-      ramUsage: "7.42",
+    "verify": {
+      name: "Verified Code & UI Harness",
+      target: "core/pipeline.ts + core/verify.ts",
+      workOrder: "VERIFY-REPAIR",
+      contractHash: "plan-n-verify-select",
+      invariants: "clang -Werror · Python AST · SQLite FTS5 · Playwright WCAG",
+      ramUsage: "8.99",
       waves: [
         {
           id: 0,
-          badge: "TOPOLOGY",
-          command: "habanero dag build --spec intent/metal_governor.yaml",
-          log: "Probed Apple Silicon unified memory pool: 16.0 GB total",
-          status: "Configured swap protection ceiling: 7.50 GB hard boundary",
+          badge: "PLAN",
+          command: "habanero run \"responsive telemetry panel\" --n 2",
+          log: "14B coder emits structured plan + acceptance checks before synthesis",
+          status: "Samples N independent candidates across temperature schedules",
         },
         {
           id: 1,
-          badge: "CONTRACT",
-          command: "habanero seal --manifest contract/governor.metal",
-          log: "SHA-256 seal: 9b3c4f71a02d8471b3e8c95a02931d84",
-          status: "Clamping rules frozen: zero runtime allocations beyond ceiling",
+          badge: "VERIFY",
+          command: "core/verify.ts // clang · python3 · sqlite3 · playwright",
+          log: "Checks C11 -Werror + ASan/UBSan, Python AST, or 375x812 Playwright overflow",
+          status: "Computes real per-element WCAG contrast (>=4.5:1 body, >=3.0:1 large)",
         },
         {
           id: 2,
-          badge: "SYNTHESIS",
-          command: "habanero worker dispatch --role metal-kernel",
-          log: "Synthesized Metal shading kernel with -O3 optimization",
-          status: "Bound device memory pointers to MTLStorageModeShared zero-copy",
+          badge: "REPAIR",
+          command: "core/pipeline.ts // bounded critique + diagnostic retry",
+          log: "Feeds exact compiler stderr or DOM overflow rects into targeted fix pass",
+          status: "Rejects regressions; enforces rubric score & deterministic invariants",
         },
         {
           id: 3,
-          badge: "GAUNTLET",
-          command: "xcrun metal -O3 && habanero audit --telemetry memory",
-          log: "Dynamic unified RAM clamp enforced at 7.42 GB: PASS",
-          status: "✓ G0-G7 HARDWARE AUDIT PASSED · 0 OS SWAP THRASH",
+          badge: "SELECT",
+          command: "verify.score * 0.6 + (rubric / 10) * 0.4",
+          log: "Promotes verified artifact + writes meta.json; triggers lms unload --all",
+          status: "Passed objective gates without cloud APIs -> back to 0 GB VRAM at rest",
         },
       ],
     },
-    "playwright-cls": {
-      name: "Playwright Headless UI & 0 CLS Audit",
-      target: "studio/HabaneroStudio.tsx",
-      workOrder: "WO-UI-088",
-      contractHash: "18e47b92ac039572c815d392817a02c9",
-      invariants: "CLS = 0.000 · 14:1 WCAG AAA mechanical contrast",
-      ramUsage: "6.10",
+    "media-remote": {
+      name: "MLX Media & Tailscale Remote",
+      target: "media/image.py + core/remote.ts",
+      workOrder: "MULTIMODAL",
+      contractHash: "flux-kontext-whisper-pin",
+      invariants: "Strict sequential model lock + 6-digit PIN Tailscale HTTPS",
+      ramUsage: "0.00",
       waves: [
         {
           id: 0,
-          badge: "TOPOLOGY",
-          command: "habanero dag build --spec intent/studio_layout.yaml",
-          log: "Parsed component tree: StudioSidebar, WaveTimeline, Telemetry",
-          status: "Calculated aspect reservations for dynamic canvas containers",
+          badge: "VOICE",
+          command: "habanero listen --mic 6 // mlx-whisper local STT",
+          log: "Records macOS mic WAV and transcribes locally on Apple Silicon MLX (~481 MB)",
+          status: "Feeds audio prompt directly into chat, image, video, or verified code flow",
         },
         {
           id: 1,
-          badge: "CONTRACT",
-          command: "habanero seal --manifest contract/studio_schema.ts",
-          log: "SHA-256 seal: 18e47b92ac039572c815d392817a02c9",
-          status: "UI tokens frozen: 0 runtime remote CDN asset loading",
+          badge: "VISION / GEN",
+          command: "habanero image / edit // FLUX.1-schnell & Kontext 4-bit",
+          log: "Unloads LLM first, then runs mflux 4-bit generation or identity-safe edits",
+          status: "Sequential run lock prevents concurrent model loads from stalling swap",
         },
         {
           id: 2,
-          badge: "SYNTHESIS",
-          command: "habanero worker dispatch --role frontend-ts",
-          log: "Synthesized studio/HabaneroStudio.tsx with strict TypeScript",
-          status: "Inlined critical font data directly; 0 CDN network calls",
+          badge: "VIDEO",
+          command: "habanero video / --motion // DIS flow + Playwright __frame(t)",
+          log: "Warps FLUX keyframes via OpenCV optical flow or steps deterministic HTML frames",
+          status: "Encodes H.264 MP4 + contact sheet cleanly via ffmpeg VideoToolbox",
         },
         {
           id: 3,
-          badge: "GAUNTLET",
-          command: "playwright test --browser=chromium && habanero audit",
-          log: "Playwright headless viewport: Cumulative Layout Shift = 0.000",
-          status: "✓ G0-G7 HARDWARE AUDIT PASSED · 14:1 AAA CONTRAST",
+          badge: "REMOTE",
+          command: "core/remote.ts // Tailscale Serve HTTPS + 6-digit PIN",
+          log: "Mobile client pairs via PIN -> HMAC-SHA256 HttpOnly cookie + CSRF guard",
+          status: "Full Mac studio control from phone with brute-force rate limiting",
         },
       ],
     },
@@ -173,11 +173,11 @@ export function FeaturedProjectsInteractive() {
   };
 
   return (
-    <section className="pt-20 pb-16 relative">
+    <section className="pt-10 pb-10 sm:pt-20 sm:pb-16 relative">
       {/* Section Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-5 mb-6 sm:mb-8">
-        <div className="flex flex-wrap items-end gap-3 sm:gap-4">
-          <h2 className="m-0 font-pixel text-lg sm:text-2xl bg-[#FFF6C2] border-3 sm:border-4 border-[#0B3D2E] px-3.5 sm:px-4 py-2.5 sm:py-3 shadow-[4px_4px_0_#0B3D2E] sm:shadow-[6px_6px_0_#0B3D2E] text-[#0B3D2E]">
+      <div className="flex flex-wrap items-end justify-between gap-2.5 sm:gap-5 mb-5 sm:mb-8">
+        <div className="flex flex-wrap items-end gap-2.5 sm:gap-4">
+          <h2 className="m-0 font-pixel text-lg sm:text-2xl bg-[#FFF6C2] border-3 sm:border-4 border-[#0B3D2E] px-3.5 sm:px-4 py-2 sm:py-3 shadow-[4px_4px_0_#0B3D2E] sm:shadow-[6px_6px_0_#0B3D2E] text-[#0B3D2E]">
             FEATURED PROJECTS
           </h2>
           <span className="font-hand text-xl sm:text-3xl -rotate-2 text-[#0B3D2E]">
@@ -190,7 +190,7 @@ export function FeaturedProjectsInteractive() {
       </div>
 
       {/* ── 3-CARD PROJECT SELECTOR (AT TOP) ── */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-6 mb-5 sm:mb-8">
         {/* Card 1: Broccoli */}
         <div
           role="button"
@@ -202,7 +202,7 @@ export function FeaturedProjectsInteractive() {
               setActiveTab("broccoli");
             }
           }}
-          className={`group block border-3 sm:border-4 border-[#0B3D2E] p-4 sm:p-5 cursor-pointer transition-all relative ${
+          className={`group block border-3 sm:border-4 border-[#0B3D2E] p-3.5 sm:p-5 cursor-pointer transition-all relative ${
             activeTab === "broccoli"
               ? "bg-[#0B3D2E] text-[#FFFDF0] shadow-[5px_5px_0_#FF5C8A] sm:shadow-[8px_8px_0_#FF5C8A] -translate-y-0.5 sm:-translate-y-1"
               : "bg-[#FFF6C2] text-[#0B3D2E] shadow-[4px_4px_0_#0B3D2E] sm:shadow-[5px_5px_0_#0B3D2E] hover:bg-[#2F9E5E] hover:text-[#FFFDF0]"
@@ -215,7 +215,7 @@ export function FeaturedProjectsInteractive() {
                 : "bg-[#0B3D2E] text-[#FFD93B]"
             }`}
           >
-            01 · LIVE
+            01 · VNEAR LABS
           </span>
           <div
             className={`font-pixel text-[11px] inline-block px-2 py-0.5 mb-2 ${
@@ -238,16 +238,16 @@ export function FeaturedProjectsInteractive() {
               activeTab === "broccoli" ? "text-[#FFFDF0]/90" : "text-[#0B3D2E] group-hover:text-[#FFFDF0]/90"
             }`}
           >
-            Caloric &amp; composition tracker shipped to Google Play. 60 FPS dial physics and offline SQLite.
+            Caloric &amp; composition tracker shipped to Google Play under Vnear Labs. 60 FPS dial physics and offline SQLite.
           </p>
           <div
-            className={`font-bold border-t-2 border-dashed pt-3 text-xs flex items-center justify-between ${
+            className={`font-bold border-t-2 border-dashed pt-2.5 sm:pt-3 text-xs flex items-center justify-between gap-2 ${
               activeTab === "broccoli"
                 ? "border-[#FFD93B]/50 text-[#FFD93B]"
                 : "border-[#0B3D2E] text-[#0B3D2E] group-hover:text-[#FFFDF0] group-hover:border-[#FFFDF0]/50"
             }`}
           >
-            <span className="font-pixel text-[10px]">
+            <span className="font-pixel text-[9px] sm:text-[10px]">
               {activeTab === "broccoli" ? "● ACTIVE PREVIEW" : "ACTIVATE SIMULATOR"}
             </span>
             <Link
@@ -257,7 +257,7 @@ export function FeaturedProjectsInteractive() {
                 backgroundColor: activeTab === "broccoli" ? "#FFD93B" : "#0B3D2E",
                 color: activeTab === "broccoli" ? "#0B3D2E" : "#FFD93B",
               }}
-              className="btn font-pixel text-xs px-3 py-1.5 border-2 border-[#0B3D2E] transition-all inline-flex items-center gap-1 shadow-[3px_3px_0_#0B3D2E] hover:scale-105"
+              className="btn font-pixel text-[10px] sm:text-xs px-2.5 sm:px-3 py-1.5 border-2 border-[#0B3D2E] transition-all inline-flex items-center gap-1 shadow-[3px_3px_0_#0B3D2E] hover:scale-105 whitespace-nowrap shrink-0"
             >
               DETAILS →
             </Link>
@@ -275,7 +275,7 @@ export function FeaturedProjectsInteractive() {
               setActiveTab("zucchini-linux");
             }
           }}
-          className={`group block border-3 sm:border-4 border-[#0B3D2E] p-4 sm:p-5 cursor-pointer transition-all relative ${
+          className={`group block border-3 sm:border-4 border-[#0B3D2E] p-3.5 sm:p-5 cursor-pointer transition-all relative ${
             activeTab === "zucchini-linux"
               ? "bg-[#0B3D2E] text-[#FFFDF0] shadow-[5px_5px_0_#FF5C8A] sm:shadow-[8px_8px_0_#FF5C8A] -translate-y-0.5 sm:-translate-y-1"
               : "bg-[#FFF6C2] text-[#0B3D2E] shadow-[4px_4px_0_#0B3D2E] sm:shadow-[5px_5px_0_#0B3D2E] hover:bg-[#FF5C8A] hover:text-[#0B3D2E]"
@@ -308,13 +308,13 @@ export function FeaturedProjectsInteractive() {
             Arch Linux and LineageOS from one boot menu on a locked Samsung tablet, built on Y. Shahrabani&apos;s SM-T290 work
           </p>
           <div
-            className={`font-bold border-t-2 border-dashed pt-3 text-xs flex items-center justify-between ${
+            className={`font-bold border-t-2 border-dashed pt-2.5 sm:pt-3 text-xs flex items-center justify-between gap-2 ${
               activeTab === "zucchini-linux"
                 ? "border-[#FFD93B]/50 text-[#FFD93B]"
                 : "border-[#0B3D2E] text-[#0B3D2E] group-hover:border-[#0B3D2E]/50"
             }`}
           >
-            <span className="font-pixel text-[10px]">
+            <span className="font-pixel text-[9px] sm:text-[10px]">
               {activeTab === "zucchini-linux" ? "● ACTIVE PREVIEW" : "ACTIVATE CONSOLE"}
             </span>
             <Link
@@ -324,7 +324,7 @@ export function FeaturedProjectsInteractive() {
                 backgroundColor: activeTab === "zucchini-linux" ? "#FF5C8A" : "#0B3D2E",
                 color: activeTab === "zucchini-linux" ? "#0B3D2E" : "#FFD93B",
               }}
-              className="btn font-pixel text-xs px-3 py-1.5 border-2 border-[#0B3D2E] transition-all inline-flex items-center gap-1 shadow-[3px_3px_0_#0B3D2E] hover:scale-105"
+              className="btn font-pixel text-[10px] sm:text-xs px-2.5 sm:px-3 py-1.5 border-2 border-[#0B3D2E] transition-all inline-flex items-center gap-1 shadow-[3px_3px_0_#0B3D2E] hover:scale-105 whitespace-nowrap shrink-0"
             >
               DETAILS →
             </Link>
@@ -342,7 +342,7 @@ export function FeaturedProjectsInteractive() {
               setActiveTab("habanero");
             }
           }}
-          className={`group block border-3 sm:border-4 border-[#0B3D2E] p-4 sm:p-5 cursor-pointer transition-all relative ${
+          className={`group block border-3 sm:border-4 border-[#0B3D2E] p-3.5 sm:p-5 cursor-pointer transition-all relative ${
             activeTab === "habanero"
               ? "bg-[#0B3D2E] text-[#FFFDF0] shadow-[5px_5px_0_#FF5C8A] sm:shadow-[8px_8px_0_#FF5C8A] -translate-y-0.5 sm:-translate-y-1"
               : "bg-[#FFF6C2] text-[#0B3D2E] shadow-[4px_4px_0_#0B3D2E] sm:shadow-[5px_5px_0_#0B3D2E] hover:bg-[#FFD93B] hover:text-[#0B3D2E]"
@@ -355,7 +355,7 @@ export function FeaturedProjectsInteractive() {
                 : "bg-[#0B3D2E] text-[#FFD93B]"
             }`}
           >
-            03 · SOVEREIGN AI
+            03 · LOCAL AI
           </span>
           <div
             className={`font-pixel text-[11px] inline-block px-2 py-0.5 mb-2 ${
@@ -364,31 +364,31 @@ export function FeaturedProjectsInteractive() {
                 : "bg-[#0B3D2E] text-[#FF5C8A] group-hover:bg-[#0B3D2E] group-hover:text-[#FF5C8A]"
             }`}
           >
-            COMPOUND AI ENGINE
+            APPLE SILICON HARNESS
           </div>
           <h3
             className={`my-1 font-pixel text-lg ${
               activeTab === "habanero" ? "text-[#FFFDF0]" : "text-[#0B3D2E] group-hover:text-[#0B3D2E]"
             }`}
           >
-            3. HABANERO ENGINE
+            3. HABANERO
           </h3>
           <p
             className={`m-0 mb-4 font-mono text-xs leading-relaxed ${
               activeTab === "habanero" ? "text-[#FFFDF0]/90" : "text-[#0B3D2E] group-hover:text-[#0B3D2E]/90"
             }`}
           >
-            100% offline compound AI on Apple Silicon Metal. Topological DAG scheduler with 8-stage C11 hardware verification gauntlet.
+            Local multimodal AI assistant &amp; verified engineering harness on 16 GB Apple Silicon with 0 GB VRAM at rest.
           </p>
           <div
-            className={`font-bold border-t-2 border-dashed pt-3 text-xs flex items-center justify-between ${
+            className={`font-bold border-t-2 border-dashed pt-2.5 sm:pt-3 text-xs flex items-center justify-between gap-2 ${
               activeTab === "habanero"
                 ? "border-[#FFD93B]/50 text-[#FFD93B]"
                 : "border-[#0B3D2E] text-[#0B3D2E] group-hover:border-[#0B3D2E]/50"
             }`}
           >
-            <span className="font-pixel text-[10px]">
-              {activeTab === "habanero" ? "● ACTIVE PREVIEW" : "ACTIVATE GAUNTLET"}
+            <span className="font-pixel text-[9px] sm:text-[10px]">
+              {activeTab === "habanero" ? "● ACTIVE PREVIEW" : "ACTIVATE HARNESS"}
             </span>
             <Link
               href="/projects/habanero"
@@ -397,7 +397,7 @@ export function FeaturedProjectsInteractive() {
                 backgroundColor: activeTab === "habanero" ? "#FFD93B" : "#0B3D2E",
                 color: activeTab === "habanero" ? "#0B3D2E" : "#FFD93B",
               }}
-              className="btn font-pixel text-xs px-3 py-1.5 border-2 border-[#0B3D2E] transition-all inline-flex items-center gap-1 shadow-[3px_3px_0_#0B3D2E] hover:scale-105"
+              className="btn font-pixel text-[10px] sm:text-xs px-2.5 sm:px-3 py-1.5 border-2 border-[#0B3D2E] transition-all inline-flex items-center gap-1 shadow-[3px_3px_0_#0B3D2E] hover:scale-105 whitespace-nowrap shrink-0"
             >
               DETAILS →
             </Link>
@@ -409,14 +409,14 @@ export function FeaturedProjectsInteractive() {
       <div className="relative">
         {/* 1. BROCCOLI STAGE */}
         {activeTab === "broccoli" && (
-          <div className="card border-3 sm:border-4 border-[#0B3D2E] bg-[#0B3D2E] text-[#FFD93B] shadow-[6px_6px_0_#FF5C8A] sm:shadow-[12px_12px_0_#FF5C8A] p-4 sm:p-7 md:p-8 relative">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b-3 border-[#FFD93B]/30 pb-4 mb-6">
+          <div className="card border-3 sm:border-4 border-[#0B3D2E] bg-[#0B3D2E] text-[#FFD93B] shadow-[5px_5px_0_#FF5C8A] sm:shadow-[12px_12px_0_#FF5C8A] p-3.5 sm:p-7 md:p-8 relative">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 border-b-2 sm:border-b-3 border-[#FFD93B]/30 pb-3 sm:pb-4 mb-4 sm:mb-6">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-pixel text-[10px] bg-[#FFD93B] text-[#0B3D2E] px-2 py-1">
                   PROJECT 01 OF 03
                 </span>
                 <span className="font-pixel text-[10px] bg-[#FF5C8A] text-[#0B3D2E] px-2 py-1 font-bold">
-                  LIVE ON GOOGLE PLAY
+                  VNEAR LABS · PLAY STORE
                 </span>
                 <span className="font-mono text-xs text-[#FFD93B]/80 ml-2">
                   // REACT NATIVE · REANIMATED 3 · SQLITE
@@ -433,7 +433,7 @@ export function FeaturedProjectsInteractive() {
                   BROCCOLI<span className="bl text-[#FF5C8A]">_</span>
                 </h3>
                 <p className="mt-3 mb-6 text-sm sm:text-base font-mono text-[#FFD93B]/90 leading-relaxed">
-                  Caloric &amp; body composition tracker engineered with mechanical precision. Shipped to Google Play worldwide with local SQLite offline persistence and 60 FPS dial physics.
+                  Caloric &amp; body composition tracker built under Vnear Labs. Shipped to Google Play worldwide with local SQLite offline persistence and 60 FPS dial physics.
                 </p>
 
                 {/* Interactive Macro & Tolerance Matrix Simulator */}
@@ -448,47 +448,55 @@ export function FeaturedProjectsInteractive() {
                   </div>
 
                   {/* Goal Mode Buttons */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    <button
-                      type="button"
-                      onClick={() => setMacroGoal("cut")}
-                      className={`font-pixel text-[10px] sm:text-xs px-3 py-1.5 border-2 border-[#0B3D2E] cursor-pointer transition-colors ${
-                        macroGoal === "cut"
-                          ? "bg-[#FF5C8A] text-[#0B3D2E] font-bold"
-                          : "bg-white text-[#0B3D2E] hover:bg-[#FFD93B]"
-                      }`}
-                    >
-                      [ CUT -400 KCAL ]
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setMacroGoal("maintain")}
-                      className={`font-pixel text-[10px] sm:text-xs px-3 py-1.5 border-2 border-[#0B3D2E] cursor-pointer transition-colors ${
-                        macroGoal === "maintain"
-                          ? "bg-[#0B3D2E] text-[#FFD93B] font-bold"
-                          : "bg-white text-[#0B3D2E] hover:bg-[#FFD93B]"
-                      }`}
-                    >
-                      [ MAINTAIN ]
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setMacroGoal("bulk")}
-                      className={`font-pixel text-[10px] sm:text-xs px-3 py-1.5 border-2 border-[#0B3D2E] cursor-pointer transition-colors ${
-                        macroGoal === "bulk"
-                          ? "bg-[#FFD93B] text-[#0B3D2E] font-bold"
-                          : "bg-white text-[#0B3D2E] hover:bg-[#FFD93B]"
-                      }`}
-                    >
-                      [ BULK +350 KCAL ]
-                    </button>
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 mb-4">
+                    <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 sm:gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setMacroGoal("cut")}
+                        className={`font-pixel text-[9px] sm:text-xs px-1.5 sm:px-3 py-1.5 border-2 border-[#0B3D2E] cursor-pointer transition-colors whitespace-nowrap ${
+                          macroGoal === "cut"
+                            ? "bg-[#FF5C8A] text-[#0B3D2E] font-bold"
+                            : "bg-white text-[#0B3D2E] hover:bg-[#FFD93B]"
+                        }`}
+                      >
+                        <span className="sm:hidden">CUT -400</span>
+                        <span className="hidden sm:inline">[ CUT -400 KCAL ]</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setMacroGoal("maintain")}
+                        className={`font-pixel text-[9px] sm:text-xs px-1.5 sm:px-3 py-1.5 border-2 border-[#0B3D2E] cursor-pointer transition-colors whitespace-nowrap ${
+                          macroGoal === "maintain"
+                            ? "bg-[#0B3D2E] text-[#FFD93B] font-bold"
+                            : "bg-white text-[#0B3D2E] hover:bg-[#FFD93B]"
+                        }`}
+                      >
+                        <span className="sm:hidden">MAINTAIN</span>
+                        <span className="hidden sm:inline">[ MAINTAIN ]</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setMacroGoal("bulk")}
+                        className={`font-pixel text-[9px] sm:text-xs px-1.5 sm:px-3 py-1.5 border-2 border-[#0B3D2E] cursor-pointer transition-colors whitespace-nowrap ${
+                          macroGoal === "bulk"
+                            ? "bg-[#FFD93B] text-[#0B3D2E] font-bold"
+                            : "bg-white text-[#0B3D2E] hover:bg-[#FFD93B]"
+                        }`}
+                      >
+                        <span className="sm:hidden">BULK +350</span>
+                        <span className="hidden sm:inline">[ BULK +350 KCAL ]</span>
+                      </button>
+                    </div>
 
                     {/* Weight steppers */}
-                    <div className="flex items-center gap-1 ml-auto">
+                    <div className="flex items-center justify-end gap-1.5 sm:ml-auto">
+                      <span className="font-mono text-[10px] font-bold text-[#0B3D2E]/80 sm:hidden">
+                        WT:
+                      </span>
                       <button
                         type="button"
                         onClick={() => setTargetWeightKg((w) => Math.max(45, w - 2))}
-                        className="font-pixel text-[10px] px-2 py-1 bg-white border-2 border-[#0B3D2E] cursor-pointer hover:bg-[#FFD93B]"
+                        className="font-pixel text-[10px] px-2.5 py-1 bg-white border-2 border-[#0B3D2E] cursor-pointer hover:bg-[#FFD93B]"
                         title="Decrease weight"
                       >
                         -
@@ -496,7 +504,7 @@ export function FeaturedProjectsInteractive() {
                       <button
                         type="button"
                         onClick={() => setTargetWeightKg((w) => Math.min(130, w + 2))}
-                        className="font-pixel text-[10px] px-2 py-1 bg-white border-2 border-[#0B3D2E] cursor-pointer hover:bg-[#FFD93B]"
+                        className="font-pixel text-[10px] px-2.5 py-1 bg-white border-2 border-[#0B3D2E] cursor-pointer hover:bg-[#FFD93B]"
                         title="Increase weight"
                       >
                         +
@@ -560,8 +568,8 @@ export function FeaturedProjectsInteractive() {
                 </div>
               </div>
 
-              {/* Graphic Display */}
-              <div className="flex flex-col items-center justify-center">
+              {/* Graphic Display (desktop split column) */}
+              <div className="hidden lg:flex flex-col items-center justify-center">
                 <div className="bg-[#FFF8D6] border-4 border-[#0B3D2E] p-6 sm:p-8 shadow-[8px_8px_0_#0B3D2E]">
                   <PixelBroccoli width={180} height={180} />
                 </div>
@@ -575,8 +583,8 @@ export function FeaturedProjectsInteractive() {
 
         {/* 2. ZUCCHINI-LINUX STAGE */}
         {activeTab === "zucchini-linux" && (
-          <div className="card border-3 sm:border-4 border-[#0B3D2E] bg-[#06231A] text-[#FFD93B] shadow-[6px_6px_0_#FFD93B] sm:shadow-[12px_12px_0_#FFD93B] p-4 sm:p-7 md:p-8 relative overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b-3 border-[#FFD93B]/30 pb-4 mb-6">
+          <div className="card border-3 sm:border-4 border-[#0B3D2E] bg-[#06231A] text-[#FFD93B] shadow-[5px_5px_0_#FFD93B] sm:shadow-[12px_12px_0_#FFD93B] p-3.5 sm:p-7 md:p-8 relative overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 border-b-2 sm:border-b-3 border-[#FFD93B]/30 pb-3 sm:pb-4 mb-4 sm:mb-6">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-pixel text-[10px] bg-[#FFD93B] text-[#06231A] px-2 py-1 font-bold">
                   PROJECT 02 OF 03
@@ -701,8 +709,8 @@ export function FeaturedProjectsInteractive() {
                 </div>
               </div>
 
-              {/* Graphic Display */}
-              <div className="flex flex-col items-center justify-center">
+              {/* Graphic Display (desktop split column) */}
+              <div className="hidden lg:flex flex-col items-center justify-center">
                 <div className="bg-[#041812] border-4 border-[#FF5C8A] p-6 sm:p-8 shadow-[8px_8px_0_#FF5C8A]">
                   <PixelZucchini width={220} height={90} rotate={-4} />
                 </div>
@@ -716,45 +724,45 @@ export function FeaturedProjectsInteractive() {
 
         {/* 3. HABANERO ENGINE STAGE */}
         {activeTab === "habanero" && (
-          <div className="card border-3 sm:border-4 border-[#0B3D2E] bg-[#FFF8D6] text-[#0B3D2E] shadow-[6px_6px_0_#0B3D2E] sm:shadow-[12px_12px_0_#0B3D2E] p-4 sm:p-7 md:p-8 relative">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b-3 border-[#0B3D2E]/20 pb-4 mb-6">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-pixel text-[10px] bg-[#0B3D2E] text-[#FFD93B] px-2 py-1">
+          <div className="card border-3 sm:border-4 border-[#0B3D2E] bg-[#FFF8D6] text-[#0B3D2E] shadow-[5px_5px_0_#0B3D2E] sm:shadow-[12px_12px_0_#0B3D2E] p-3.5 sm:p-7 md:p-8 relative">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 border-b-2 sm:border-b-3 border-[#0B3D2E]/20 pb-3 sm:pb-4 mb-4 sm:mb-6">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="font-pixel text-[9px] sm:text-[10px] bg-[#0B3D2E] text-[#FFD93B] px-2 py-1">
                   PROJECT 03 OF 03
                 </span>
-                <span className="font-pixel text-[10px] bg-[#FF5C8A] text-[#0B3D2E] border border-[#0B3D2E] px-2 py-1 font-bold">
-                  SOVEREIGN // COMPOUND AI
+                <span className="font-pixel text-[9px] sm:text-[10px] bg-[#FF5C8A] text-[#0B3D2E] border border-[#0B3D2E] px-2 py-1 font-bold">
+                  LOCAL AI // HARNESS
                 </span>
-                <span className="font-mono text-xs text-[#0B3D2E]/80 ml-2">
-                  // C11 ATOMICS · APPLE SILICON METAL · LOCAL LLM
+                <span className="hidden sm:inline font-mono text-xs text-[#0B3D2E]/80 ml-2">
+                  // APPLE SILICON MLX · PLAYWRIGHT · SQLITE FTS5
                 </span>
               </div>
               <div className="font-pixel text-xs text-[#0B3D2E] hidden sm:block">
-                CLICK GAUNTLET TO AUDIT ↓
+                CLICK PIPELINE TO INSPECT ↓
               </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-8 items-center relative z-10 font-mono">
               <div>
                 <h3 className="m-0 font-pixel text-2xl sm:text-3xl lg:text-4xl text-[#0B3D2E] leading-tight">
-                  HABANERO ENGINE<span className="bl text-[#FF5C8A]">_</span>
+                  HABANERO<span className="bl text-[#FF5C8A]">_</span>
                 </h3>
                 <p className="mt-3 mb-5 text-sm sm:text-base text-[#0B3D2E]/90 leading-relaxed">
-                  100% offline compound AI on Apple Silicon Metal. Topological DAG scheduler with 8-stage deterministic verification gauntlet (G0-G7) and zero telemetry.
+                  Local multimodal AI assistant and verified engineering harness on 16 GB Apple Silicon: dual-speed compute router, deterministic compiler and browser gates, bitemporal SQLite FTS5 memory, local FLUX/Whisper media, Tailscale phone control, and 0 GB VRAM at rest.
                 </p>
 
-                {/* Interactive DAG Wave & Telemetry Console */}
+                {/* Interactive Mode & Telemetry Console */}
                 <div className="bg-[#FFF0B3] border-3 border-[#0B3D2E] p-4 sm:p-5 shadow-[6px_6px_0_#0B3D2E] mb-6 font-mono">
                   {/* Top Bar: Selector + Live Run Button */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3 border-b-2 border-dashed border-[#0B3D2E]/30 pb-2">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="font-pixel text-[10px] text-[#0B3D2E] mr-1">
-                        WORK-ORDER:
+                        SUBSYSTEM:
                       </span>
                       {[
-                        { key: "ring-buffer", label: "C11 SPSC" },
-                        { key: "metal-governor", label: "METAL RAM" },
-                        { key: "playwright-cls", label: "0 CLS" },
+                        { key: "router", label: "ROUTER + MEMORY" },
+                        { key: "verify", label: "VERIFY HARNESS" },
+                        { key: "media-remote", label: "MEDIA + REMOTE" },
                       ].map((item) => (
                         <button
                           key={item.key}
@@ -780,11 +788,11 @@ export function FeaturedProjectsInteractive() {
                       disabled={isWaveRunning}
                       className="btn font-pixel text-[9px] px-2.5 py-1 bg-[#FF5C8A] text-[#0B3D2E] border-2 border-[#0B3D2E] shadow-[2px_2px_0_#0B3D2E] font-bold hover:scale-105 cursor-pointer disabled:opacity-50"
                     >
-                      {isWaveRunning ? "SIMULATING..." : "RUN DAG WAVE ▶"}
+                      {isWaveRunning ? "STEPPING..." : "TRACE PIPELINE ▶"}
                     </button>
                   </div>
 
-                  {/* 4-Wave Pipeline Stepper Buttons */}
+                  {/* 4-Stage Pipeline Stepper Buttons */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-3">
                     {activeHabaneroData.waves.map((wave, idx) => {
                       const isActive = activeDagWave === idx;
@@ -804,20 +812,20 @@ export function FeaturedProjectsInteractive() {
                               : "bg-[#FFF8D6] text-[#0B3D2E]/80 hover:bg-[#FFD93B]"
                           }`}
                         >
-                          <div className="font-pixel text-[8px] opacity-75">WAVE 0{idx + 1}</div>
+                          <div className="font-pixel text-[8px] opacity-75">STEP 0{idx + 1}</div>
                           <div className="font-bold truncate">{wave.badge}</div>
                         </button>
                       );
                     })}
                   </div>
 
-                  {/* Terminal Screen Output with Integrated Telemetry (min-h-[140px]) */}
+                  {/* Terminal Screen Output with Integrated Telemetry */}
                   <div className="bg-[#041812] border-2 border-[#0B3D2E] p-3 text-xs leading-relaxed overflow-x-auto min-h-[140px] font-mono flex flex-col justify-between">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] border-b border-[#0B3D2E] pb-1 text-[#FFD93B]">
                         <span>$ {currentDagWave.command}</span>
                         <span className="text-[#FF5C8A] text-[10px]">
-                          SHA: {activeHabaneroData.contractHash.slice(0, 10)}...
+                          {activeHabaneroData.target}
                         </span>
                       </div>
                       <div className="text-[#A7F3D0] text-[11px]">
@@ -831,12 +839,11 @@ export function FeaturedProjectsInteractive() {
                     {/* Integrated Compact Telemetry Line */}
                     <div className="pt-2 border-t border-[#0B3D2E]/80 flex flex-wrap items-center justify-between gap-2 text-[10px]">
                       <div className="flex items-center gap-2">
-                        <span className="text-[#FFD93B] font-bold">RAM GOVERNOR:</span>
-                        <span className="text-[#A7F3D0]">{activeHabaneroData.ramUsage} GB / 16 GB (Clamp &le; 7.5G)</span>
-                        <span className="text-[#34D399]">0 SWAP</span>
+                        <span className="text-[#FFD93B] font-bold">VRAM DISCIPLINE:</span>
+                        <span className="text-[#A7F3D0]">Active {activeHabaneroData.ramUsage} GB / 16 GB (0 GB Idle)</span>
                       </div>
                       <div className="text-[#34D399] font-bold">
-                        ✓ AIRGAP: 0 BYTES SENT (100% LOCAL)
+                        ✓ UNDER DEVELOPMENT · APPLE SILICON
                       </div>
                     </div>
                   </div>
@@ -854,13 +861,13 @@ export function FeaturedProjectsInteractive() {
                 </div>
               </div>
 
-              {/* Graphic Display */}
-              <div className="flex flex-col items-center justify-center">
+              {/* Graphic Display (desktop split column) */}
+              <div className="hidden lg:flex flex-col items-center justify-center">
                 <div className="bg-[#041812] border-4 border-[#FF5C8A] p-6 sm:p-8 shadow-[8px_8px_0_#FF5C8A]">
                   <PixelHabanero width={170} height={145} rotate={-3} />
                 </div>
                 <div className="mt-3 font-pixel text-[10px] text-[#0B3D2E] text-center bg-[#FFD93B] px-3 py-1 border-2 border-[#0B3D2E] font-bold">
-                  100% AIRGAPPED · APPLE SILICON METAL
+                  0 GB VRAM AT REST · APPLE SILICON MLX
                 </div>
               </div>
             </div>
