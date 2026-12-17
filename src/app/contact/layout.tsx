@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Bidya Bhushan Nanda",
     description:
-      "Direct communication channels for engineering opportunities, systems consulting, and collaboration.",
+      "Direct communication channels for Bidya Bhushan Nanda, Founder of Vnear Labs.",
     url: "https://www.bidyabhushan.in/contact",
     type: "website",
   },
