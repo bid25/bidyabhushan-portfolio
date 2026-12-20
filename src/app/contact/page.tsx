@@ -217,8 +217,17 @@ export default function ContactPage() {
 
         {/* Right Column: Status & Direct Channels */}
         <div className="flex flex-col gap-6">
-          <div className="bg-[#0B3D2E] text-[#FFD93B] border-4 border-[#0B3D2E] shadow-[6px_6px_0_#FF5C8A] p-4 font-pixel text-xs leading-loose flex items-center gap-2">
-            <span className="bl text-[#FF5C8A]">●</span> FOUNDER · VNEAR LABS · NEW DELHI
+          <div className="bg-[#0B3D2E] text-[#FFD93B] border-4 border-[#0B3D2E] shadow-[5px_5px_0_#FF5C8A] sm:shadow-[6px_6px_0_#FF5C8A] px-3.5 py-3.5 sm:p-4 font-pixel text-[10px] sm:text-xs leading-relaxed flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 text-center sm:text-left">
+            <span className="inline-flex items-center gap-2 whitespace-nowrap">
+              <span className="bl text-[#FF5C8A]">●</span>
+              <span>FOUNDER · VNEAR LABS</span>
+            </span>
+            <span className="hidden sm:inline text-[#FFD93B]/60" aria-hidden="true">
+              ·
+            </span>
+            <span className="text-[9px] sm:text-xs text-[#FFF6C2]/90 sm:text-[#FFD93B] tracking-wider whitespace-nowrap">
+              NEW DELHI, INDIA
+            </span>
           </div>
 
           <span className="font-hand text-3xl -rotate-3 text-[#0B3D2E]">

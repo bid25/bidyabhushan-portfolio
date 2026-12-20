@@ -271,11 +271,11 @@ export default function Home() {
           </div>
 
           {/* Right Column: Hero Window with Profile Card (order-1 on mobile to sit on top) */}
-          <div className="relative w-full max-w-[480px] mx-auto lg:ml-auto mt-0 order-1 lg:order-2">
+          <div className="relative w-full max-w-[288px] sm:max-w-[400px] lg:max-w-[480px] mx-auto lg:ml-auto mt-0 order-1 lg:order-2">
             {/* Window Container */}
-            <div className="border-4 border-[#0B3D2E] bg-[#0B3D2E] shadow-[12px_12px_0_#0B3D2E] relative z-10 overflow-hidden">
+            <div className="border-4 border-[#0B3D2E] bg-[#0B3D2E] shadow-[8px_8px_0_#0B3D2E] sm:shadow-[12px_12px_0_#0B3D2E] relative z-10 overflow-hidden">
               {/* Header Bar */}
-              <div className="flex justify-between items-center bg-[#0B3D2E] text-[#FFD93B] px-3.5 py-2 font-pixel text-[10px] border-b-4 border-[#0B3D2E]">
+              <div className="flex justify-between items-center bg-[#0B3D2E] text-[#FFD93B] px-3 sm:px-3.5 py-1.5 sm:py-2 font-pixel text-[9px] sm:text-[10px] border-b-4 border-[#0B3D2E]">
                 <span>PLAYER_01.EXE</span>
                 <span>[ _ ][ X ]</span>
               </div>
@@ -302,10 +302,8 @@ export default function Home() {
             {/* Floating Triangle */}
             <svg
               aria-hidden="true"
-              width="64"
-              height="64"
               viewBox="0 0 64 64"
-              className="absolute -left-7 -bottom-6 pointer-events-none z-20"
+              className="w-11 h-11 sm:w-16 sm:h-16 absolute -left-5 -bottom-4 sm:-left-7 sm:-bottom-6 pointer-events-none z-20"
             >
               <polygon
                 points="32,4 60,58 4,58"

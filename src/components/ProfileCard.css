@@ -522,8 +522,9 @@
   }
 
   .pc-user-info {
-    --ui-inset: 12px;
-    padding: 8px 10px;
+    --ui-inset: 8px;
+    padding: 6px 8px;
+    gap: 6px;
   }
 
   .pc-mini-avatar {
@@ -532,21 +533,37 @@
   }
 
   .pc-user-details {
-    gap: 8px;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .pc-user-text {
+    gap: 2px;
+    min-width: 0;
   }
 
   .pc-handle {
-    font-size: 12px;
+    font-size: 9.5px;
+    white-space: nowrap;
   }
 
   .pc-status {
-    font-size: 9px;
+    font-size: 8px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .pc-status-dot {
+    width: 5px;
+    height: 5px;
   }
 
   .pc-contact-btn {
-    padding: 5px 10px;
-    font-size: 10px;
-    border-radius: 50px;
+    padding: 5px 6px;
+    font-size: 6.5px;
+    border-radius: 0px;
+    box-shadow: 2px 2px 0 #FFD93B;
+    flex-shrink: 0;
   }
 }
 
@@ -565,7 +582,9 @@
   }
 
   .pc-user-info {
-    padding: 6px 8px;
+    --ui-inset: 6px;
+    padding: 5px 6px;
+    gap: 4px;
   }
 
   .pc-mini-avatar {
@@ -574,20 +593,21 @@
   }
 
   .pc-user-details {
-    gap: 6px;
+    gap: 5px;
   }
 
   .pc-handle {
-    font-size: 11px;
+    font-size: 8.5px;
   }
 
   .pc-status {
-    font-size: 8px;
+    font-size: 7.5px;
   }
 
   .pc-contact-btn {
-    padding: 4px 8px;
-    font-size: 9px;
-    border-radius: 50px;
+    padding: 4px 5px;
+    font-size: 6px;
+    border-radius: 0px;
+    box-shadow: 2px 2px 0 #FFD93B;
   }
 }
