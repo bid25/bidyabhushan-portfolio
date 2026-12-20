@@ -4,12 +4,16 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { CodeToCameraStory } from "@/components/lens/CodeToCameraStory";
+import { HeroPhotoReel } from "@/components/lens/HeroPhotoReel";
 import { PhotoStackCard } from "@/components/lens/PhotoStackCard";
 import { PhotoStackModal } from "@/components/lens/PhotoStackModal";
-import { HERO_PHOTO, LENS_STACKS, LensStack } from "@/data/lensPhotos";
+import { HERO_PHOTOS, LENS_STACKS, LensStack } from "@/data/lensPhotos";
+import { LENS_VIDEOS, HERO_VIDEO } from "@/data/lensVideos";
 import { FEATURED_INSTAGRAM_POSTS } from "@/data/lensInstagram";
 import { AdaptiveVideoPlayer } from "@/components/lens/AdaptiveVideoPlayer";
 import { Menu, X, Camera, RotateCcw, ArrowUpRight, Sparkles } from "lucide-react";
+
+const TOTAL_FRAMES = LENS_STACKS.reduce((sum, stack) => sum + stack.photos.length, 0);
 
 interface LensViewProps {
   defaultUnlocked?: boolean;
@@ -347,56 +351,14 @@ export function LensView({ defaultUnlocked = false, isDirectRoute = false }: Len
               </div>
             </div>
 
-            {/* Right Column: Hero Photo Frame (FIG. 01) */}
-            <div className="relative border-3 sm:border-6 border-[#0F1517] shadow-[5px_5px_0_#C99A55] sm:shadow-[12px_12px_0_#C99A55] bg-[#070B0C] p-2 sm:p-4 overflow-hidden group">
-              <div className="relative w-full aspect-[4/3] border-2 sm:border-4 border-[#0F1517] overflow-hidden bg-[#070B0C]">
-                <Image
-                  src={HERO_PHOTO.src}
-                  alt={HERO_PHOTO.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
-                <div
-                  className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-[#0F1517] !text-[#C99A55] font-mono text-[9px] sm:text-xs font-bold px-2 py-0.5 sm:px-3 sm:py-1 border-2 border-[#C99A55] shadow-[2px_2px_0_#070B0C]"
-                  style={{ color: "#C99A55" }}
-                >
-                  FIG. 01 // HERO FRAME
-                </div>
-              </div>
-
-              <div className="mt-2.5 sm:mt-3.5 flex flex-wrap items-center justify-between gap-2.5 !text-[#EDE6D8] px-1 pb-1">
-                <div>
-                  <div
-                    className="font-pixel text-xs sm:text-base !text-[#EDE6D8] uppercase tracking-tight"
-                    style={{ color: "#EDE6D8" }}
-                  >
-                    {HERO_PHOTO.title}
-                  </div>
-                  <div
-                    className="font-mono text-[10px] sm:text-[11px] !text-[#C99A55] mt-0.5 tracking-wider"
-                    style={{ color: "#C99A55" }}
-                  >
-                    {HERO_PHOTO.gear}
-                  </div>
-                </div>
-                <a
-                  href={HERO_PHOTO.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bt inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-[#FF5C8A] hover:bg-[#C99A55] text-[#0F1517] font-mono font-bold text-xs tracking-wider border-2 border-[#EDE6D8] shadow-[2px_2px_0_#070B0C] sm:shadow-[3px_3px_0_#070B0C]"
-                >
-                  <span>@unfocused.nerd ↗</span>
-                </a>
-              </div>
-            </div>
+            {/* Right Column: Animated 5-Frame Hero Photo Reel */}
+            <HeroPhotoReel photos={HERO_PHOTOS} />
           </div>
         </div>
 
         {/* ── FULL VIEWPORT EDGE-TO-EDGE MARQUEE STRIP (MATCHING TECH PAGE STRIP) ── */}
         <div
-          className="w-full bg-[#1F4A4F] !text-[#EDE6D8] border-t-3 sm:border-t-4 border-b-3 sm:border-b-4 border-[#0F1517] py-2 sm:py-3 overflow-hidden whitespace-nowrap select-none my-8 sm:my-12"
+          className="w-full bg-[#1F4A4F] !text-[#EDE6D8] border-t-3 sm:border-t-4 border-b-3 sm:border-b-4 border-[#0F1517] py-2 sm:py-3 overflow-hidden whitespace-nowrap select-none my-5 sm:my-12"
           style={{ color: "#EDE6D8", backgroundColor: "#1F4A4F" }}
         >
           <div className="mq flex font-pixel text-xs sm:text-sm tracking-wider">
@@ -409,9 +371,9 @@ export function LensView({ defaultUnlocked = false, isDirectRoute = false }: Len
           </div>
         </div>
 
-        <div className="max-w-[1240px] mx-auto px-3.5 sm:px-8 pb-12 sm:pb-20 box-border">
+        <div className="max-w-[1240px] mx-auto px-3.5 sm:px-8 pb-10 sm:pb-20 box-border">
           {/* Instagram Channels Section */}
-          <div id="ig" className="pt-12 sm:pt-20">
+          <div id="ig" className="pt-6 sm:pt-20">
             <h2
               className="font-pixel text-xl sm:text-3xl m-0 inline-block bg-[#1F4A4F] !text-[#EDE6D8] py-2 px-3.5 sm:py-3 sm:px-5 border-3 sm:border-5 border-[#0F1517] shadow-[5px_5px_0_#070B0C] sm:shadow-[8px_8px_0_#070B0C] uppercase select-none"
               style={{ color: "#EDE6D8", backgroundColor: "#1F4A4F" }}
@@ -548,50 +510,50 @@ export function LensView({ defaultUnlocked = false, isDirectRoute = false }: Len
                 </div>
               </div>
 
-              {/* 4 Featured Posts Responsive Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {/* 4 Featured Posts Responsive Grid (2x2 on mobile, 4-col on desktop) */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
                 {FEATURED_INSTAGRAM_POSTS.map((post, idx) => (
                   <a
                     key={post.id}
                     href={post.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex flex-col justify-between bg-[#EDE6D8] border-3 sm:border-4 border-[#0F1517] shadow-[4px_4px_0_#0F1517] sm:shadow-[6px_6px_0_#0F1517] hover:shadow-[7px_7px_0_#C99A55] sm:hover:shadow-[9px_9px_0_#C99A55] hover:-translate-y-1 transition-all overflow-hidden text-decoration-none"
+                    className="group flex flex-col justify-between bg-[#EDE6D8] border-2 sm:border-4 border-[#0F1517] shadow-[3px_3px_0_#0F1517] sm:shadow-[6px_6px_0_#0F1517] hover:shadow-[7px_7px_0_#C99A55] sm:hover:shadow-[9px_9px_0_#C99A55] hover:-translate-y-1 transition-all overflow-hidden text-decoration-none"
                   >
-                    {/* Top Exact Thumbnail Container */}
-                    <div className="relative w-full aspect-[4/5] bg-[#070B0C] border-b-3 sm:border-b-4 border-[#0F1517] overflow-hidden">
+                    {/* Top Exact 3:4 Thumbnail Container matching Instagram grid */}
+                    <div className="relative w-full aspect-[3/4] bg-[#070B0C] border-b-2 sm:border-b-4 border-[#0F1517] overflow-hidden">
                       <Image
                         src={post.src}
                         alt={post.title}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        sizes="(max-width: 1024px) 50vw, 25vw"
                       />
-                      <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-[#0F1517] !text-[#EDE6D8] font-mono text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 border border-[#EDE6D8]">
-                        POST #{idx + 1}
+                      <div className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 bg-[#0F1517] !text-[#EDE6D8] font-mono text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 border border-[#EDE6D8]">
+                        #{idx + 1}
                       </div>
-                      <div className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 bg-[#C99A55] text-[#0F1517] font-mono text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 border border-[#0F1517]">
-                        SLIDE 0{post.imgIndex}
+                      <div className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 bg-[#C99A55] text-[#0F1517] font-mono text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 border border-[#0F1517]">
+                        {post.imgIndex > 0 ? `SLIDE 0${post.imgIndex}` : "SINGLE"}
                       </div>
                     </div>
 
                     {/* Content Details */}
-                    <div className="p-3 sm:p-4 flex flex-col justify-between flex-1 gap-2.5 sm:gap-3 bg-[#EDE6D8]">
+                    <div className="p-2 sm:p-4 flex flex-col justify-between flex-1 gap-1.5 sm:gap-3 bg-[#EDE6D8]">
                       <div>
-                        <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono font-bold text-[#0F1517]/70">
+                        <div className="hidden sm:flex items-center justify-between text-[11px] font-mono font-bold text-[#0F1517]/70">
                           <span>{post.location}</span>
-                          <span className="text-[#C99A55] font-pixel text-[9px] sm:text-[10px]">IG POST</span>
+                          <span className="text-[#C99A55] font-pixel text-[10px]">IG POST</span>
                         </div>
-                        <h4 className="font-pixel text-xs sm:text-sm text-[#0F1517] mt-1 mb-1 leading-snug uppercase">
+                        <h4 className="font-pixel text-[9px] sm:text-sm text-[#0F1517] sm:mt-1 mb-0.5 sm:mb-1 leading-snug uppercase line-clamp-2">
                           {post.title}
                         </h4>
-                        <p className="font-mono text-xs text-[#0F1517]/85 m-0 line-clamp-2 leading-relaxed">
+                        <p className="hidden sm:line-clamp-2 font-mono text-xs text-[#0F1517]/85 m-0 leading-relaxed">
                           {post.caption}
                         </p>
                       </div>
 
-                      <div className="pt-2 border-t-2 border-[#0F1517]/20 flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold">
-                        <span className="text-[#0F1517]/60 truncate max-w-[130px]">{post.gear}</span>
+                      <div className="pt-1.5 sm:pt-2 border-t border-[#0F1517]/20 sm:border-t-2 flex items-center justify-between font-mono text-[9px] sm:text-[11px] font-bold">
+                        <span className="hidden sm:inline text-[#0F1517]/60 truncate max-w-[130px]">{post.gear}</span>
                         <span className="text-[#0F1517] group-hover:text-[#FF5C8A] inline-flex items-center gap-1 transition-colors">
                           VIEW ON IG ↗
                         </span>
@@ -603,9 +565,13 @@ export function LensView({ defaultUnlocked = false, isDirectRoute = false }: Len
             </div>
           </div>
 
-          {/* Work / Photo Gallery - 8 Featured Stacks */}
-          <div id="work" className="pt-12 sm:pt-24">
-            <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
+          {/* Work / Photo Gallery */}
+          <div
+            id="work"
+            className="pt-10 sm:pt-24"
+            style={{ contentVisibility: "auto", containIntrinsicSize: "auto 1200px" }}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 mb-4 sm:mb-8">
               <div>
                 <h2
                   className="font-pixel text-xl sm:text-3xl m-0 inline-block bg-[#0F1517] !text-[#EDE6D8] py-2 px-3.5 sm:py-3 sm:px-5 border-3 sm:border-5 border-[#0F1517] shadow-[5px_5px_0_#C99A55] sm:shadow-[8px_8px_0_#C99A55] uppercase select-none"
@@ -613,17 +579,17 @@ export function LensView({ defaultUnlocked = false, isDirectRoute = false }: Len
                 >
                   Work / Stills
                 </h2>
-                <div className="font-mono text-xs text-[#0F1517]/70 mt-1.5 sm:mt-2">
-                  CLICK ANY STACK TO EXPAND ALL FRAMES & REDIRECT TO INSTAGRAM
+                <div className="font-mono text-[11px] sm:text-xs text-[#0F1517]/70 mt-1.5 sm:mt-2">
+                  TAP ANY STACK TO EXPAND ALL FRAMES
                 </div>
               </div>
-              <span className="font-mono text-xs sm:text-sm font-bold bg-[#EDE6D8] border-2 sm:border-3 border-[#0F1517] px-2.5 py-1 sm:px-3 sm:py-1.5 text-[#0F1517] flex items-center gap-1.5">
-                <span>[ 8 STACKS · 25 FRAMES ]</span>
+              <span className="font-mono text-[11px] sm:text-sm font-bold bg-[#EDE6D8] border-2 sm:border-3 border-[#0F1517] px-2.5 py-1 sm:px-3 sm:py-1.5 text-[#0F1517] flex items-center gap-1.5">
+                <span>[ {LENS_STACKS.length} STACKS · {TOTAL_FRAMES} FRAMES ]</span>
               </span>
             </div>
 
-            {/* 8 Featured Photo Stacks Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-7">
+            {/* Featured Photo Stacks Grid (2-col on mobile, 4-col on desktop) */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-7">
               {LENS_STACKS.map((stack) => (
                 <PhotoStackCard
                   key={stack.id}
@@ -647,7 +613,11 @@ export function LensView({ defaultUnlocked = false, isDirectRoute = false }: Len
           </div>
 
           {/* Videography & Motion Reel Section */}
-          <div id="video" className="pt-12 sm:pt-24">
+          <div
+            id="video"
+            className="pt-12 sm:pt-24"
+            style={{ contentVisibility: "auto", containIntrinsicSize: "auto 900px" }}
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
               <div>
                 <h2
@@ -661,7 +631,7 @@ export function LensView({ defaultUnlocked = false, isDirectRoute = false }: Len
                 </div>
               </div>
               <span className="font-mono text-xs sm:text-sm font-bold bg-[#EDE6D8] border-2 sm:border-3 border-[#0F1517] px-2.5 py-1 sm:px-3 sm:py-1.5 text-[#0F1517] flex items-center gap-1.5">
-                <span>[ 8 CUTS · HERO: DARK NOCTURNE ]</span>
+                <span>[ {LENS_VIDEOS.length} CUTS · DEFAULT: {HERO_VIDEO.title.split(" // ")[0]} ]</span>
               </span>
             </div>
 
