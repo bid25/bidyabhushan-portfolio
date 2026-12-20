@@ -37,6 +37,15 @@ export function PhotoStackModal({ stack, onClose }: PhotoStackModalProps) {
   if (!stack) return null;
 
   const currentPhoto: LensPhoto = stack.photos[activePhotoIdx];
+  const neighborPhotos: LensPhoto[] =
+    stack.photos.length > 1
+      ? Array.from(
+          new Set([
+            stack.photos[(activePhotoIdx + 1) % stack.photos.length],
+            stack.photos[(activePhotoIdx - 1 + stack.photos.length) % stack.photos.length],
+          ])
+        ).filter((p) => p.id !== currentPhoto.id)
+      : [];
 
   // Mobile swipe handlers
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -99,9 +108,9 @@ export function PhotoStackModal({ stack, onClose }: PhotoStackModalProps) {
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative w-full lg:w-3/5 max-h-[44vh] sm:max-h-[58vh] lg:max-h-[65vh] flex items-center justify-center border-3 sm:border-4 border-[#0F1517] bg-[#070B0C] shadow-[4px_4px_0_#0F1517] sm:shadow-[8px_8px_0_#0F1517] lg:shadow-[10px_10px_0_#0F1517] p-1.5 sm:p-2 overflow-hidden group touch-pan-y"
+          className="relative w-full lg:w-3/5 max-h-[48vh] sm:max-h-[58vh] lg:max-h-[65vh] flex items-center justify-center border-3 sm:border-4 border-[#0F1517] bg-[#070B0C] shadow-[4px_4px_0_#0F1517] sm:shadow-[8px_8px_0_#0F1517] lg:shadow-[10px_10px_0_#0F1517] p-1.5 sm:p-2 overflow-hidden group touch-pan-y"
         >
-          <div className="relative w-full h-[26vh] sm:h-[40vh] lg:h-[56vh]">
+          <div className="relative w-full h-[38vh] sm:h-[46vh] lg:h-[56vh]">
             <Image
               src={currentPhoto.src}
               alt={currentPhoto.title}
@@ -110,6 +119,21 @@ export function PhotoStackModal({ stack, onClose }: PhotoStackModalProps) {
               sizes="(max-width: 1024px) 100vw, 60vw"
               priority
             />
+          </div>
+
+          {/* Pre-warm adjacent frames so Next/Prev stepping is instant */}
+          <div aria-hidden="true" className="sr-only pointer-events-none">
+            {neighborPhotos.map((photo) => (
+              <Image
+                key={photo.id}
+                src={photo.src}
+                alt=""
+                width={1200}
+                height={900}
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                loading="eager"
+              />
+            ))}
           </div>
 
           {/* Quick Prev / Next Arrows */}
@@ -182,7 +206,7 @@ export function PhotoStackModal({ stack, onClose }: PhotoStackModalProps) {
               <span>VIEW POST ON @unfocused.nerd</span>
               <ExternalLink size={13} className="sm:w-3.5 sm:h-3.5" />
             </a>
-            <div className="font-mono text-[8px] sm:text-[10px] text-center text-[#0F1517]/60 mt-1 sm:mt-1.5">
+            <div className="hidden sm:block font-mono text-[10px] text-center text-[#0F1517]/60 mt-1.5">
               Opens original uncompressed post on @unfocused.nerd
             </div>
           </div>
