@@ -136,6 +136,9 @@ export async function generateMetadata({
       "Broccoli Nutrition Tracker",
       "Broccoli Android",
       "Broccoli Google Play",
+      "Vnear Labs",
+      "Vnear Lab",
+      "VnearLabs",
       "Grams Not Guesses",
       "Margin of Error Nutrition",
       "Bidya Bhushan Nanda",
@@ -192,6 +195,7 @@ export async function generateMetadata({
       "Tailscale Remote AI",
       "Bidya Bhushan Nanda",
       "Vnear Labs",
+      "Vnear Lab",
     ],
   };
 
@@ -296,6 +300,12 @@ export default async function ProjectDetailPage({
             alternateName: authorAlternateNames,
             url: "https://www.bidyabhushan.in",
           },
+          publisher: {
+            "@type": "Organization",
+            name: "Vnear Labs",
+            alternateName: ["Vnear Lab", "VnearLabs"],
+            url: "https://www.bidyabhushan.in",
+          },
           installUrl:
             "https://play.google.com/store/apps/details?id=com.bidyabhushan.mobile&pcampaignid=web_share",
           url: "https://www.bidyabhushan.in/broccoli",
@@ -309,6 +319,12 @@ export default async function ProjectDetailPage({
             "@type": "Person",
             name: "Bidya Bhushan Nanda",
             alternateName: authorAlternateNames,
+            url: "https://www.bidyabhushan.in",
+          },
+          publisher: {
+            "@type": "Organization",
+            name: "Vnear Labs",
+            alternateName: ["Vnear Lab", "VnearLabs"],
             url: "https://www.bidyabhushan.in",
           },
           url: `https://www.bidyabhushan.in/projects/${slug}`,

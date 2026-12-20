@@ -39,10 +39,10 @@ export const metadata: Metadata = {
       "Visual direction and photography showcase by Bidya Bhushan Nanda (unfocused.nerd).",
     images: [
       {
-        url: "/images/lens/storyboard/hero.png",
-        width: 1200,
-        height: 630,
-        alt: "Bidya Bhushan Nanda - Cinematography Showcase",
+        url: "/images/lens/hero-01-garden-solitude.jpg",
+        width: 1920,
+        height: 1281,
+        alt: "Bidya Bhushan Nanda - Lens Cinematography & Photography Showcase",
       },
     ],
   },

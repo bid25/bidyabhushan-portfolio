@@ -9,22 +9,32 @@ import { HoshcareLogo } from "@/components/HoshcareIcon";
 export const metadata: Metadata = {
   title: "Engineering Projects & Systems Case Studies",
   description:
-    "Systems and software built from bare silicon to production apps: Zucchini Linux ARM64 kernel bring-up, Kestrel Rust UAV flight control, Broccoli on Google Play, and Habanero AI.",
+    "Systems and products built from bare silicon to shipped apps: Broccoli under Vnear Labs on Google Play, Zucchini-Linux ARM64 kernel bring-up, Kestrel Rust UAV GCS, and Habanero local multimodal AI on Apple Silicon.",
+  keywords: [
+    "Bidya Bhushan Nanda",
+    "Vnear Labs",
+    "Vnear Lab",
+    "Broccoli App",
+    "Habanero AI",
+    "Zucchini Linux",
+    "Kestrel GCS",
+    "HOSHCARE",
+  ],
   alternates: {
     canonical: "/projects",
   },
   openGraph: {
     title: "Engineering Projects & Systems Case Studies | Bidya Bhushan Nanda",
     description:
-      "Deep-dive technical case studies covering ARM64 bootloaders, Rust 50 Hz UAV flight control, offline-first SQLite architectures, and compound AI engines.",
+      "Case studies across Vnear Labs (Broccoli on Google Play), ARM64 Linux kernel bring-up, Rust 50 Hz UAV flight control, and Habanero local multimodal AI on Apple Silicon.",
     url: "https://www.bidyabhushan.in/projects",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Projects | Bidya Bhushan Nanda",
+    title: "Projects | Bidya Bhushan Nanda (Vnear Labs)",
     description:
-      "Bare-metal Linux bring-up, Rust UAV ground station, Broccoli on Google Play, and compound AI.",
+      "Broccoli under Vnear Labs, bare-metal ARM64 Linux bring-up, Rust UAV ground station, and Habanero local AI harness.",
   },
 };
 

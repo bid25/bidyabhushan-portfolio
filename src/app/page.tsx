@@ -69,12 +69,19 @@ const rootStructuredData = {
       "@type": "Organization",
       "@id": "https://www.bidyabhushan.in/#vnear-labs",
       name: "Vnear Labs",
+      alternateName: ["Vnear Lab", "VnearLabs", "Vnear"],
+      foundingDate: "2026-11-29",
       founder: {
         "@id": "https://www.bidyabhushan.in/#person",
       },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "New Delhi",
+        addressCountry: "IN",
+      },
       url: "https://www.bidyabhushan.in",
       description:
-        "Independent product and engineering venture founded by Bidya Bhushan Nanda, building and shipping Broccoli and software tools.",
+        "Independent product and engineering venture founded by Bidya Bhushan Nanda on November 29, 2026, building and shipping Broccoli on Google Play and applied software systems.",
     },
     {
       "@type": "WebSite",

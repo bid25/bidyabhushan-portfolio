@@ -18,17 +18,18 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Creative Portfolio & Lens | Bidya Bhushan Nanda",
   description:
-    "Cinematography, visual direction, and photography showcase by Bidya Bhushan Nanda (unfocused.nerd). Night cinematography, concert films, wildlife, and visual storyboards.",
+    "Cinematography, DaVinci Resolve color grading, and photography showcase by Bidya Bhushan Nanda (unfocused.nerd). Old Delhi street photography, night color grades, concert stills, and wildlife.",
   keywords: [
     "Bidya Bhushan Nanda",
     "unfocused.nerd",
     "bid25",
     "Cinematography",
+    "DaVinci Resolve Color Grading",
+    "Delhi Cinematographer",
+    "Old Delhi Street Photography",
     "Director of Photography",
-    "Visual Storyboard",
     "Concert Photography",
     "Wildlife Photography",
-    "Night Cinematography",
     "Visual Portfolio",
   ],
   alternates: {
@@ -38,24 +39,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://www.bidyabhushan.in/lens-portfolio",
-    title: "Bidya Bhushan Nanda | Cinematography & Visual Portfolio",
+    title: "Bidya Bhushan Nanda | Cinematography, Color Grading & Photography",
     description:
-      "Visual direction, cinematography, and photography showcase by Bidya Bhushan Nanda (unfocused.nerd).",
+      "DaVinci Resolve color grades, Old Delhi street frames, concert stills, and wildlife photography by Bidya Bhushan Nanda (unfocused.nerd).",
     images: [
       {
-        url: "/images/lens/storyboard/hero.png",
-        width: 1200,
-        height: 630,
-        alt: "Bidya Bhushan Nanda - Cinematography & Visual Showcase",
+        url: "/images/lens/hero-01-garden-solitude.jpg",
+        width: 1920,
+        height: 1281,
+        alt: "Bidya Bhushan Nanda - Lens Cinematography & Photography Showcase",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bidya Bhushan Nanda | Cinematography & Visual Portfolio",
+    title: "Bidya Bhushan Nanda | Cinematography, Color Grading & Photography",
     description:
-      "Visual direction and photography showcase by Bidya Bhushan Nanda (unfocused.nerd).",
-    images: ["/images/lens/storyboard/hero.png"],
+      "DaVinci Resolve color grades and photography showcase by Bidya Bhushan Nanda (unfocused.nerd).",
+    images: ["/images/lens/hero-01-garden-solitude.jpg"],
   },
 };
 
