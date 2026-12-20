@@ -215,6 +215,7 @@ export function AdaptiveVideoPlayer() {
               ref={videoRef}
               src={activeVideo.src}
               poster={activeVideo.poster}
+              preload="auto"
               playsInline
               loop
               muted={!activeVideo.hasAudio || isMuted}
@@ -244,16 +245,10 @@ export function AdaptiveVideoPlayer() {
           </div>
         </div>
 
-        {/* Video Technical Telemetry & Metadata Strip */}
+        {/* Video Technical Telemetry Strip */}
         <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-mono select-none">
           <div className="text-[#C99A55] font-bold tracking-wider">
             {activeVideo.gear}
-          </div>
-          <div
-            className="text-[#EDE6D8]/80 text-[11px] truncate max-w-sm hidden md:inline-block"
-            style={{ color: "#EDE6D8" }}
-          >
-            {activeVideo.subtitle}
           </div>
         </div>
 
@@ -419,7 +414,7 @@ export function AdaptiveVideoPlayer() {
                       setActiveVideo(vid);
                       setHasUserInteracted(true);
                     }}
-                    className={`group relative flex-shrink-0 w-44 sm:w-56 border-3 cursor-pointer p-2 sm:p-2.5 flex flex-col justify-between transition-all select-none ${
+                    className={`group relative flex-shrink-0 w-36 sm:w-56 border-2 sm:border-3 cursor-pointer p-1.5 sm:p-2.5 flex flex-col justify-between transition-all select-none ${
                       isSelected
                         ? "border-[#FF5C8A] bg-[#0F1517] shadow-[4px_4px_0_#FF5C8A] sm:shadow-[5px_5px_0_#FF5C8A] -translate-y-1"
                         : "border-[#EDE6D8]/60 bg-[#0A1012] hover:border-[#C99A55] hover:bg-[#0F1517]"
