@@ -248,25 +248,29 @@ export default function Home() {
             </div>
 
             {/* Subtle 1-page ATS role tracks for specialized recruiters */}
-            <div className="mt-3 font-mono text-[11px] text-[#0B3D2E]/80 flex items-center gap-2 flex-wrap">
-              <span>1-page role tracks:</span>
-              <a
-                href="/resumes/Bidya_Bhushan_Nanda_BSP_Embedded_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-[#FF5C8A] font-bold"
-              >
-                BSP &amp; Embedded (1P)
-              </a>
-              <span>·</span>
-              <a
-                href="/resumes/Bidya_Bhushan_Nanda_FullStack_AI_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-[#FF5C8A] font-bold"
-              >
-                Full-Stack &amp; AI (1P)
-              </a>
+            <div className="mt-3.5 sm:mt-3 w-full font-mono text-[11px] text-[#0B3D2E]/80 flex flex-col sm:flex-row items-center sm:items-center gap-1 sm:gap-2">
+              <span className="text-[10px] sm:text-[11px] uppercase sm:normal-case tracking-wider sm:tracking-normal text-[#0B3D2E]/70 sm:text-[#0B3D2E]/80">
+                1-page role tracks:
+              </span>
+              <div className="inline-flex items-center justify-center gap-2 whitespace-nowrap">
+                <a
+                  href="/resumes/Bidya_Bhushan_Nanda_BSP_Embedded_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-[#FF5C8A] font-bold py-0.5 sm:py-0"
+                >
+                  BSP &amp; Embedded (1P)
+                </a>
+                <span aria-hidden="true">·</span>
+                <a
+                  href="/resumes/Bidya_Bhushan_Nanda_FullStack_AI_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-[#FF5C8A] font-bold py-0.5 sm:py-0"
+                >
+                  Full-Stack &amp; AI (1P)
+                </a>
+              </div>
             </div>
           </div>
 
