@@ -229,7 +229,7 @@ export function HabaneroCaseStudy() {
 
             <div className="flex sm:flex-col items-center gap-2 self-start shrink-0">
               <Image
-                src="/images/habanero-logo.svg"
+                src="/images/habanero-app-icon.svg"
                 alt="Habanero official logo"
                 width={76}
                 height={76}

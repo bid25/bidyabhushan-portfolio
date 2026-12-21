@@ -15,7 +15,7 @@ export function PixelHabanero({
 }: PixelHabaneroProps) {
   return (
     <Image
-      src="/images/habanero-logo.svg"
+      src="/images/habanero-app-icon.svg"
       alt="Official Habanero App Logo"
       width={width}
       height={height}
