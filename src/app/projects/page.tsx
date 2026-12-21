@@ -81,13 +81,7 @@ const projects = [
       "Local multimodal AI assistant & verified engineering harness on 16 GB Apple Silicon: dual-speed router, compiler/browser gates, FTS5 memory, and 0 GB VRAM at rest.",
     tags: ["APPLE MLX", "TYPESCRIPT", "PLAYWRIGHT", "SQLITE FTS5"],
     cta: "INSPECT ARCHITECTURE",
-    graphic: (
-      <PixelHabanero
-        width={80}
-        height={80}
-        className="border-3 border-[#0B3D2E] shadow-[3px_3px_0_#0B3D2E]"
-      />
-    ),
+    graphic: <PixelHabanero width={90} height={90} />,
   },
   {
     slug: "hoshcare-client",

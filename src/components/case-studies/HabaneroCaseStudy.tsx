@@ -234,7 +234,7 @@ export function HabaneroCaseStudy() {
                 width={76}
                 height={76}
                 unoptimized
-                className="w-14 h-14 sm:w-[76px] sm:h-[76px] block object-contain border-3 border-[#0B3D2E] shadow-[3px_3px_0_#0B3D2E]"
+                className="w-14 h-14 sm:w-[76px] sm:h-[76px] block object-contain"
               />
               <div className="font-pixel text-[7px] text-center text-[#0B3D2E]">
                 APP ICON
