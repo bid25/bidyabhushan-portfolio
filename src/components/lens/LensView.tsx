@@ -11,7 +11,7 @@ import { HERO_PHOTOS, LENS_STACKS, LensStack } from "@/data/lensPhotos";
 import { LENS_VIDEOS, HERO_VIDEO } from "@/data/lensVideos";
 import { FEATURED_INSTAGRAM_POSTS } from "@/data/lensInstagram";
 import { AdaptiveVideoPlayer } from "@/components/lens/AdaptiveVideoPlayer";
-import { Menu, X, Camera, RotateCcw, ArrowUpRight, Sparkles } from "lucide-react";
+import { Menu, X, Camera, RotateCcw, ArrowUpRight } from "lucide-react";
 
 const TOTAL_FRAMES = LENS_STACKS.reduce((sum, stack) => sum + stack.photos.length, 0);
 
@@ -205,9 +205,8 @@ export function LensView({ defaultUnlocked = false, isDirectRoute = false }: Len
                   <Link
                     href="/lens"
                     title="Watch the Code to Camera interactive origin story"
-                    className="btn nav-link-lens px-3.5 py-2 min-h-[44px] flex items-center justify-center gap-1.5"
+                    className="btn nav-link-lens px-3.5 py-2 min-h-[44px] flex items-center justify-center"
                   >
-                    <Sparkles size={14} className="text-[#C99A55]" />
                     <span>ORIGIN STORY ↗</span>
                   </Link>
                 ) : (
@@ -274,10 +273,7 @@ export function LensView({ defaultUnlocked = false, isDirectRoute = false }: Len
                     className="nav-link-lens p-2.5 border-2 flex items-center justify-between"
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    <span className="flex items-center gap-1.5">
-                      <Sparkles size={14} className="text-[#C99A55]" />
-                      <span>ORIGIN STORY</span>
-                    </span>
+                    <span>ORIGIN STORY</span>
                     <span className="font-pixel text-xs">↗</span>
                   </Link>
                 ) : (
