@@ -864,7 +864,7 @@ export function FeaturedProjectsInteractive() {
               {/* Graphic Display (desktop split column) */}
               <div className="hidden lg:flex flex-col items-center justify-center">
                 <div className="bg-[#041812] border-4 border-[#FF5C8A] p-6 sm:p-8 shadow-[8px_8px_0_#FF5C8A]">
-                  <PixelHabanero width={170} height={145} rotate={-3} />
+                  <PixelHabanero width={180} height={180} />
                 </div>
                 <div className="mt-3 font-pixel text-[10px] text-[#0B3D2E] text-center bg-[#FFD93B] px-3 py-1 border-2 border-[#0B3D2E] font-bold">
                   0 GB VRAM AT REST · APPLE SILICON MLX

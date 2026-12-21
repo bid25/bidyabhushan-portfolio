@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 
 interface StageInfo {
   id: string;
@@ -200,29 +201,45 @@ export function HabaneroCaseStudy() {
             </span>
           </div>
 
-          {/* Title with circled HABANERO and pink swoosh */}
-          <div className="my-5 min-w-0">
-            <h1 className="m-0 font-hand font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.15] text-[#0B3D2E] break-words">
-              <span className="inline-block border-3 sm:border-4 border-[#FF5C8A] rounded-full px-3 sm:px-5 -rotate-2">
-                HABANERO
-              </span>{" "}
-              - Local AI &amp; Verified Harness
-            </h1>
-            <svg
-              viewBox="0 0 460 20"
-              fill="none"
-              className="w-full max-w-[460px] h-auto block mt-1"
-            >
-              <path
-                className="dw"
-                pathLength="1"
-                d="M4 12 C120 4, 270 18, 450 10"
-                stroke="#FF5C8A"
-                strokeWidth="3.5"
-                strokeLinecap="round"
+          {/* Title with circled HABANERO, pink swoosh, and official logo stamp */}
+          <div className="my-5 flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-4">
+            <div className="min-w-0 flex-1">
+              <h1 className="m-0 font-hand font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.15] text-[#0B3D2E] break-words">
+                <span className="inline-block border-3 sm:border-4 border-[#FF5C8A] rounded-full px-3 sm:px-5 -rotate-2">
+                  HABANERO
+                </span>{" "}
+                - Local AI &amp; Verified Harness
+              </h1>
+              <svg
+                viewBox="0 0 460 20"
                 fill="none"
+                className="w-full max-w-[460px] h-auto block mt-1"
+              >
+                <path
+                  className="dw"
+                  pathLength="1"
+                  d="M4 12 C120 4, 270 18, 450 10"
+                  stroke="#FF5C8A"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+              </svg>
+            </div>
+
+            <div className="flex sm:flex-col items-center gap-2 self-start shrink-0">
+              <Image
+                src="/images/habanero-logo.svg"
+                alt="Habanero official logo"
+                width={76}
+                height={76}
+                unoptimized
+                className="w-14 h-14 sm:w-[76px] sm:h-[76px] block object-contain border-3 border-[#0B3D2E] shadow-[3px_3px_0_#0B3D2E]"
               />
-            </svg>
+              <div className="font-pixel text-[7px] text-center text-[#0B3D2E]">
+                APP ICON
+              </div>
+            </div>
           </div>
 
           {/* 1. the problem */}
